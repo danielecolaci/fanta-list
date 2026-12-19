@@ -43,8 +43,10 @@ I multiselect usano valori separati da virgola. Reset filtri non cancella lo sta
 Sorgente dei valori: `public/data/lista.pdf` (Listone Calciatori 2026/27, sei pagine immagine).
 Il frontend carica `/data/players.json` e non esegue PDF parsing o OCR.
 
-Il dataset contiene solo i **257 calciatori rimasti**: 113 difensori,
-115 centrocampisti e 29 attaccanti (nessun portiere), 20 squadre e 11 sottoruoli. Nomi, squadre e
+Il dataset contiene solo i **207 calciatori rimasti**: 90 difensori,
+96 centrocampisti e 21 attaccanti (nessun portiere), 20 squadre e 11 sottoruoli.
+Sono esclusi i giocatori con quotazione 1 (tranne Cataldi, Marusic, Otoa, Parisi, Stankovic A. e
+Tchato) e quelli con FVM 2. Nomi, squadre e
 sottoruoli seguono la lista dei rimasti; quotazioni e FVM vengono dal listone.
 
 - **FVM**: `value` è il valore principale del listone **raddoppiato**; `secondaryValue` è il valore

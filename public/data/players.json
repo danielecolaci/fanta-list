@@ -1232,26 +1232,8 @@
     }
   },
   {
-    "id": "D-amey-frosinone",
-    "originalIndex": 67,
-    "name": "Amey",
-    "team": "Frosinone",
-    "macroRole": "D",
-    "roles": [
-      "Dc"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 3,
-      "secondaryValue": 3
-    }
-  },
-  {
     "id": "D-mitaj-genoa",
-    "originalIndex": 68,
+    "originalIndex": 67,
     "name": "Mitaj",
     "team": "Genoa",
     "macroRole": "D",
@@ -1270,7 +1252,7 @@
   },
   {
     "id": "D-lazzari-lazio",
-    "originalIndex": 69,
+    "originalIndex": 68,
     "name": "Lazzari",
     "team": "Lazio",
     "macroRole": "D",
@@ -1289,7 +1271,7 @@
   },
   {
     "id": "D-bakoune-monza",
-    "originalIndex": 70,
+    "originalIndex": 69,
     "name": "Bakoune",
     "team": "Monza",
     "macroRole": "D",
@@ -1308,7 +1290,7 @@
   },
   {
     "id": "D-rensch-roma",
-    "originalIndex": 71,
+    "originalIndex": 70,
     "name": "Rensch",
     "team": "Roma",
     "macroRole": "D",
@@ -1328,7 +1310,7 @@
   },
   {
     "id": "D-kabasele-udinese",
-    "originalIndex": 72,
+    "originalIndex": 71,
     "name": "Kabasele",
     "team": "Udinese",
     "macroRole": "D",
@@ -1346,7 +1328,7 @@
   },
   {
     "id": "D-kristensen-t-atalanta",
-    "originalIndex": 73,
+    "originalIndex": 72,
     "name": "Kristensen T.",
     "team": "Atalanta",
     "macroRole": "D",
@@ -1365,7 +1347,7 @@
   },
   {
     "id": "D-ebosse-udinese",
-    "originalIndex": 74,
+    "originalIndex": 73,
     "name": "Ebosse",
     "team": "Udinese",
     "macroRole": "D",
@@ -1384,7 +1366,7 @@
   },
   {
     "id": "D-moreno-m-venezia",
-    "originalIndex": 75,
+    "originalIndex": 74,
     "name": "Moreno M.",
     "team": "Venezia",
     "macroRole": "D",
@@ -1401,27 +1383,8 @@
     }
   },
   {
-    "id": "D-dembele-a-lecce",
-    "originalIndex": 76,
-    "name": "Dembelè A.",
-    "team": "Lecce",
-    "macroRole": "D",
-    "roles": [
-      "Dd",
-      "E"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 3,
-      "secondaryValue": 3
-    }
-  },
-  {
     "id": "D-caleta-car-sassuolo",
-    "originalIndex": 77,
+    "originalIndex": 75,
     "name": "Caleta-Car",
     "team": "Sassuolo",
     "macroRole": "D",
@@ -1439,7 +1402,7 @@
   },
   {
     "id": "D-rodriguez-r-torino",
-    "originalIndex": 78,
+    "originalIndex": 76,
     "name": "Rodriguez R.",
     "team": "Torino",
     "macroRole": "D",
@@ -1459,7 +1422,7 @@
   },
   {
     "id": "D-vitik-bologna",
-    "originalIndex": 79,
+    "originalIndex": 77,
     "name": "Vitik",
     "team": "Bologna",
     "macroRole": "D",
@@ -1476,27 +1439,8 @@
     }
   },
   {
-    "id": "D-de-silvestri-bologna",
-    "originalIndex": 80,
-    "name": "De Silvestri",
-    "team": "Bologna",
-    "macroRole": "D",
-    "roles": [
-      "Dd",
-      "E"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 2,
-      "secondaryValue": 2
-    }
-  },
-  {
     "id": "D-van-der-brempt-sassuolo",
-    "originalIndex": 81,
+    "originalIndex": 78,
     "name": "Van Der Brempt",
     "team": "Sassuolo",
     "macroRole": "D",
@@ -1515,7 +1459,7 @@
   },
   {
     "id": "D-sabelli-genoa",
-    "originalIndex": 82,
+    "originalIndex": 79,
     "name": "Sabelli",
     "team": "Genoa",
     "macroRole": "D",
@@ -1535,7 +1479,7 @@
   },
   {
     "id": "D-ndaba-lecce",
-    "originalIndex": 83,
+    "originalIndex": 80,
     "name": "Ndaba",
     "team": "Lecce",
     "macroRole": "D",
@@ -1554,7 +1498,7 @@
   },
   {
     "id": "D-ndiaye-parma",
-    "originalIndex": 84,
+    "originalIndex": 81,
     "name": "Ndiaye",
     "team": "Parma",
     "macroRole": "D",
@@ -1572,7 +1516,7 @@
   },
   {
     "id": "D-carboni-f-parma",
-    "originalIndex": 85,
+    "originalIndex": 82,
     "name": "Carboni F.",
     "team": "Parma",
     "macroRole": "D",
@@ -1591,7 +1535,7 @@
   },
   {
     "id": "D-arizala-udinese",
-    "originalIndex": 86,
+    "originalIndex": 83,
     "name": "Arizala",
     "team": "Udinese",
     "macroRole": "D",
@@ -1610,7 +1554,7 @@
   },
   {
     "id": "D-terracciano-f-milan",
-    "originalIndex": 87,
+    "originalIndex": 84,
     "name": "Terracciano F.",
     "team": "Milan",
     "macroRole": "D",
@@ -1629,63 +1573,8 @@
     }
   },
   {
-    "id": "D-drobnic-parma",
-    "originalIndex": 88,
-    "name": "Drobnic",
-    "team": "Parma",
-    "macroRole": "D",
-    "roles": [
-      "Dc"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 2,
-      "secondaryValue": 2
-    }
-  },
-  {
-    "id": "D-idrissi-r-cagliari",
-    "originalIndex": 89,
-    "name": "Idrissi R.",
-    "team": "Cagliari",
-    "macroRole": "D",
-    "roles": [
-      "Ds",
-      "E"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "D-goldaniga-como",
-    "originalIndex": 90,
-    "name": "Goldaniga",
-    "team": "Como",
-    "macroRole": "D",
-    "roles": [
-      "Dc"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
     "id": "D-parisi-fiorentina",
-    "originalIndex": 91,
+    "originalIndex": 85,
     "name": "Parisi",
     "team": "Fiorentina",
     "macroRole": "D",
@@ -1704,7 +1593,7 @@
   },
   {
     "id": "D-otoa-genoa",
-    "originalIndex": 92,
+    "originalIndex": 86,
     "name": "Otoa",
     "team": "Genoa",
     "macroRole": "D",
@@ -1721,46 +1610,8 @@
     }
   },
   {
-    "id": "D-puczka-genoa",
-    "originalIndex": 93,
-    "name": "Puczka",
-    "team": "Genoa",
-    "macroRole": "D",
-    "roles": [
-      "Ds",
-      "E"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "D-pellegrini-lu-lazio",
-    "originalIndex": 94,
-    "name": "Pellegrini Lu.",
-    "team": "Lazio",
-    "macroRole": "D",
-    "roles": [
-      "Ds",
-      "E"
-    ],
-    "fvm": {
-      "value": 4,
-      "secondaryValue": 2
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
     "id": "D-marusic-lazio",
-    "originalIndex": 95,
+    "originalIndex": 87,
     "name": "Marusic",
     "team": "Lazio",
     "macroRole": "D",
@@ -1779,251 +1630,8 @@
     }
   },
   {
-    "id": "D-jean-lecce",
-    "originalIndex": 96,
-    "name": "Jean",
-    "team": "Lecce",
-    "macroRole": "D",
-    "roles": [
-      "Dc"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "D-antov-monza",
-    "originalIndex": 97,
-    "name": "Antov",
-    "team": "Monza",
-    "macroRole": "D",
-    "roles": [
-      "Dc"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "D-marianucci-napoli",
-    "originalIndex": 98,
-    "name": "Marianucci",
-    "team": "Napoli",
-    "macroRole": "D",
-    "roles": [
-      "Dc"
-    ],
-    "fvm": {
-      "value": 8,
-      "secondaryValue": 4
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "D-valenti-parma",
-    "originalIndex": 99,
-    "name": "Valenti",
-    "team": "Parma",
-    "macroRole": "D",
-    "roles": [
-      "Dc"
-    ],
-    "fvm": {
-      "value": 8,
-      "secondaryValue": 4
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "D-cande-sassuolo",
-    "originalIndex": 100,
-    "name": "Candè",
-    "team": "Sassuolo",
-    "macroRole": "D",
-    "roles": [
-      "Ds",
-      "Dc"
-    ],
-    "fvm": {
-      "value": 6,
-      "secondaryValue": 3
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "D-pieragnolo-sassuolo",
-    "originalIndex": 101,
-    "name": "Pieragnolo",
-    "team": "Sassuolo",
-    "macroRole": "D",
-    "roles": [
-      "Ds",
-      "E"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "D-biraghi-torino",
-    "originalIndex": 102,
-    "name": "Biraghi",
-    "team": "Torino",
-    "macroRole": "D",
-    "roles": [
-      "B",
-      "Ds",
-      "E"
-    ],
-    "fvm": {
-      "value": 8,
-      "secondaryValue": 4
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "D-schingtienne-venezia",
-    "originalIndex": 103,
-    "name": "Schingtienne",
-    "team": "Venezia",
-    "macroRole": "D",
-    "roles": [
-      "Dc"
-    ],
-    "fvm": {
-      "value": 8,
-      "secondaryValue": 4
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "D-gomes-venezia",
-    "originalIndex": 104,
-    "name": "Gomes",
-    "team": "Venezia",
-    "macroRole": "D",
-    "roles": [
-      "Ds",
-      "Dc"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "D-franjic-venezia",
-    "originalIndex": 105,
-    "name": "Franjic",
-    "team": "Venezia",
-    "macroRole": "D",
-    "roles": [
-      "B",
-      "Ds",
-      "E"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "D-aurelio-cagliari",
-    "originalIndex": 106,
-    "name": "Aurelio",
-    "team": "Cagliari",
-    "macroRole": "D",
-    "roles": [
-      "Ds",
-      "E"
-    ],
-    "fvm": {
-      "value": 8,
-      "secondaryValue": 4
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "D-omar-fayed-frosinone",
-    "originalIndex": 107,
-    "name": "Omar Fayed",
-    "team": "Frosinone",
-    "macroRole": "D",
-    "roles": [
-      "Dc"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "D-maye-monza",
-    "originalIndex": 108,
-    "name": "Maye",
-    "team": "Monza",
-    "macroRole": "D",
-    "roles": [
-      "Ds",
-      "Dc"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
     "id": "D-tchato-frosinone",
-    "originalIndex": 109,
+    "originalIndex": 88,
     "name": "Tchato",
     "team": "Frosinone",
     "macroRole": "D",
@@ -2041,47 +1649,8 @@
     }
   },
   {
-    "id": "D-kambwala-como",
-    "originalIndex": 110,
-    "name": "Kambwala",
-    "team": "Como",
-    "macroRole": "D",
-    "roles": [
-      "Dd",
-      "Dc"
-    ],
-    "fvm": {
-      "value": 8,
-      "secondaryValue": 4
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 2
-    }
-  },
-  {
-    "id": "D-drameh-genoa",
-    "originalIndex": 111,
-    "name": "Drameh",
-    "team": "Genoa",
-    "macroRole": "D",
-    "roles": [
-      "Dd",
-      "Ds",
-      "E"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
     "id": "D-grandu-cagliari",
-    "originalIndex": 112,
+    "originalIndex": 89,
     "name": "Grandu",
     "team": "Cagliari",
     "macroRole": "D",
@@ -2100,7 +1669,7 @@
   },
   {
     "id": "D-obric-atalanta",
-    "originalIndex": 113,
+    "originalIndex": 90,
     "name": "Obric",
     "team": "Atalanta",
     "macroRole": "D",
@@ -3189,27 +2758,8 @@
     }
   },
   {
-    "id": "C-hasa-frosinone",
-    "originalIndex": 58,
-    "name": "Hasa",
-    "team": "Frosinone",
-    "macroRole": "C",
-    "roles": [
-      "C",
-      "T"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 4,
-      "secondaryValue": 4
-    }
-  },
-  {
     "id": "C-amorim-genoa",
-    "originalIndex": 59,
+    "originalIndex": 58,
     "name": "Amorim",
     "team": "Genoa",
     "macroRole": "C",
@@ -3228,7 +2778,7 @@
   },
   {
     "id": "C-gorter-lecce",
-    "originalIndex": 60,
+    "originalIndex": 59,
     "name": "Gorter",
     "team": "Lecce",
     "macroRole": "C",
@@ -3247,7 +2797,7 @@
   },
   {
     "id": "C-ngom-lecce",
-    "originalIndex": 61,
+    "originalIndex": 60,
     "name": "Ngom",
     "team": "Lecce",
     "macroRole": "C",
@@ -3266,7 +2816,7 @@
   },
   {
     "id": "C-ricci-s-como",
-    "originalIndex": 62,
+    "originalIndex": 61,
     "name": "Ricci S.",
     "team": "Como",
     "macroRole": "C",
@@ -3285,7 +2835,7 @@
   },
   {
     "id": "C-colombo-l-monza",
-    "originalIndex": 63,
+    "originalIndex": 62,
     "name": "Colombo L.",
     "team": "Monza",
     "macroRole": "C",
@@ -3304,7 +2854,7 @@
   },
   {
     "id": "C-oristanio-torino",
-    "originalIndex": 64,
+    "originalIndex": 63,
     "name": "Oristanio",
     "team": "Torino",
     "macroRole": "C",
@@ -3323,7 +2873,7 @@
   },
   {
     "id": "C-unai-gomez-udinese",
-    "originalIndex": 65,
+    "originalIndex": 64,
     "name": "Unai Gomez",
     "team": "Udinese",
     "macroRole": "C",
@@ -3341,7 +2891,7 @@
   },
   {
     "id": "C-helgason-venezia",
-    "originalIndex": 66,
+    "originalIndex": 65,
     "name": "Helgason",
     "team": "Venezia",
     "macroRole": "C",
@@ -3360,7 +2910,7 @@
   },
   {
     "id": "C-sow-genoa",
-    "originalIndex": 67,
+    "originalIndex": 66,
     "name": "Sow",
     "team": "Genoa",
     "macroRole": "C",
@@ -3379,7 +2929,7 @@
   },
   {
     "id": "C-pellegrini-lo-roma",
-    "originalIndex": 68,
+    "originalIndex": 67,
     "name": "Pellegrini Lo.",
     "team": "Roma",
     "macroRole": "C",
@@ -3398,7 +2948,7 @@
   },
   {
     "id": "C-sarr-p-juventus",
-    "originalIndex": 69,
+    "originalIndex": 68,
     "name": "Sarr P.",
     "team": "Juventus",
     "macroRole": "C",
@@ -3417,7 +2967,7 @@
   },
   {
     "id": "C-sulemana-i-sassuolo",
-    "originalIndex": 70,
+    "originalIndex": 69,
     "name": "Sulemana I.",
     "team": "Sassuolo",
     "macroRole": "C",
@@ -3436,7 +2986,7 @@
   },
   {
     "id": "C-moro-n-bologna",
-    "originalIndex": 71,
+    "originalIndex": 70,
     "name": "Moro N.",
     "team": "Bologna",
     "macroRole": "C",
@@ -3454,27 +3004,8 @@
     }
   },
   {
-    "id": "C-lahdo-como",
-    "originalIndex": 72,
-    "name": "Lahdo",
-    "team": "Como",
-    "macroRole": "C",
-    "roles": [
-      "C",
-      "T"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 3,
-      "secondaryValue": 3
-    }
-  },
-  {
     "id": "C-meichtry-genoa",
-    "originalIndex": 73,
+    "originalIndex": 71,
     "name": "Meichtry",
     "team": "Genoa",
     "macroRole": "C",
@@ -3493,7 +3024,7 @@
   },
   {
     "id": "C-pierotti-lecce",
-    "originalIndex": 74,
+    "originalIndex": 72,
     "name": "Pierotti",
     "team": "Lecce",
     "macroRole": "C",
@@ -3511,7 +3042,7 @@
   },
   {
     "id": "C-ordonez-c-parma",
-    "originalIndex": 75,
+    "originalIndex": 73,
     "name": "Ordonez C.",
     "team": "Parma",
     "macroRole": "C",
@@ -3530,7 +3061,7 @@
   },
   {
     "id": "C-ilkhan-torino",
-    "originalIndex": 76,
+    "originalIndex": 74,
     "name": "Ilkhan",
     "team": "Torino",
     "macroRole": "C",
@@ -3549,7 +3080,7 @@
   },
   {
     "id": "C-ilic-lecce",
-    "originalIndex": 77,
+    "originalIndex": 75,
     "name": "Ilic",
     "team": "Lecce",
     "macroRole": "C",
@@ -3568,7 +3099,7 @@
   },
   {
     "id": "C-miller-l-udinese",
-    "originalIndex": 78,
+    "originalIndex": 76,
     "name": "Miller L.",
     "team": "Udinese",
     "macroRole": "C",
@@ -3586,26 +3117,8 @@
     }
   },
   {
-    "id": "C-dagasso-venezia",
-    "originalIndex": 79,
-    "name": "Dagasso",
-    "team": "Venezia",
-    "macroRole": "C",
-    "roles": [
-      "C"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 3,
-      "secondaryValue": 3
-    }
-  },
-  {
     "id": "C-toure-i-monza",
-    "originalIndex": 80,
+    "originalIndex": 77,
     "name": "Tourè I.",
     "team": "Monza",
     "macroRole": "C",
@@ -3624,7 +3137,7 @@
   },
   {
     "id": "C-amondarain-bologna",
-    "originalIndex": 81,
+    "originalIndex": 78,
     "name": "Amondarain",
     "team": "Bologna",
     "macroRole": "C",
@@ -3643,7 +3156,7 @@
   },
   {
     "id": "C-el-azzouzi-o-bologna",
-    "originalIndex": 82,
+    "originalIndex": 79,
     "name": "El Azzouzi O.",
     "team": "Bologna",
     "macroRole": "C",
@@ -3662,7 +3175,7 @@
   },
   {
     "id": "C-venturino-genoa",
-    "originalIndex": 83,
+    "originalIndex": 80,
     "name": "Venturino",
     "team": "Genoa",
     "macroRole": "C",
@@ -3680,7 +3193,7 @@
   },
   {
     "id": "C-kaba-lecce",
-    "originalIndex": 84,
+    "originalIndex": 81,
     "name": "Kaba",
     "team": "Lecce",
     "macroRole": "C",
@@ -3699,7 +3212,7 @@
   },
   {
     "id": "C-gandelman-lecce",
-    "originalIndex": 85,
+    "originalIndex": 82,
     "name": "Gandelman",
     "team": "Lecce",
     "macroRole": "C",
@@ -3718,7 +3231,7 @@
   },
   {
     "id": "C-folorunsho-monza",
-    "originalIndex": 86,
+    "originalIndex": 83,
     "name": "Folorunsho",
     "team": "Monza",
     "macroRole": "C",
@@ -3737,7 +3250,7 @@
   },
   {
     "id": "C-nicolussi-caviglia-parma",
-    "originalIndex": 87,
+    "originalIndex": 84,
     "name": "Nicolussi Caviglia",
     "team": "Parma",
     "macroRole": "C",
@@ -3755,27 +3268,8 @@
     }
   },
   {
-    "id": "C-diallo-o-parma",
-    "originalIndex": 88,
-    "name": "Diallo O.",
-    "team": "Parma",
-    "macroRole": "C",
-    "roles": [
-      "W",
-      "A"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 2,
-      "secondaryValue": 2
-    }
-  },
-  {
     "id": "C-lipani-sassuolo",
-    "originalIndex": 89,
+    "originalIndex": 85,
     "name": "Lipani",
     "team": "Sassuolo",
     "macroRole": "C",
@@ -3794,7 +3288,7 @@
   },
   {
     "id": "C-aboukhlal-torino",
-    "originalIndex": 90,
+    "originalIndex": 86,
     "name": "Aboukhlal",
     "team": "Torino",
     "macroRole": "C",
@@ -3813,7 +3307,7 @@
   },
   {
     "id": "C-zarraga-udinese",
-    "originalIndex": 91,
+    "originalIndex": 87,
     "name": "Zarraga",
     "team": "Udinese",
     "macroRole": "C",
@@ -3832,7 +3326,7 @@
   },
   {
     "id": "C-chakvetadze-udinese",
-    "originalIndex": 92,
+    "originalIndex": 88,
     "name": "Chakvetadze",
     "team": "Udinese",
     "macroRole": "C",
@@ -3851,7 +3345,7 @@
   },
   {
     "id": "C-mout-monza",
-    "originalIndex": 93,
+    "originalIndex": 89,
     "name": "Mout",
     "team": "Monza",
     "macroRole": "C",
@@ -3869,7 +3363,7 @@
   },
   {
     "id": "C-massolin-cagliari",
-    "originalIndex": 94,
+    "originalIndex": 90,
     "name": "Massolin",
     "team": "Cagliari",
     "macroRole": "C",
@@ -3888,7 +3382,7 @@
   },
   {
     "id": "C-jovanovic-udinese",
-    "originalIndex": 95,
+    "originalIndex": 91,
     "name": "Jovanovic",
     "team": "Udinese",
     "macroRole": "C",
@@ -3907,7 +3401,7 @@
   },
   {
     "id": "C-fernandez-t-venezia",
-    "originalIndex": 96,
+    "originalIndex": 92,
     "name": "Fernandez T.",
     "team": "Venezia",
     "macroRole": "C",
@@ -3925,101 +3419,8 @@
     }
   },
   {
-    "id": "C-liteta-cagliari",
-    "originalIndex": 97,
-    "name": "Liteta",
-    "team": "Cagliari",
-    "macroRole": "C",
-    "roles": [
-      "M",
-      "C"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "C-felici-cagliari",
-    "originalIndex": 98,
-    "name": "Felici",
-    "team": "Cagliari",
-    "macroRole": "C",
-    "roles": [
-      "W"
-    ],
-    "fvm": {
-      "value": 10,
-      "secondaryValue": 5
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "C-el-azzouzi-a-frosinone",
-    "originalIndex": 99,
-    "name": "El Azzouzi A.",
-    "team": "Frosinone",
-    "macroRole": "C",
-    "roles": [
-      "M",
-      "C"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "C-kone-b-frosinone",
-    "originalIndex": 100,
-    "name": "Kone B.",
-    "team": "Frosinone",
-    "macroRole": "C",
-    "roles": [
-      "C"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "C-gelli-f-frosinone",
-    "originalIndex": 101,
-    "name": "Gelli F.",
-    "team": "Frosinone",
-    "macroRole": "C",
-    "roles": [
-      "C",
-      "T"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
     "id": "C-stankovic-a-inter",
-    "originalIndex": 102,
+    "originalIndex": 93,
     "name": "Stankovic A.",
     "team": "Inter",
     "macroRole": "C",
@@ -4038,7 +3439,7 @@
   },
   {
     "id": "C-cataldi-lazio",
-    "originalIndex": 103,
+    "originalIndex": 94,
     "name": "Cataldi",
     "team": "Lazio",
     "macroRole": "C",
@@ -4056,196 +3457,8 @@
     }
   },
   {
-    "id": "C-przyborek-lazio",
-    "originalIndex": 104,
-    "name": "Przyborek",
-    "team": "Lazio",
-    "macroRole": "C",
-    "roles": [
-      "W",
-      "T"
-    ],
-    "fvm": {
-      "value": 4,
-      "secondaryValue": 2
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "C-ciurria-monza",
-    "originalIndex": 105,
-    "name": "Ciurria",
-    "team": "Monza",
-    "macroRole": "C",
-    "roles": [
-      "E",
-      "W"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "C-boloca-sassuolo",
-    "originalIndex": 106,
-    "name": "Boloca",
-    "team": "Sassuolo",
-    "macroRole": "C",
-    "roles": [
-      "M",
-      "C"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "C-duncan-venezia",
-    "originalIndex": 107,
-    "name": "Duncan",
-    "team": "Venezia",
-    "macroRole": "C",
-    "roles": [
-      "C"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "C-grillitsch-frosinone",
-    "originalIndex": 108,
-    "name": "Grillitsch",
-    "team": "Frosinone",
-    "macroRole": "C",
-    "roles": [
-      "M",
-      "C"
-    ],
-    "fvm": {
-      "value": 10,
-      "secondaryValue": 6
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "C-forson-o-monza",
-    "originalIndex": 109,
-    "name": "Forson O.",
-    "team": "Monza",
-    "macroRole": "C",
-    "roles": [
-      "W",
-      "T"
-    ],
-    "fvm": {
-      "value": 6,
-      "secondaryValue": 3
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "C-laerke-lecce",
-    "originalIndex": 110,
-    "name": "Laerke",
-    "team": "Lecce",
-    "macroRole": "C",
-    "roles": [
-      "W",
-      "A"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "C-ciervo-cagliari",
-    "originalIndex": 111,
-    "name": "Ciervo",
-    "team": "Cagliari",
-    "macroRole": "C",
-    "roles": [
-      "W"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "C-gagliardini-cagliari",
-    "originalIndex": 112,
-    "name": "Gagliardini",
-    "team": "Cagliari",
-    "macroRole": "C",
-    "roles": [
-      "M",
-      "C"
-    ],
-    "fvm": {
-      "value": 10,
-      "secondaryValue": 7
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "C-libra-bologna",
-    "originalIndex": 113,
-    "name": "Libra",
-    "team": "Bologna",
-    "macroRole": "C",
-    "roles": [
-      "C",
-      "T"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
     "id": "C-lovric-udinese",
-    "originalIndex": 114,
+    "originalIndex": 95,
     "name": "Lovric",
     "team": "Udinese",
     "macroRole": "C",
@@ -4263,7 +3476,7 @@
   },
   {
     "id": "C-wiafe-genoa",
-    "originalIndex": 115,
+    "originalIndex": 96,
     "name": "Wiafe",
     "team": "Genoa",
     "macroRole": "C",
@@ -4517,26 +3730,8 @@
     }
   },
   {
-    "id": "A-frigan-parma",
-    "originalIndex": 14,
-    "name": "Frigan",
-    "team": "Parma",
-    "macroRole": "A",
-    "roles": [
-      "A"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 4,
-      "secondaryValue": 4
-    }
-  },
-  {
     "id": "A-cutrone-monza",
-    "originalIndex": 15,
+    "originalIndex": 14,
     "name": "Cutrone",
     "team": "Monza",
     "macroRole": "A",
@@ -4553,26 +3748,8 @@
     }
   },
   {
-    "id": "A-lauberbach-venezia",
-    "originalIndex": 16,
-    "name": "Lauberbach",
-    "team": "Venezia",
-    "macroRole": "A",
-    "roles": [
-      "Pc"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 3,
-      "secondaryValue": 3
-    }
-  },
-  {
     "id": "A-rrahmani-al-venezia",
-    "originalIndex": 17,
+    "originalIndex": 15,
     "name": "Rrahmani Al.",
     "team": "Venezia",
     "macroRole": "A",
@@ -4589,26 +3766,8 @@
     }
   },
   {
-    "id": "A-trepy-cagliari",
-    "originalIndex": 18,
-    "name": "Trepy",
-    "team": "Cagliari",
-    "macroRole": "A",
-    "roles": [
-      "Pc"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 2,
-      "secondaryValue": 2
-    }
-  },
-  {
     "id": "A-camarda-milan",
-    "originalIndex": 19,
+    "originalIndex": 16,
     "name": "Camarda",
     "team": "Milan",
     "macroRole": "A",
@@ -4626,7 +3785,7 @@
   },
   {
     "id": "A-ngonge-monza",
-    "originalIndex": 20,
+    "originalIndex": 17,
     "name": "Ngonge",
     "team": "Monza",
     "macroRole": "A",
@@ -4644,7 +3803,7 @@
   },
   {
     "id": "A-enem-bologna",
-    "originalIndex": 21,
+    "originalIndex": 18,
     "name": "Enem",
     "team": "Bologna",
     "macroRole": "A",
@@ -4662,7 +3821,7 @@
   },
   {
     "id": "A-esteban-lecce",
-    "originalIndex": 22,
+    "originalIndex": 19,
     "name": "Esteban",
     "team": "Lecce",
     "macroRole": "A",
@@ -4679,99 +3838,8 @@
     }
   },
   {
-    "id": "A-havel-genoa",
-    "originalIndex": 23,
-    "name": "Havel",
-    "team": "Genoa",
-    "macroRole": "A",
-    "roles": [
-      "Pc"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "A-lisman-venezia",
-    "originalIndex": 24,
-    "name": "Lisman",
-    "team": "Venezia",
-    "macroRole": "A",
-    "roles": [
-      "W",
-      "A"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "A-milik-juventus",
-    "originalIndex": 25,
-    "name": "Milik",
-    "team": "Juventus",
-    "macroRole": "A",
-    "roles": [
-      "Pc"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "A-de-martis-parma",
-    "originalIndex": 26,
-    "name": "De Martis",
-    "team": "Parma",
-    "macroRole": "A",
-    "roles": [
-      "Pc"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
-    "id": "A-robinho-junior-genoa",
-    "originalIndex": 27,
-    "name": "Robinho Junior",
-    "team": "Genoa",
-    "macroRole": "A",
-    "roles": [
-      "A"
-    ],
-    "fvm": {
-      "value": 2,
-      "secondaryValue": 1
-    },
-    "quotation": {
-      "value": 1,
-      "secondaryValue": 1
-    }
-  },
-  {
     "id": "A-pellegri-torino",
-    "originalIndex": 28,
+    "originalIndex": 20,
     "name": "Pellegri",
     "team": "Torino",
     "macroRole": "A",
@@ -4789,7 +3857,7 @@
   },
   {
     "id": "A-skjellerup-sassuolo",
-    "originalIndex": 29,
+    "originalIndex": 21,
     "name": "Skjellerup",
     "team": "Sassuolo",
     "macroRole": "A",
