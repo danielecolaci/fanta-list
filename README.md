@@ -40,13 +40,22 @@ I multiselect usano valori separati da virgola. Reset filtri non cancella lo sta
 
 ## Dati
 
-Sorgente: `public/data/lista.pdf`, sei pagine immagine. Il frontend carica `/data/players.json`
-e non esegue PDF parsing o OCR. Il dataset contiene **532 calciatori**: 64 portieri, 189 difensori,
-193 centrocampisti e 86 attaccanti, 20 squadre e 12 sottoruoli.
+Sorgente dei valori: `public/data/lista.pdf` (Listone Calciatori 2026/27, sei pagine immagine).
+Il frontend carica `/data/players.json` e non esegue PDF parsing o OCR.
 
-L’indice riparte per categoria; gli ID derivano separatamente da macro ruolo, nome e squadra, gestendo
-le collisioni. I valori tra parentesi restano `secondaryValue`: il documento non ne spiega il significato.
-Filtri e ordinamenti usano `value`. Nomi, accenti e squadre rispecchiano la sorgente senza aggiornamenti esterni.
+Il dataset contiene solo i **257 calciatori rimasti**: 113 difensori,
+115 centrocampisti e 29 attaccanti (nessun portiere), 20 squadre e 11 sottoruoli. Nomi, squadre e
+sottoruoli seguono la lista dei rimasti; quotazioni e FVM vengono dal listone.
+
+- **FVM**: `value` è il valore principale del listone **raddoppiato**; `secondaryValue` è il valore
+  tra parentesi del documento, invariato.
+- **Quotazione**: entrambi i valori come nel documento.
+- Grandu, Obric, Lovric, Wiafe, Pellegri e Skjellerup non compaiono nel listone: hanno FVM e
+  quotazione `0` e valore secondario `null`.
+
+L’indice è progressivo per categoria nell’ordine del listone (i giocatori assenti in coda), quindi non
+corrisponde al numero `#` del PDF. Gli ID derivano da macro ruolo, nome e squadra, per cui lo stato
+d’asta salvato resta valido per i giocatori già presenti. Filtri e ordinamenti usano `value`.
 
 ### Riprodurre l’importazione (solo sviluppo, Windows)
 
@@ -58,6 +67,7 @@ npm install --prefix .local-tools/ocr --no-audit --no-fund tesseract.js@7.0.0
 npm run data:import
 ```
 
+L’importazione genera il listone completo, non la lista filtrata dei rimasti.
 Il comando renderizza il PDF, esegue OCR Windows e Tesseract locale, riconcilia le righe e applica le
 correzioni verificate in `scripts/ocr-corrections.json`. Al primo utilizzo Tesseract scarica il modello
 inglese nella cache locale. Gli strumenti e gli intermedi restano in `.local-tools`, esclusa da Git

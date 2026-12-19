@@ -382,7 +382,9 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.validate:
-            print_summary(validate_players(json.loads(args.validate.read_text(encoding='utf-8'))))
+            print_summary(validate_players(
+                json.loads(args.validate.read_text(encoding='utf-8')), require_all_roles=False
+            ))
         else:
             import_pdf(args.source, args.output, args.reuse_ocr, args.corrections)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:

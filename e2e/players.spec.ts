@@ -31,6 +31,9 @@ const secondUniquePlayer =
         .length === 1
     );
   }) ?? players.find((player) => player.id !== uniquePlayer.id)!;
+const presentMacroRoles = (['P', 'D', 'C', 'A'] as const).filter((role) =>
+  players.some((player) => player.macroRole === role),
+);
 const multiRolePlayer = players.find((player) => player.roles.length > 1) ?? uniquePlayer;
 const teams = [...new Set(players.map((player) => player.team))].sort(compareNames);
 const sortValues = [
@@ -448,10 +451,14 @@ test('desktop 1280 px: tabella densa, sidebar, ordinamento e intestazione sticky
   const roleHeader = table.locator('thead th').nth(1);
   await roleHeader.getByRole('button').click();
   await expect(roleHeader).toHaveAttribute('aria-sort', 'ascending');
-  await expect(table.locator('tbody > tr').first().locator('td').nth(0)).toHaveText('P');
+  await expect(table.locator('tbody > tr').first().locator('td').nth(0)).toHaveText(
+    presentMacroRoles[0],
+  );
   await roleHeader.getByRole('button').click();
   await expect(roleHeader).toHaveAttribute('aria-sort', 'descending');
-  await expect(table.locator('tbody > tr').first().locator('td').nth(0)).toHaveText('A');
+  await expect(table.locator('tbody > tr').first().locator('td').nth(0)).toHaveText(
+    presentMacroRoles[presentMacroRoles.length - 1],
+  );
 
   const teamHeader = table.locator('thead th').nth(2);
   await teamHeader.getByRole('button').click();
