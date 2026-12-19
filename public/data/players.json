@@ -1649,43 +1649,6 @@
     }
   },
   {
-    "id": "D-grandu-cagliari",
-    "originalIndex": 89,
-    "name": "Grandu",
-    "team": "Cagliari",
-    "macroRole": "D",
-    "roles": [
-      "Ds",
-      "E"
-    ],
-    "fvm": {
-      "value": 0,
-      "secondaryValue": null
-    },
-    "quotation": {
-      "value": 0,
-      "secondaryValue": null
-    }
-  },
-  {
-    "id": "D-obric-atalanta",
-    "originalIndex": 90,
-    "name": "Obric",
-    "team": "Atalanta",
-    "macroRole": "D",
-    "roles": [
-      "Dc"
-    ],
-    "fvm": {
-      "value": 0,
-      "secondaryValue": null
-    },
-    "quotation": {
-      "value": 0,
-      "secondaryValue": null
-    }
-  },
-  {
     "id": "C-isaksen-lazio",
     "originalIndex": 1,
     "name": "Isaksen",
@@ -3457,43 +3420,6 @@
     }
   },
   {
-    "id": "C-lovric-udinese",
-    "originalIndex": 95,
-    "name": "Lovric",
-    "team": "Udinese",
-    "macroRole": "C",
-    "roles": [
-      "C"
-    ],
-    "fvm": {
-      "value": 0,
-      "secondaryValue": null
-    },
-    "quotation": {
-      "value": 0,
-      "secondaryValue": null
-    }
-  },
-  {
-    "id": "C-wiafe-genoa",
-    "originalIndex": 96,
-    "name": "Wiafe",
-    "team": "Genoa",
-    "macroRole": "C",
-    "roles": [
-      "C",
-      "T"
-    ],
-    "fvm": {
-      "value": 0,
-      "secondaryValue": null
-    },
-    "quotation": {
-      "value": 0,
-      "secondaryValue": null
-    }
-  },
-  {
     "id": "A-noslin-lazio",
     "originalIndex": 1,
     "name": "Noslin",
@@ -3835,42 +3761,6 @@
     "quotation": {
       "value": 2,
       "secondaryValue": 2
-    }
-  },
-  {
-    "id": "A-pellegri-torino",
-    "originalIndex": 20,
-    "name": "Pellegri",
-    "team": "Torino",
-    "macroRole": "A",
-    "roles": [
-      "Pc"
-    ],
-    "fvm": {
-      "value": 0,
-      "secondaryValue": null
-    },
-    "quotation": {
-      "value": 0,
-      "secondaryValue": null
-    }
-  },
-  {
-    "id": "A-skjellerup-sassuolo",
-    "originalIndex": 21,
-    "name": "Skjellerup",
-    "team": "Sassuolo",
-    "macroRole": "A",
-    "roles": [
-      "Pc"
-    ],
-    "fvm": {
-      "value": 0,
-      "secondaryValue": null
-    },
-    "quotation": {
-      "value": 0,
-      "secondaryValue": null
     }
   }
 ]

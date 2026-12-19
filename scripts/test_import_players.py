@@ -36,8 +36,8 @@ class ImportTests(unittest.TestCase):
     def test_actual_dataset_contains_only_remaining_players(self):
         rows = json.loads(Path('public/data/players.json').read_text(encoding='utf-8'))
         summary = validate_players(rows, require_all_roles=False)
-        self.assertEqual(summary['byMacroRole'], {'P': 0, 'D': 90, 'C': 96, 'A': 21})
-        self.assertEqual(summary['total'], 207)
+        self.assertEqual(summary['byMacroRole'], {'P': 0, 'D': 88, 'C': 94, 'A': 19})
+        self.assertEqual(summary['total'], 201)
         self.assertEqual(summary['teams'], 20)
         duplicate = copy.deepcopy(rows)
         duplicate[1]['id'] = duplicate[0]['id']
@@ -62,10 +62,7 @@ class ImportTests(unittest.TestCase):
             ('C', 'Isaksen', 'Lazio', ['W', 'A'], (226, 113), (22, 21)),
             ('C', 'Zhegrova', 'Juventus', ['W'], (40, 20), (14, 14)),
             ('A', 'Enem', 'Bologna', ['Pc'], (14, 7), (2, 2)),
-            ('A', 'Noslin', 'Lazio', ['A'], (290, 145), (22, 22)),
-            # Assenti dal listone PDF: nessun valore disponibile.
-            ('D', 'Grandu', 'Cagliari', ['Ds', 'E'], (0, None), (0, None)),
-            ('A', 'Skjellerup', 'Sassuolo', ['Pc'], (0, None), (0, None))
+            ('A', 'Noslin', 'Lazio', ['A'], (290, 145), (22, 22))
         ]
         for macro, name, team, roles, fvm, quotation in expected:
             with self.subTest(player=name):
@@ -73,6 +70,7 @@ class ImportTests(unittest.TestCase):
                 self.assertEqual((row['team'], row['roles']), (team, roles))
                 self.assertEqual((row['fvm']['value'], row['fvm']['secondaryValue']), fvm)
                 self.assertEqual((row['quotation']['value'], row['quotation']['secondaryValue']), quotation)
+        self.assertFalse([p['name'] for p in rows if p['fvm']['value'] in (0, 2)])
 
 
 if __name__ == '__main__':

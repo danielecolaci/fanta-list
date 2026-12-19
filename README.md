@@ -43,21 +43,20 @@ I multiselect usano valori separati da virgola. Reset filtri non cancella lo sta
 Sorgente dei valori: `public/data/lista.pdf` (Listone Calciatori 2026/27, sei pagine immagine).
 Il frontend carica `/data/players.json` e non esegue PDF parsing o OCR.
 
-Il dataset contiene solo i **207 calciatori rimasti**: 90 difensori,
-96 centrocampisti e 21 attaccanti (nessun portiere), 20 squadre e 11 sottoruoli.
+Il dataset contiene solo i **201 calciatori rimasti**: 88 difensori,
+94 centrocampisti e 19 attaccanti (nessun portiere), 20 squadre e 11 sottoruoli.
 Sono esclusi i giocatori con quotazione 1 (tranne Cataldi, Marusic, Otoa, Parisi, Stankovic A. e
-Tchato) e quelli con FVM 2. Nomi, squadre e
-sottoruoli seguono la lista dei rimasti; quotazioni e FVM vengono dal listone.
+Tchato), quelli con FVM 2 e quelli assenti dal listone (Grandu, Obric, Lovric, Wiafe, Pellegri e
+Skjellerup). Nomi, squadre e sottoruoli seguono la lista dei rimasti; quotazioni e FVM vengono dal
+listone.
 
 - **FVM**: `value` è il valore principale del listone **raddoppiato**; `secondaryValue` è il valore
   tra parentesi del documento, invariato.
 - **Quotazione**: entrambi i valori come nel documento.
-- Grandu, Obric, Lovric, Wiafe, Pellegri e Skjellerup non compaiono nel listone: hanno FVM e
-  quotazione `0` e valore secondario `null`.
 
-L’indice è progressivo per categoria nell’ordine del listone (i giocatori assenti in coda), quindi non
-corrisponde al numero `#` del PDF. Gli ID derivano da macro ruolo, nome e squadra, per cui lo stato
-d’asta salvato resta valido per i giocatori già presenti. Filtri e ordinamenti usano `value`.
+L’indice è progressivo per categoria nell’ordine del listone, quindi non corrisponde al numero `#`
+del PDF. Gli ID derivano da macro ruolo, nome e squadra, per cui lo stato d’asta salvato resta valido
+per i giocatori già presenti. Filtri e ordinamenti usano `value`.
 
 ### Riprodurre l’importazione (solo sviluppo, Windows)
 
