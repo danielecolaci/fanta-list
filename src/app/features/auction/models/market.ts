@@ -80,7 +80,9 @@ export interface MarketOptions {
 export interface Quantiles {
   mean: number;
   p10: number;
+  p25: number;
   median: number;
+  p75: number;
   p90: number;
 }
 
@@ -128,6 +130,12 @@ export interface PlayerForecast {
   buyers: { teamId: string; p: number }[];
   /** Price when sold, over the runs in which he is sold. */
   price: Quantiles | null;
+  /**
+   * What a team outside the simulation would have to offer to get him: one credit more
+   * than the highest bid of the others, or 1 if nobody else wants him. Over the runs in
+   * which he is available.
+   */
+  priceToWin: Quantiles;
 }
 
 export interface MarketForecast {
@@ -181,13 +189,15 @@ function gaussian(random: () => number): number {
 }
 
 function quantiles(values: number[]): Quantiles {
-  if (!values.length) return { mean: 0, p10: 0, median: 0, p90: 0 };
+  if (!values.length) return { mean: 0, p10: 0, p25: 0, median: 0, p75: 0, p90: 0 };
   const sorted = [...values].sort((a, b) => a - b);
   const at = (q: number) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
   return {
     mean: sorted.reduce((sum, v) => sum + v, 0) / sorted.length,
     p10: at(0.1),
+    p25: at(0.25),
     median: at(0.5),
+    p75: at(0.75),
     p90: at(0.9),
   };
 }
@@ -297,6 +307,7 @@ export function forecastMarket(input: MarketInput, options: MarketOptions): Mark
   const sold = new Map<string, number>();
   const buyers = new Map<string, Map<string, number>>();
   const prices = new Map<string, number[]>();
+  const toWin = new Map<string, number[]>();
   const teamBudget = new Map<string, number[]>();
   const teamSpend = new Map<string, number[]>();
   const teamMaxBid = new Map<string, number[]>();
@@ -372,6 +383,7 @@ export function forecastMarket(input: MarketInput, options: MarketOptions): Mark
       .sort((a, b) => b.key - a.key)
       .map((entry) => entry.p);
     const taken = new Set<string>();
+    const bestBid = new Map<string, number>();
     const buy = (team: RunTeam, player: PlayerProjection, price: number) => {
       team.budget -= price;
       team.spent += price;
@@ -411,6 +423,7 @@ export function forecastMarket(input: MarketInput, options: MarketOptions): Mark
       if (!bids.length) continue;
       bids.sort((a, b) => b.bid - a.bid || random() - 0.5);
       const [best, second] = bids;
+      bestBid.set(player.player.id, best.bid);
       const price = second ? Math.min(best.bid, second.bid + 1) : 1;
       buy(best.team, player, price);
     }
@@ -426,6 +439,11 @@ export function forecastMarket(input: MarketInput, options: MarketOptions): Mark
       }
     }
     for (const team of runTeams) teamSpend.get(team.id)!.push(team.spent);
+    for (const player of pool) {
+      const list = toWin.get(player.player.id) ?? [];
+      list.push((bestBid.get(player.player.id) ?? 0) + 1);
+      toWin.set(player.player.id, list);
+    }
   }
 
   const teams: TeamForecast[] = input.teams.map((marketTeam) => {
@@ -484,6 +502,7 @@ export function forecastMarket(input: MarketInput, options: MarketOptions): Mark
         .map(([teamId, n]) => ({ teamId, p: n / runs }))
         .sort((a, b) => b.p - a.p),
       price: list.length ? quantiles(list) : null,
+      priceToWin: quantiles(toWin.get(id) ?? [1]),
     });
   }
   players.sort(

@@ -97,6 +97,8 @@ for (const width of [390, 1280]) {
       '/classifica',
       '/asta/modello',
       '/asta/avversari',
+      '/asta/piano',
+      '/asta/scheda',
     ];
     for (const path of paths) {
       await page.goto(path);
@@ -182,4 +184,41 @@ test('la previsione degli avversari mostra svincoli, acquisti e prezzi', async (
       .getByRole('region', { name: 'Probabili svincoli di Fc Better Call Frank' })
       .getByText('Nessuno probabile.'),
   ).toBeVisible();
+});
+
+test('il piano propone svincoli e obiettivi e dipende dal rimborso', async ({ page }) => {
+  await page.goto('/asta/piano');
+  await expect(page.getByRole('heading', { level: 1, name: 'Il nostro piano' })).toBeVisible();
+  const targets = page.getByRole('table', { name: /Giocatori da comprare/ });
+  await expect(targets.getByRole('row').nth(1)).toBeVisible();
+  await expect(page.getByText(/Il rimborso non è ancora noto/)).toBeVisible();
+
+  await page.getByRole('combobox', { name: 'Rimborso agli svincoli' }).selectOption('nessuno');
+  await expect(page).toHaveURL(/rimborso=nessuno/);
+  await expect(targets.getByRole('row').nth(1)).toBeVisible();
+});
+
+test('la scheda live ricalcola il piano a ogni acquisto e lo ricorda', async ({ page }) => {
+  await page.goto('/asta/scheda');
+  await page.evaluate(() => localStorage.removeItem('fantalist-asta-live-v1'));
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 1, name: 'Scheda live' })).toBeVisible();
+  const left = page.getByText('Crediti rimasti').locator('xpath=..').locator('dd').first();
+  const before = Number(await left.textContent());
+
+  await page.getByRole('searchbox', { name: 'Cerca un giocatore' }).fill('noslin');
+  await page
+    .getByRole('button', { name: /Noslin/ })
+    .first()
+    .click();
+  await expect(page.getByTestId('live-advice')).toBeVisible();
+  await page.getByRole('spinbutton', { name: 'Prezzo pagato' }).fill('10');
+  await page.getByRole('button', { name: 'Preso da noi' }).click();
+  await expect(left).toHaveText(String(before - 10));
+  await expect(page.getByText(/Noslin a 10/)).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByText(/Noslin a 10/)).toBeVisible();
+  await page.getByRole('button', { name: 'Annulla acquisto di Noslin' }).click();
+  await expect(left).toHaveText(String(before));
 });

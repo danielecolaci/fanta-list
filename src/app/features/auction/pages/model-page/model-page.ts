@@ -67,6 +67,9 @@ export class ModelPage {
   readonly data = input<string>();
   readonly coppe = input<string>();
   readonly ordine = input<string>();
+  /** Settings of the other auction pages, passed on by the tabs. */
+  readonly rimborso = input<string>();
+  readonly prudenza = input<string>();
 
   readonly auction = inject(AuctionDataService);
   readonly league = inject(LeagueService);

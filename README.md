@@ -16,6 +16,8 @@ calendario, risultati e classifica. Tutto è esportabile.
 | `/classifica`     | Classifica completa (G, V, N, P, GF, GS, DR, forma, Pt totali, Pt) e classifica a una giornata passata (`?giornata=5`) con le variazioni di posizione.                                                                                   |
 | `/asta/modello`   | Modello dei punti attesi per l’asta di riparazione: difensori, centrocampisti e attaccanti con probabilità di voto, fantavoto atteso e valore sopra il rimpiazzo, giornata per giornata (`?ruolo=A&chi=liberi&data=2027-02-14&coppe=0`). |
 | `/asta/avversari` | Previsione delle altre squadre: svincoli probabili, crediti all’asta, posti da riempire, acquisti probabili e prezzi previsti con le squadre favorite (`?rimborso=meta\|quotazione\|pieno\|nessuno`).                                    |
+| `/asta/piano`     | Il nostro piano: svincoli consigliati, obiettivi con prezzo previsto e rilancio massimo, rosa dopo l’asta e occasioni (`?prudenza=bassa\|media\|alta`).                                                                                  |
+| `/asta/scheda`    | Scheda live per il giorno dell’asta: si segna chi viene preso e a quanto, e il piano si ricalcola; tutto resta salvato nel browser.                                                                                                      |
 
 La navigazione è nella barra in alto da desktop e nella tab bar in basso da smartphone; ogni vista
 ha un URL condivisibile e Indietro/Avanti ripristinano la posizione.
@@ -139,6 +141,12 @@ La previsione degli avversari (`src/app/features/auction/models/market.ts`) stim
 squadra (chi vale meno di un rimpiazzo prendibile a poco, chi è fuori per la stagione) e simula 400
 volte l’asta a voce: vince chi rilancia di più e paga 1 credito più del secondo. Il rimborso degli
 svincoli è uno scenario finché la regola non è nota.
+
+Il nostro piano (`src/app/features/auction/models/plan.ts`) dà a ogni ruolo un valore che pesa per
+intero i titolari e poco le riserve, trova con la programmazione dinamica gli acquisti migliori nei
+crediti (i prezzi sono quelli che battono gli altri nella simulazione) e aggiunge uno svincolo alla
+volta finché fa guadagnare almeno 2 punti. “Fino a” è il prezzo oltre il quale conviene il piano senza
+quel giocatore.
 
 Per aggiornare i dati con Claude Code c’è la skill `aggiorna-dati-asta` (`.claude/skills/`): scarica le
 pagine con `scripts/asta/fetch-fantacalcio.mjs`, ricostruisce i file con

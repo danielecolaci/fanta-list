@@ -48,6 +48,8 @@ export class OpponentsPage {
   readonly coppe = input<string>();
   readonly rimborso = input<string>();
   readonly ruolo = input<string>();
+  /** Setting of the plan page, passed on by the tabs. */
+  readonly prudenza = input<string>();
 
   readonly auction = inject(AuctionDataService);
   readonly league = inject(LeagueService);

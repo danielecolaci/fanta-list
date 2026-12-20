@@ -12,6 +12,14 @@ import {
   PlayerProjection,
   projectAll,
 } from '../models/expected-points';
+import {
+  forecastMarket,
+  MarketForecast,
+  OwnedPlayer,
+  refundFor,
+  RefundRule,
+} from '../models/market';
+import { OwnedForPlan, PLAN, PlanCandidate, PlanInput } from '../models/plan';
 
 /** Loads the listone and the data the repair-auction model reads. */
 @Injectable({ providedIn: 'root' })
@@ -82,6 +90,76 @@ export class AuctionDataService {
     return config?.auctionDate ?? '';
   }
 
+  /**
+   * Everything our plan needs: the market forecast without us (what we must beat), our
+   * field players with their refunds and the candidates with the price to win them.
+   */
+  planContext(options: {
+    auctionDate: string;
+    cups: boolean;
+    refund: RefundRule;
+    caution: Caution;
+  }): PlanContext | null {
+    const projections = this.project(options.auctionDate, options.cups);
+    const standings = this.league.standings();
+    const myId = this.league.info()?.myTeamId;
+    const me = myId ? this.league.team(myId) : null;
+    if (!projections.length || !standings.length || !me) return null;
+    const byId = new Map(projections.map((p) => [p.player.id, p]));
+    const others: OwnedPlayer[] = [];
+    const mine: OwnedForPlan[] = [];
+    for (const [id, entry] of this.rosterEntries()) {
+      const projection = byId.get(id);
+      if (!projection) continue;
+      const { cost, quotation } = entry.player;
+      if (entry.teamId === me.id) {
+        mine.push({ projection, cost, refund: refundFor(options.refund, cost, quotation) });
+      } else {
+        others.push({ teamId: entry.teamId, projection, cost, quotation });
+      }
+    }
+    const leader = standings[0].points;
+    const forecast = forecastMarket(
+      {
+        teams: standings
+          .filter((row) => row.team.id !== me.id)
+          .map((row) => ({
+            team: row.team,
+            position: row.position,
+            points: row.points,
+            gapToTop: leader - row.points,
+            teamsCount: standings.length,
+          })),
+        projections,
+        owned: others,
+      },
+      { refund: options.refund },
+    );
+    const mineIds = new Set(mine.map((m) => m.projection.player.id));
+    const all: PlanCandidate[] = forecast.players
+      .filter((p) => !mineIds.has(p.projection.player.id))
+      .map((p) => ({
+        projection: p.projection,
+        price: p.priceToWin[CAUTION_QUANTILE[options.caution]],
+        pAvailable: p.pAvailable,
+        owner: p.owner,
+      }));
+    const candidates: PlanCandidate[] = [];
+    for (const role of ['D', 'C', 'A'] as const) {
+      candidates.push(
+        ...all
+          .filter((c) => c.projection.role === role && c.pAvailable >= PLAN.minAvailable)
+          .sort((a, b) => b.projection.value - a.projection.value)
+          .slice(0, PLAN.candidatesPerRole),
+      );
+    }
+    return {
+      forecast,
+      input: { credits: me.credits, owned: mine, candidates },
+      all,
+    };
+  }
+
   load(): void {
     this.request?.unsubscribe();
     this.loadingState.set(true);
@@ -117,4 +195,22 @@ export class AuctionDataService {
       },
     });
   }
+}
+
+export type Caution = 'bassa' | 'media' | 'alta';
+
+/** Which price to plan with: the higher, the likelier we win at that price. */
+export const CAUTION_QUANTILE = { bassa: 'median', media: 'p75', alta: 'p90' } as const;
+
+export const CAUTIONS: readonly { value: Caution; label: string }[] = [
+  { value: 'media', label: 'Media: prezzi che vincono 3 volte su 4' },
+  { value: 'alta', label: 'Alta: prezzi che vincono 9 volte su 10' },
+  { value: 'bassa', label: 'Bassa: prezzi mediani' },
+];
+
+export interface PlanContext {
+  forecast: MarketForecast;
+  input: PlanInput;
+  /** Every player that may be up for auction, not ours, with the price to win him. */
+  all: PlanCandidate[];
 }

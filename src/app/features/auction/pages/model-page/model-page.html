@@ -13,7 +13,12 @@
     }
   </app-page-header>
 
-  <app-auction-tabs [data]="data()" [coppe]="coppe()" />
+  <app-auction-tabs
+    [data]="data()"
+    [coppe]="coppe()"
+    [rimborso]="rimborso()"
+    [prudenza]="prudenza()"
+  />
 
   @if (auction.context() && league.data()) {
     <section
