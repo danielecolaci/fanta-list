@@ -1,0 +1,174 @@
+<div class="mx-auto max-w-7xl px-3 pb-10 sm:px-6 lg:px-8">
+  <app-page-header
+    [eyebrow]="league.info()?.competition ?? 'Campionato'"
+    heading="Calendario"
+    [description]="
+      league.rounds().length +
+      ' giornate · ' +
+      league.playedRounds() +
+      ' giocate. Tocca una squadra per la sua scheda.'
+    "
+  >
+    @if (payload(); as p) {
+      <app-export-menu [payload]="p" />
+    }
+  </app-page-header>
+
+  @if (league.data()) {
+    <div
+      class="z-20 -mx-3 mb-5 lg:sticky lg:top-0 border-y border-slate-200 bg-slate-50/95 px-3 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 print:hidden dark:border-slate-800 dark:bg-slate-950/95"
+    >
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="calendar-team" class="sr-only">Squadra</label>
+        <select
+          id="calendar-team"
+          #teamSelect
+          (change)="update({ squadra: teamSelect.value || null })"
+          class="min-h-11 min-w-0 basis-full rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold sm:basis-64 dark:border-slate-700 dark:bg-slate-900"
+        >
+          <option value="" [selected]="!team()">Tutte le squadre</option>
+          @for (t of league.teams(); track t.id) {
+            <option [value]="t.id" [selected]="t.id === team()?.id">
+              {{ t.name }}{{ league.isMine(t.id) ? ' (noi)' : '' }}
+            </option>
+          }
+        </select>
+        <fieldset
+          class="flex rounded-lg border border-slate-200 bg-white p-0.5 dark:border-slate-700 dark:bg-slate-900"
+        >
+          <legend class="sr-only">Giornate da mostrare</legend>
+          @for (f of filters; track f.value) {
+            <label
+              class="flex min-h-10 cursor-pointer items-center rounded-md px-3 text-sm font-semibold has-checked:bg-slate-900 has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-emerald-500 dark:has-checked:bg-white dark:has-checked:text-slate-900"
+            >
+              <input
+                type="radio"
+                name="round-filter"
+                class="sr-only"
+                [value]="f.value"
+                [checked]="filter() === f.value"
+                (change)="update({ stato: f.value === 'tutte' ? null : f.value })"
+              />
+              {{ f.label }}
+            </label>
+          }
+        </fieldset>
+        <div class="flex items-center gap-2 sm:ml-auto">
+          @if (league.myTeam(); as mine) {
+            @if (team()?.id !== mine.id) {
+              <button
+                type="button"
+                (click)="update({ squadra: mine.id })"
+                class="min-h-10 rounded-lg border border-emerald-300 bg-emerald-50 px-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+              >
+                Solo {{ mine.name }}
+              </button>
+            }
+          }
+          @if (league.nextRound(); as next) {
+            <button
+              type="button"
+              (click)="goTo(next.round)"
+              class="min-h-10 rounded-lg bg-emerald-700 px-3 text-sm font-semibold text-white hover:bg-emerald-800"
+            >
+              Prossima: {{ next.round }}ª
+            </button>
+          }
+        </div>
+      </div>
+      <nav aria-label="Vai alla giornata" class="mt-3 -mb-1 overflow-x-auto pb-1">
+        <ol class="flex gap-1">
+          @for (r of league.rounds(); track r.round) {
+            <li>
+              <button
+                type="button"
+                (click)="goTo(r.round)"
+                class="flex size-9 items-center justify-center rounded-lg text-xs font-bold tabular-nums"
+                [class]="
+                  r.round === league.nextRound()?.round
+                    ? 'bg-emerald-700 text-white'
+                    : isPlayed(r)
+                      ? 'bg-slate-200 text-slate-700 hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                      : 'border border-slate-200 text-slate-500 hover:bg-white dark:border-slate-800 dark:text-slate-400 dark:hover:bg-slate-900'
+                "
+                [attr.aria-label]="r.round + 'ª giornata' + (isPlayed(r) ? ', giocata' : '')"
+              >
+                {{ r.round }}
+              </button>
+            </li>
+          }
+        </ol>
+      </nav>
+    </div>
+
+    @if (team(); as t) {
+      <p class="mb-4 flex flex-wrap items-center gap-2 text-sm">
+        Partite di
+        <a [routerLink]="['/squadre', t.id]" class="font-bold hover:underline">{{ t.name }}</a>
+        <button
+          type="button"
+          (click)="update({ squadra: null })"
+          class="rounded-full border border-slate-300 px-2.5 py-1 text-xs font-semibold hover:bg-white print:hidden dark:border-slate-700 dark:hover:bg-slate-900"
+        >
+          Mostra tutte ✕
+        </button>
+      </p>
+    }
+
+    @if (visibleRounds().length) {
+      <div class="grid gap-4 md:grid-cols-2">
+        @for (round of visibleRounds(); track round.round) {
+          <section
+            [id]="'giornata-' + round.round"
+            tabindex="-1"
+            [attr.aria-labelledby]="'giornata-title-' + round.round"
+            class="scroll-mt-4 rounded-2xl lg:scroll-mt-44 border bg-white p-3 outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:p-4 dark:bg-slate-900"
+            [class]="
+              round.round === league.nextRound()?.round
+                ? 'border-emerald-400 dark:border-emerald-800'
+                : 'border-slate-200 dark:border-slate-800'
+            "
+          >
+            <header class="mb-2 flex items-center justify-between gap-2 px-1">
+              <h2 [id]="'giornata-title-' + round.round" class="font-bold">
+                {{ round.round }}ª giornata
+                <span class="ml-1 text-xs font-medium text-slate-500 dark:text-slate-400"
+                  >{{ round.serieARound }}ª di Serie A</span
+                >
+              </h2>
+              @if (isPlayed(round)) {
+                <span
+                  class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                  >Giocata</span
+                >
+              } @else if (round.round === league.nextRound()?.round) {
+                <span
+                  class="rounded-full bg-emerald-700 px-2 py-0.5 text-[11px] font-bold text-white"
+                  >Prossima</span
+                >
+              } @else {
+                <span
+                  class="rounded-full border border-slate-200 px-2 py-0.5 text-[11px] font-semibold text-slate-500 dark:border-slate-700 dark:text-slate-400"
+                  >Da giocare</span
+                >
+              }
+            </header>
+            <ul class="grid gap-0.5">
+              @for (match of round.matches; track match.home) {
+                <li><app-match-row [match]="match" /></li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+    } @else {
+      <p
+        class="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
+      >
+        Nessuna giornata con questi filtri.
+      </p>
+    }
+  } @else {
+    <app-league-status />
+  }
+</div>

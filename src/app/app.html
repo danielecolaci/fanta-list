@@ -1,1 +1,130 @@
-<router-outlet />
+<a
+  href="#main"
+  class="fixed top-2 left-2 z-50 -translate-y-24 rounded-lg bg-emerald-700 px-4 py-3 font-semibold text-white focus:translate-y-0 print:hidden"
+  >Vai al contenuto</a
+>
+
+<header
+  class="border-b border-slate-200 bg-white print:hidden dark:border-slate-800 dark:bg-slate-950"
+>
+  <div
+    class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-3 py-2.5 sm:px-6 lg:px-8"
+  >
+    <a
+      routerLink="/"
+      aria-label="FantaList, home"
+      class="flex min-h-11 items-center gap-2.5 rounded-lg"
+    >
+      <svg aria-hidden="true" class="size-9 shrink-0" viewBox="0 0 48 48" fill="none">
+        <rect width="48" height="48" rx="12" fill="#047857" />
+        <path d="M15 12h21v6H22v6h11v6H22v10h-7z" fill="white" />
+        <path d="M9 8v30" stroke="#6ee7b7" stroke-width="2" />
+      </svg>
+      <span class="leading-tight">
+        <span class="block text-lg font-black tracking-tight"
+          >FANTA<span class="font-normal text-slate-500 dark:text-slate-400">LIST</span></span
+        >
+        @if (league.info(); as info) {
+          <span
+            class="block max-w-44 truncate text-[11px] font-medium text-slate-500 sm:max-w-none dark:text-slate-400"
+            >{{ info.name }}</span
+          >
+        }
+      </span>
+    </a>
+
+    <nav aria-label="Sezioni" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        @for (item of nav; track item.path) {
+          <li>
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="nav-active"
+              [routerLinkActiveOptions]="{ exact: item.exact }"
+              ariaCurrentWhenActive="page"
+              class="nav-link flex min-h-11 items-center gap-2 rounded-lg px-3.5 text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-900 dark:hover:text-white"
+            >
+              <svg
+                aria-hidden="true"
+                class="size-4.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path [attr.d]="item.icon" />
+              </svg>
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    @if (league.myTeam(); as mine) {
+      <a
+        [routerLink]="['/squadre', mine.id]"
+        class="flex min-h-11 items-center gap-2 rounded-full border border-slate-200 py-1 pr-3 pl-1 text-sm font-bold hover:bg-slate-100 dark:border-slate-800 dark:hover:bg-slate-900"
+        [attr.aria-label]="'La mia squadra: ' + mine.name + ', ' + mine.credits + ' crediti'"
+      >
+        <span
+          class="flex size-8 items-center justify-center rounded-full text-[11px] font-black text-white"
+          [style.background]="mine.color"
+          aria-hidden="true"
+          >{{ mine.short }}</span
+        >
+        <span class="tabular-nums"
+          >{{ mine.credits
+          }}<span class="ml-0.5 text-xs font-medium text-slate-500 dark:text-slate-400"
+            >cr</span
+          ></span
+        >
+      </a>
+    }
+  </div>
+</header>
+
+<main
+  id="main"
+  tabindex="-1"
+  class="pb-[calc(4.5rem+env(safe-area-inset-bottom))] outline-none lg:pb-0 print:pb-0"
+>
+  <router-outlet />
+</main>
+
+<nav
+  aria-label="Sezioni"
+  class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden print:hidden dark:border-slate-800 dark:bg-slate-950/95"
+>
+  <ul class="mx-auto grid max-w-xl grid-cols-5">
+    @for (item of nav; track item.path) {
+      <li>
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="tab-active"
+          [routerLinkActiveOptions]="{ exact: item.exact }"
+          ariaCurrentWhenActive="page"
+          class="tab-link flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400"
+        >
+          <span class="tab-pill flex h-7 w-12 items-center justify-center rounded-full">
+            <svg
+              aria-hidden="true"
+              class="size-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path [attr.d]="item.icon" />
+            </svg>
+          </span>
+          {{ item.short }}
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

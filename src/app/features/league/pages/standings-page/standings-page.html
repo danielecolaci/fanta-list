@@ -1,0 +1,163 @@
+<div class="mx-auto max-w-7xl px-3 pb-10 sm:px-6 lg:px-8">
+  <app-page-header
+    [eyebrow]="league.info()?.competition ?? 'Campionato'"
+    heading="Classifica"
+    [description]="
+      'Dopo la ' +
+      round() +
+      'ª giornata. 3 punti a vittoria, 1 a pareggio; a parità contano i Pt totali.'
+    "
+  >
+    @if (rounds().length > 1) {
+      <label for="standings-round" class="sr-only">Classifica dopo la giornata</label>
+      <select
+        id="standings-round"
+        #roundSelect
+        (change)="setRound(roundSelect.value)"
+        class="min-h-10 rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold dark:border-slate-700 dark:bg-slate-900"
+      >
+        @for (r of rounds(); track r) {
+          <option [value]="'' + r" [selected]="r === round()">
+            Dopo la {{ r }}ª{{ r === league.playedRounds() ? ' (attuale)' : '' }}
+          </option>
+        }
+      </select>
+    }
+    @if (payload(); as p) {
+      <app-export-menu [payload]="p" />
+    }
+  </app-page-header>
+
+  @if (league.data()) {
+    <div
+      class="overflow-x-auto rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
+    >
+      <table class="w-full text-sm">
+        <caption class="sr-only">
+          Classifica dopo la
+          {{
+            round()
+          }}ª giornata
+        </caption>
+        <thead
+          class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold tracking-wide text-slate-500 uppercase dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-400"
+        >
+          <tr>
+            <th scope="col" class="w-10 py-3 pl-3 text-right">#</th>
+            <th scope="col" class="px-3 py-3 text-left">Squadra</th>
+            <th scope="col" class="hidden px-2 py-3 text-right sm:table-cell print:table-cell">
+              <abbr title="Giocate">G</abbr>
+            </th>
+            <th scope="col" class="hidden px-2 py-3 text-right sm:table-cell print:table-cell">
+              <abbr title="Vinte">V</abbr>
+            </th>
+            <th scope="col" class="hidden px-2 py-3 text-right sm:table-cell print:table-cell">
+              <abbr title="Pareggiate">N</abbr>
+            </th>
+            <th scope="col" class="hidden px-2 py-3 text-right sm:table-cell print:table-cell">
+              <abbr title="Perse">P</abbr>
+            </th>
+            <th scope="col" class="hidden px-2 py-3 text-right md:table-cell print:table-cell">
+              <abbr title="Gol fatti">GF</abbr>
+            </th>
+            <th scope="col" class="hidden px-2 py-3 text-right md:table-cell print:table-cell">
+              <abbr title="Gol subiti">GS</abbr>
+            </th>
+            <th scope="col" class="px-2 py-3 text-right">
+              <abbr title="Differenza reti">DR</abbr>
+            </th>
+            <th scope="col" class="hidden px-2 py-3 text-right lg:table-cell print:table-cell">
+              Forma
+            </th>
+            <th scope="col" class="hidden px-2 py-3 text-right sm:table-cell print:table-cell">
+              <abbr title="Punti totali (fantapunti)">Pt tot.</abbr>
+            </th>
+            <th scope="col" class="py-3 pr-4 pl-2 text-right">
+              <abbr title="Punti in classifica">Pt</abbr>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          @for (row of rows(); track row.team.id) {
+            @let mine = league.isMine(row.team.id);
+            @let move = movement().get(row.team.id) ?? 0;
+            <tr [class]="mine ? 'bg-emerald-50 font-semibold dark:bg-emerald-950/40' : ''">
+              <td class="py-2.5 pl-3 text-right">
+                <span class="block font-black tabular-nums">{{ row.position }}</span>
+                @if (move !== 0) {
+                  <span
+                    class="block text-[10px] font-bold tabular-nums"
+                    [class]="
+                      move > 0
+                        ? 'text-emerald-600 dark:text-emerald-400'
+                        : 'text-rose-600 dark:text-rose-400'
+                    "
+                    [attr.aria-label]="
+                      move > 0
+                        ? 'guadagnate ' + move + ' posizioni'
+                        : 'perse ' + -move + ' posizioni'
+                    "
+                    >{{ move > 0 ? '▲' + move : '▼' + -move }}</span
+                  >
+                }
+              </td>
+              <th scope="row" class="px-3 py-2.5 text-left font-normal">
+                <a
+                  [routerLink]="['/squadre', row.team.id]"
+                  class="flex min-h-10 items-center gap-2.5 rounded hover:underline"
+                >
+                  <app-team-badge [team]="row.team" size="sm" />
+                  <span class="min-w-0">
+                    <span class="block leading-tight font-semibold" [class.font-black]="mine">{{
+                      row.team.name
+                    }}</span>
+                    <span class="block text-xs text-slate-500 sm:hidden dark:text-slate-400"
+                      >{{ row.won }}V {{ row.drawn }}N {{ row.lost }}P ·
+                      {{ fmt(row.totalScore) }} pt tot.</span
+                    >
+                  </span>
+                </a>
+              </th>
+              <td class="hidden px-2 py-2.5 text-right tabular-nums sm:table-cell print:table-cell">
+                {{ row.played }}
+              </td>
+              <td class="hidden px-2 py-2.5 text-right tabular-nums sm:table-cell print:table-cell">
+                {{ row.won }}
+              </td>
+              <td class="hidden px-2 py-2.5 text-right tabular-nums sm:table-cell print:table-cell">
+                {{ row.drawn }}
+              </td>
+              <td class="hidden px-2 py-2.5 text-right tabular-nums sm:table-cell print:table-cell">
+                {{ row.lost }}
+              </td>
+              <td class="hidden px-2 py-2.5 text-right tabular-nums md:table-cell print:table-cell">
+                {{ row.goalsFor }}
+              </td>
+              <td class="hidden px-2 py-2.5 text-right tabular-nums md:table-cell print:table-cell">
+                {{ row.goalsAgainst }}
+              </td>
+              <td class="px-2 py-2.5 text-right tabular-nums">
+                {{ row.goalDifference > 0 ? '+' : '' }}{{ row.goalDifference }}
+              </td>
+              <td class="hidden px-2 py-2.5 text-right lg:table-cell print:table-cell">
+                <app-form-strip [form]="row.form" />
+              </td>
+              <td class="hidden px-2 py-2.5 text-right tabular-nums sm:table-cell print:table-cell">
+                {{ fmt(row.totalScore) }}
+              </td>
+              <td class="py-2.5 pr-4 pl-2 text-right text-base font-black tabular-nums">
+                {{ row.points }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+      Ordine: punti, poi Pt totali, poi differenza reti e gol fatti. Le frecce indicano le posizioni
+      rispetto alla giornata precedente.
+    </p>
+  } @else {
+    <app-league-status />
+  }
+</div>

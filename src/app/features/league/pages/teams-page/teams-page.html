@@ -1,0 +1,121 @@
+<div class="mx-auto max-w-7xl px-3 pb-10 sm:px-6 lg:px-8">
+  <app-page-header
+    [eyebrow]="league.info()?.name ?? 'Lega'"
+    heading="Squadre e rose"
+    description="Rose complete, crediti residui e allenatori di tutte le fantasquadre."
+  >
+    @if (creditsPayload(); as payload) {
+      <app-export-menu [payload]="payload" label="Crediti" />
+    }
+    @if (rostersPayload(); as payload) {
+      <app-export-menu [payload]="payload" label="Tutte le rose" />
+    }
+  </app-page-header>
+
+  @if (league.data()) {
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-3 print:hidden">
+      <p class="text-sm text-slate-500 dark:text-slate-400">
+        {{ league.teams().length }} squadre · budget {{ league.info()?.budget }} crediti
+      </p>
+      <fieldset class="flex items-center gap-2">
+        <legend class="sr-only">Ordina le squadre</legend>
+        <span aria-hidden="true" class="text-xs font-semibold text-slate-500 dark:text-slate-400"
+          >Ordina</span
+        >
+        <div
+          class="flex rounded-lg border border-slate-200 bg-white p-0.5 dark:border-slate-700 dark:bg-slate-900"
+        >
+          @for (option of sorts; track option.value) {
+            <label
+              class="flex min-h-9 cursor-pointer items-center rounded-md px-3 text-sm font-semibold has-checked:bg-slate-900 has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-emerald-500 dark:has-checked:bg-white dark:has-checked:text-slate-900"
+            >
+              <input
+                type="radio"
+                name="team-sort"
+                class="sr-only"
+                [value]="option.value"
+                [checked]="sort() === option.value"
+                (change)="sort.set(option.value)"
+              />
+              {{ option.label }}
+            </label>
+          }
+        </div>
+      </fieldset>
+    </div>
+
+    <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      @for (card of cards(); track card.team.id) {
+        <li>
+          <a
+            [routerLink]="['/squadre', card.team.id]"
+            class="group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white p-5 transition hover:-translate-y-0.5 hover:shadow-lg dark:bg-slate-900"
+            [class]="
+              card.mine
+                ? 'border-emerald-400 ring-1 ring-emerald-400 dark:border-emerald-700 dark:ring-emerald-700'
+                : 'border-slate-200 dark:border-slate-800'
+            "
+          >
+            <span
+              aria-hidden="true"
+              class="absolute inset-x-0 top-0 h-1"
+              [style.background]="card.team.color"
+            ></span>
+            <span class="flex items-center gap-3">
+              <app-team-badge [team]="card.team" size="lg" />
+              <span class="min-w-0 flex-1">
+                <span class="flex items-center gap-2">
+                  <span class="truncate text-lg font-extrabold group-hover:underline">{{
+                    card.team.name
+                  }}</span>
+                  @if (card.mine) {
+                    <span
+                      class="shrink-0 rounded-full bg-emerald-700 px-2 py-0.5 text-[10px] font-black tracking-wide text-white"
+                      >NOI</span
+                    >
+                  }
+                </span>
+                <span class="block truncate text-sm text-slate-500 dark:text-slate-400">{{
+                  card.team.owners.join(', ')
+                }}</span>
+              </span>
+            </span>
+            <dl class="mt-5 grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-xl bg-slate-50 px-2 py-2.5 dark:bg-slate-950/60">
+                <dt class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  Crediti
+                </dt>
+                <dd class="text-xl font-black text-emerald-700 tabular-nums dark:text-emerald-400">
+                  {{ card.team.credits }}
+                </dd>
+              </div>
+              <div class="rounded-xl bg-slate-50 px-2 py-2.5 dark:bg-slate-950/60">
+                <dt class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  Posizione
+                </dt>
+                <dd class="text-xl font-black tabular-nums">{{ card.standing?.position }}ª</dd>
+              </div>
+              <div class="rounded-xl bg-slate-50 px-2 py-2.5 dark:bg-slate-950/60">
+                <dt class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Punti</dt>
+                <dd class="text-xl font-black tabular-nums">{{ card.standing?.points }}</dd>
+              </div>
+            </dl>
+            <span
+              class="mt-4 flex items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400"
+            >
+              <span
+                >{{ card.team.roster.length }} calciatori · spesi {{ card.totals.cost }} · FVMp
+                {{ card.totals.fvm }}</span
+              >
+              @if (card.standing?.form?.length) {
+                <app-form-strip [form]="card.standing!.form" />
+              }
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  } @else {
+    <app-league-status />
+  }
+</div>

@@ -58,7 +58,7 @@ test.afterEach(async ({ page }) => {
 });
 
 async function openList(page: Page, query = ''): Promise<void> {
-  await page.goto(`/${query}`);
+  await page.goto(`/listone${query}`);
   await expect(page.locator('[aria-label="Caricamento calciatori"]')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Impossibile caricare il listone.' })).toHaveCount(
     0,
@@ -508,7 +508,7 @@ test('skeleton mobile e righe skeleton desktop durante il caricamento del JSON',
       });
     });
     try {
-      await page.goto('/', { waitUntil: 'domcontentloaded' });
+      await page.goto('/listone', { waitUntil: 'domcontentloaded' });
       const skeleton = page.locator('[aria-label="Caricamento calciatori"]');
       await expect(skeleton).toBeVisible();
       await expect(skeleton).toHaveAttribute('aria-busy', 'true');
@@ -536,7 +536,7 @@ test('errore JSON recuperabile con Riprova senza ricaricare la pagina', async ({
         : { status: 200, contentType: 'application/json', body: JSON.stringify(players) },
     );
   });
-  await page.goto('/');
+  await page.goto('/listone');
   const error = page.getByRole('alert');
   await expect(error).toBeVisible();
   await page.screenshot({ path: 'test-results/error.png' });

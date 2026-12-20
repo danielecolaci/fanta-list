@@ -1,7 +1,26 @@
 # FantaList · 2026/27
 
-Applicazione per consultare il listone durante l’asta: ricerca immediata, FVM e quotazioni visibili,
-filtri combinati e stato dei calciatori salvato nel browser.
+Applicazione della lega **FantaFantastiche 2026** (Campionato Frizzantino Strafiziante) per la
+squadra **BEERMINGHAM**: listone degli svincolati per l’asta, rose e crediti di tutte le squadre,
+calendario, risultati e classifica. Tutto è esportabile.
+
+## Pagine
+
+| Percorso       | Contenuto                                                                                                                                                                    |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`            | Home di Beermingham: posizione, punti, crediti, forma, prossima partita con precedenti, ultimi risultati, ultima giornata, mini classifica e crediti di tutti per l’asta.    |
+| `/listone`     | Listone degli svincolati con filtri e stato d’asta.                                                                                                                          |
+| `/squadre`     | Tutte le fantasquadre: crediti, posizione, punti, forma; ordinabili.                                                                                                         |
+| `/squadre/:id` | Scheda squadra: rosa per ruolo con subtotali (`?ordine=costo\|fvm\|nome`) e calendario con risultati (`?tab=calendario`). Selettore e frecce per passare alle altre squadre. |
+| `/calendario`  | Le 35 giornate, filtrabili per squadra e stato (`?squadra=beermingham&stato=giocate`), salto rapido a ogni giornata (`#giornata-13`).                                        |
+| `/classifica`  | Classifica completa (G, V, N, P, GF, GS, DR, forma, Pt totali, Pt) e classifica a una giornata passata (`?giornata=5`) con le variazioni di posizione.                       |
+
+La navigazione è nella barra in alto da desktop e nella tab bar in basso da smartphone; ogni vista
+ha un URL condivisibile e Indietro/Avanti ripristinano la posizione.
+
+**Esporta** (rose, crediti, calendari, classifica): Excel (CSV con `;` e virgola decimale),
+condivisione nativa (WhatsApp, Telegram…) dove disponibile, copia testo, file `.txt` e stampa/PDF
+con impaginazione chiara.
 
 ## Avvio
 
@@ -32,13 +51,28 @@ Il JSON è già incluso: **non occorrono Python e OCR per usare l’app**.
 I filtri sono condivisibili e ripristinabili dalla URL:
 
 ```text
-/?role=A&roles=Pc&team=Inter&minFvm=50&sort=fvm-desc
+/listone?role=A&roles=Pc&team=Inter&minFvm=50&sort=fvm-desc
 ```
 
 Parametri: `role`, `roles`, `team`, `q`, `minFvm`, `maxFvm`, `minQuotation`, `maxQuotation`, `sort`.
 I multiselect usano valori separati da virgola. Reset filtri non cancella lo stato d’asta.
 
 ## Dati
+
+### Lega (`public/data/league.json`)
+
+- `league`: nome, competizione, budget (500), `myTeamId` (`beermingham`) e data di aggiornamento.
+- `teams`: 10 squadre con sigla, allenatori, crediti residui, colore e rosa di 28 calciatori
+  (ruolo, nome, squadra, Q. att., FVMp, V. acq.). Per ogni squadra spesi + crediti = 500.
+- `rounds`: 35 giornate (giornata di Serie A = giornata + 3) con le partite; `result` è `null`
+  finché non si gioca, altrimenti `{ homeGoals, awayGoals, homeScore, awayScore }`.
+
+La classifica non è salvata: si calcola dai risultati (3 punti a vittoria, 1 a pareggio; a parità
+Pt totali, differenza reti, gol fatti). **Per aggiornare dopo una giornata** basta compilare i
+`result` di quella giornata; dopo l’asta si aggiornano `roster` e `credits`. Il file è validato al
+caricamento e un dato malformato mostra un errore invece di sparire.
+
+### Listone (`public/data/players.json`)
 
 Sorgente dei valori: `public/data/lista.pdf` (Listone Calciatori 2026/27, sei pagine immagine).
 Il frontend carica `/data/players.json` e non esegue PDF parsing o OCR.

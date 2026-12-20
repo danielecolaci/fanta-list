@@ -1,0 +1,386 @@
+<div class="mx-auto max-w-7xl px-3 pb-10 sm:px-6 lg:px-8">
+  @if (league.myTeam(); as team) {
+    @let row = me();
+    <h1 class="sr-only">{{ team.name }}: la nostra stagione</h1>
+
+    <!-- Hero -->
+    <section
+      aria-labelledby="hero-title"
+      class="relative mt-5 overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 lg:mt-8 dark:border-slate-800 dark:bg-slate-900"
+    >
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full opacity-25 blur-3xl"
+        [style.background]="team.color"
+      ></div>
+      <div class="relative flex flex-wrap items-center gap-4 sm:gap-5">
+        <app-team-badge [team]="team" size="xl" />
+        <div class="min-w-0 flex-1">
+          <p
+            class="text-[10px] font-bold tracking-[0.18em] text-emerald-700 uppercase sm:text-xs dark:text-emerald-400"
+          >
+            La nostra squadra · {{ league.info()?.competition }}
+          </p>
+          <h2 id="hero-title" class="mt-1 truncate text-3xl font-black tracking-tight sm:text-4xl">
+            {{ team.name }}
+          </h2>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Allenatori: {{ team.owners.join(' e ') }}
+          </p>
+        </div>
+        <div class="flex w-full gap-2 sm:w-auto">
+          <a
+            [routerLink]="['/squadre', team.id]"
+            class="flex min-h-11 flex-1 items-center justify-center rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800 sm:flex-none"
+            >La rosa</a
+          >
+          <a
+            [routerLink]="['/squadre', team.id]"
+            [queryParams]="{ tab: 'calendario' }"
+            class="flex min-h-11 flex-1 items-center justify-center rounded-lg border border-slate-200 px-4 text-sm font-semibold hover:bg-slate-50 sm:flex-none dark:border-slate-700 dark:hover:bg-slate-800"
+            >Il calendario</a
+          >
+        </div>
+      </div>
+
+      @if (row) {
+        <dl class="relative mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/60">
+            <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">Posizione</dt>
+            <dd class="mt-1 text-3xl font-black tabular-nums">
+              {{ row.position }}ª<span class="text-base font-semibold text-slate-400"
+                >/{{ league.teams().length }}</span
+              >
+            </dd>
+          </div>
+          <div class="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/60">
+            <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">Punti</dt>
+            <dd class="mt-1 text-3xl font-black tabular-nums">{{ row.points }}</dd>
+          </div>
+          <div class="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/60">
+            <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              Crediti residui
+            </dt>
+            <dd
+              class="mt-1 text-3xl font-black text-emerald-700 tabular-nums dark:text-emerald-400"
+            >
+              {{ team.credits }}
+            </dd>
+          </div>
+          <div class="rounded-2xl bg-slate-50 p-4 dark:bg-slate-950/60">
+            <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">Pt totali</dt>
+            <dd class="mt-1 text-3xl font-black tabular-nums">{{ fmt(row.totalScore) }}</dd>
+          </div>
+        </dl>
+        <div class="relative mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+          <p>
+            <span class="text-slate-500 dark:text-slate-400">Bilancio</span>
+            <strong class="ml-1 tabular-nums"
+              >{{ row.won }}V · {{ row.drawn }}N · {{ row.lost }}P</strong
+            >
+          </p>
+          <p>
+            <span class="text-slate-500 dark:text-slate-400">Gol</span>
+            <strong class="ml-1 tabular-nums">{{ row.goalsFor }}–{{ row.goalsAgainst }}</strong>
+          </p>
+          <p class="flex items-center gap-2">
+            <span class="text-slate-500 dark:text-slate-400">Forma</span>
+            <app-form-strip [form]="row.form" />
+          </p>
+          @if (gaps(); as gap) {
+            <p class="text-slate-500 dark:text-slate-400">
+              @if (gap.above) {
+                <strong class="text-slate-900 dark:text-white">{{ gap.above.points }} pt</strong> da
+                {{ gap.above.team.name }} ·
+                <strong class="text-slate-900 dark:text-white">{{ gap.leader }} pt</strong> dalla
+                vetta
+              } @else {
+                Primi in classifica
+              }
+            </p>
+          }
+        </div>
+      }
+    </section>
+
+    <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
+      <div class="grid min-w-0 content-start gap-6">
+        <!-- Next match -->
+        @if (nextFixture(); as next) {
+          <section
+            aria-labelledby="next-title"
+            class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900"
+          >
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="next-title" class="text-lg font-bold">Prossima partita</h2>
+              <a
+                routerLink="/calendario"
+                [fragment]="'giornata-' + next.round.round"
+                class="rounded text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+                >{{ next.round.round }}ª giornata · {{ next.round.serieARound }}ª Serie A →</a
+              >
+            </div>
+            <div class="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+              @let homeTeam = next.home ? team : next.opponent;
+              @let awayTeam = next.home ? next.opponent : team;
+              @for (side of [homeTeam, awayTeam]; track side.id; let first = $first) {
+                @if (!first) {
+                  <span class="order-2 text-sm font-black text-slate-400">VS</span>
+                }
+                <a
+                  [routerLink]="['/squadre', side.id]"
+                  class="flex flex-col items-center gap-2 rounded-2xl p-2 text-center hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                  [class.order-1]="first"
+                  [class.order-3]="!first"
+                >
+                  <app-team-badge [team]="side" size="lg" />
+                  <span class="text-sm font-bold">{{ side.name }}</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">
+                    {{ first ? 'In casa' : 'In trasferta' }}
+                    @if (league.standingOf(side.id); as st) {
+                      · {{ st.position }}ª, {{ st.points }} pt
+                    }
+                  </span>
+                </a>
+              }
+            </div>
+            @if (opponentStanding(); as opp) {
+              <div
+                class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 p-4 text-sm dark:bg-slate-950/60"
+              >
+                <p class="flex items-center gap-2">
+                  <span class="text-slate-500 dark:text-slate-400"
+                    >Forma {{ next.opponent.short }}</span
+                  >
+                  <app-form-strip [form]="opp.form" />
+                </p>
+                @if (headToHead().length) {
+                  <p class="flex flex-wrap items-center gap-2">
+                    <span class="text-slate-500 dark:text-slate-400">Precedenti</span>
+                    @for (h of headToHead(); track h.round.round) {
+                      <span class="flex items-center gap-1.5 tabular-nums">
+                        <app-outcome-pill [outcome]="h.outcome!" size="sm" />
+                        {{ h.goalsFor }}–{{ h.goalsAgainst }}
+                        <span class="text-xs text-slate-500 dark:text-slate-400"
+                          >({{ h.round.round }}ª)</span
+                        >
+                      </span>
+                    }
+                  </p>
+                }
+              </div>
+            }
+            @if (upcoming().length) {
+              <h3
+                class="mt-5 text-xs font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400"
+              >
+                Poi
+              </h3>
+              <ul class="mt-2 divide-y divide-slate-100 dark:divide-slate-800">
+                @for (f of upcoming(); track f.round.round) {
+                  <li>
+                    <a
+                      [routerLink]="['/squadre', f.opponent.id]"
+                      class="flex min-h-12 items-center gap-3 rounded-lg py-1 hover:underline"
+                    >
+                      <span
+                        class="w-10 text-xs font-bold text-slate-500 tabular-nums dark:text-slate-400"
+                        >{{ f.round.round }}ª</span
+                      >
+                      <app-team-badge [team]="f.opponent" size="sm" />
+                      <span class="flex-1 truncate text-sm font-semibold">{{
+                        f.opponent.name
+                      }}</span>
+                      <span class="text-xs text-slate-500 dark:text-slate-400">{{
+                        f.home ? 'Casa' : 'Trasferta'
+                      }}</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+        }
+
+        <!-- Recent results -->
+        @if (recent().length) {
+          <section
+            aria-labelledby="recent-title"
+            class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900"
+          >
+            <div class="flex items-baseline justify-between gap-2">
+              <h2 id="recent-title" class="text-lg font-bold">Ultimi risultati</h2>
+              <a
+                [routerLink]="['/squadre', team.id]"
+                [queryParams]="{ tab: 'calendario' }"
+                class="rounded text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+                >Tutti →</a
+              >
+            </div>
+            <ul class="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
+              @for (f of recent(); track f.round.round) {
+                <li class="flex min-h-14 items-center gap-3 py-2">
+                  <app-outcome-pill [outcome]="f.outcome!" />
+                  <span
+                    class="w-10 text-xs font-bold text-slate-500 tabular-nums dark:text-slate-400"
+                    >{{ f.round.round }}ª</span
+                  >
+                  <a
+                    [routerLink]="['/squadre', f.opponent.id]"
+                    class="flex min-w-0 flex-1 items-center gap-2 rounded hover:underline"
+                  >
+                    <app-team-badge [team]="f.opponent" size="sm" />
+                    <span class="truncate text-sm font-semibold"
+                      >{{ f.home ? 'vs' : '@' }} {{ f.opponent.name }}</span
+                    >
+                  </a>
+                  <span class="text-right">
+                    <span class="block font-black tabular-nums"
+                      >{{ f.goalsFor }}–{{ f.goalsAgainst }}</span
+                    >
+                    <span class="block text-[11px] text-slate-500 tabular-nums dark:text-slate-400"
+                      >{{ fmt(f.scoreFor!) }} – {{ fmt(f.scoreAgainst!) }}</span
+                    >
+                  </span>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+
+        <!-- Last round -->
+        @if (league.lastPlayedRound(); as last) {
+          <section
+            aria-labelledby="last-round-title"
+            class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900"
+          >
+            <div class="flex items-baseline justify-between gap-2">
+              <h2 id="last-round-title" class="text-lg font-bold">
+                {{ last.round }}ª giornata: tutti i risultati
+              </h2>
+              <a
+                routerLink="/calendario"
+                [fragment]="'giornata-' + last.round"
+                class="rounded text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+                >Calendario →</a
+              >
+            </div>
+            <ul class="mt-3 grid gap-1">
+              @for (match of last.matches; track match.home) {
+                <li><app-match-row [match]="match" /></li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+
+      <aside class="grid min-w-0 content-start gap-6" aria-label="Lega">
+        <!-- Mini standings -->
+        <section
+          aria-labelledby="mini-standings-title"
+          class="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+        >
+          <div class="flex items-baseline justify-between gap-2">
+            <h2 id="mini-standings-title" class="text-lg font-bold">Classifica</h2>
+            <a
+              routerLink="/classifica"
+              class="rounded text-sm font-semibold text-emerald-700 hover:underline dark:text-emerald-400"
+              >Completa →</a
+            >
+          </div>
+          <ol class="mt-3 grid gap-0.5">
+            @for (st of league.standings(); track st.team.id) {
+              <li>
+                <a
+                  [routerLink]="['/squadre', st.team.id]"
+                  class="flex min-h-10 items-center gap-2.5 rounded-lg px-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                  [class]="
+                    league.isMine(st.team.id)
+                      ? 'bg-emerald-50 font-bold ring-1 ring-emerald-300 dark:bg-emerald-950/40 dark:ring-emerald-800'
+                      : ''
+                  "
+                  [attr.aria-current]="league.isMine(st.team.id) ? 'true' : null"
+                >
+                  <span
+                    class="w-5 text-right text-xs font-bold text-slate-500 tabular-nums dark:text-slate-400"
+                    >{{ st.position }}</span
+                  >
+                  <app-team-badge [team]="st.team" size="sm" />
+                  <span class="flex-1 truncate">{{ st.team.name }}</span>
+                  <span class="font-black tabular-nums">{{ st.points }}</span>
+                </a>
+              </li>
+            }
+          </ol>
+        </section>
+
+        <!-- Credits -->
+        <section
+          aria-labelledby="credits-title"
+          class="rounded-3xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 id="credits-title" class="text-lg font-bold">Crediti per l'asta</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Quanto può spendere ogni squadra
+              </p>
+            </div>
+            @if (creditsPayload(); as payload) {
+              <app-export-menu [payload]="payload" />
+            }
+          </div>
+          <ul class="mt-4 grid gap-2.5">
+            @for (c of credits(); track c.team.id) {
+              <li>
+                <a
+                  [routerLink]="['/squadre', c.team.id]"
+                  class="block rounded-lg p-1 hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                >
+                  <span class="flex items-center justify-between gap-2 text-sm">
+                    <span class="truncate" [class.font-bold]="league.isMine(c.team.id)">{{
+                      c.team.name
+                    }}</span>
+                    <span class="font-black tabular-nums">{{ c.team.credits }}</span>
+                  </span>
+                  <span
+                    class="mt-1 block h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"
+                    aria-hidden="true"
+                  >
+                    <span
+                      class="block h-full rounded-full"
+                      [style.width.%]="(c.team.credits / maxCredits()) * 100"
+                      [style.background]="c.team.color"
+                    ></span>
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <!-- Shortcuts -->
+        <nav aria-label="Scorciatoie" class="grid grid-cols-2 gap-3">
+          <a
+            routerLink="/listone"
+            class="rounded-2xl border border-slate-200 bg-white p-4 hover:border-emerald-400 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-emerald-700"
+          >
+            <span class="block text-sm font-bold">Listone</span>
+            <span class="block text-xs text-slate-500 dark:text-slate-400"
+              >Svincolati all'asta</span
+            >
+          </a>
+          <a
+            routerLink="/squadre"
+            class="rounded-2xl border border-slate-200 bg-white p-4 hover:border-emerald-400 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-emerald-700"
+          >
+            <span class="block text-sm font-bold">Tutte le rose</span>
+            <span class="block text-xs text-slate-500 dark:text-slate-400">Le 10 squadre</span>
+          </a>
+        </nav>
+      </aside>
+    </div>
+  } @else {
+    <div class="pt-6"><app-league-status /></div>
+  }
+</div>

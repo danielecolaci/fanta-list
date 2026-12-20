@@ -1,0 +1,382 @@
+<div class="mx-auto max-w-7xl px-3 pb-10 sm:px-6 lg:px-8">
+  <nav aria-label="Percorso" class="pt-5 text-sm print:hidden">
+    <ol class="flex flex-wrap items-center gap-1.5 text-slate-500 dark:text-slate-400">
+      <li>
+        <a
+          routerLink="/squadre"
+          class="rounded font-semibold hover:text-slate-900 hover:underline dark:hover:text-white"
+          >Squadre</a
+        >
+      </li>
+      <li aria-hidden="true">/</li>
+      <li aria-current="page" class="font-semibold text-slate-900 dark:text-white">
+        {{ team()?.name ?? 'Squadra' }}
+      </li>
+    </ol>
+  </nav>
+
+  @if (team(); as team) {
+    <!-- Header -->
+    <section
+      aria-labelledby="team-title"
+      class="relative mt-4 overflow-hidden rounded-3xl border bg-white p-5 sm:p-7 dark:bg-slate-900"
+      [class]="
+        mine()
+          ? 'border-emerald-400 dark:border-emerald-800'
+          : 'border-slate-200 dark:border-slate-800'
+      "
+    >
+      <span
+        aria-hidden="true"
+        class="absolute inset-x-0 top-0 h-1.5"
+        [style.background]="team.color"
+      ></span>
+      <div class="flex flex-wrap items-center gap-4">
+        <app-team-badge [team]="team" size="xl" />
+        <div class="min-w-0 flex-1">
+          @if (mine()) {
+            <p
+              class="text-[10px] font-bold tracking-[0.18em] text-emerald-700 uppercase sm:text-xs dark:text-emerald-400"
+            >
+              La nostra squadra
+            </p>
+          }
+          <h1 id="team-title" class="text-2xl font-black tracking-tight sm:text-4xl">
+            {{ team.name }}
+          </h1>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            Allenatori: {{ team.owners.join(', ') }}
+          </p>
+        </div>
+        <div class="flex w-full items-center gap-2 sm:w-auto print:hidden">
+          @if (neighbours(); as n) {
+            <a
+              [routerLink]="['/squadre', n.previous.id]"
+              queryParamsHandling="preserve"
+              class="flex size-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+              [attr.aria-label]="'Squadra precedente in classifica: ' + n.previous.name"
+              ><span aria-hidden="true">←</span></a
+            >
+          }
+          <label for="team-switch" class="sr-only">Cambia squadra</label>
+          <select
+            id="team-switch"
+            #switcher
+            (change)="switchTeam(switcher.value)"
+            class="min-h-11 min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-sm font-semibold sm:w-56 dark:border-slate-700 dark:bg-slate-900"
+          >
+            @for (row of league.standings(); track row.team.id) {
+              <option [value]="row.team.id" [selected]="row.team.id === team.id">
+                {{ row.position }}. {{ row.team.name }}
+              </option>
+            }
+          </select>
+          @if (neighbours(); as n) {
+            <a
+              [routerLink]="['/squadre', n.next.id]"
+              queryParamsHandling="preserve"
+              class="flex size-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800"
+              [attr.aria-label]="'Squadra successiva in classifica: ' + n.next.name"
+              ><span aria-hidden="true">→</span></a
+            >
+          }
+        </div>
+      </div>
+
+      <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <div class="rounded-2xl bg-slate-50 p-3.5 dark:bg-slate-950/60">
+          <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">Crediti residui</dt>
+          <dd
+            class="mt-0.5 text-2xl font-black text-emerald-700 tabular-nums dark:text-emerald-400"
+          >
+            {{ team.credits }}
+          </dd>
+        </div>
+        <div class="rounded-2xl bg-slate-50 p-3.5 dark:bg-slate-950/60">
+          <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">Spesi</dt>
+          <dd class="mt-0.5 text-2xl font-black tabular-nums">{{ totals().cost }}</dd>
+        </div>
+        <div class="rounded-2xl bg-slate-50 p-3.5 dark:bg-slate-950/60">
+          <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">FVMp rosa</dt>
+          <dd class="mt-0.5 text-2xl font-black tabular-nums">{{ totals().fvm }}</dd>
+        </div>
+        @if (standing(); as st) {
+          <div class="rounded-2xl bg-slate-50 p-3.5 dark:bg-slate-950/60">
+            <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">Posizione</dt>
+            <dd class="mt-0.5 text-2xl font-black tabular-nums">{{ st.position }}ª</dd>
+          </div>
+          <div class="rounded-2xl bg-slate-50 p-3.5 dark:bg-slate-950/60">
+            <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              Punti · Pt tot.
+            </dt>
+            <dd class="mt-0.5 text-2xl font-black tabular-nums">
+              {{ st.points
+              }}<span class="ml-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400">{{
+                fmt(st.totalScore)
+              }}</span>
+            </dd>
+          </div>
+          <div class="rounded-2xl bg-slate-50 p-3.5 dark:bg-slate-950/60">
+            <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              {{ st.won }}V {{ st.drawn }}N {{ st.lost }}P
+            </dt>
+            <dd class="mt-1.5"><app-form-strip [form]="st.form" /></dd>
+          </div>
+        }
+      </dl>
+    </section>
+
+    <!-- Tabs -->
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <div
+        role="tablist"
+        aria-label="Sezioni della squadra"
+        class="flex rounded-xl border border-slate-200 bg-white p-1 print:hidden dark:border-slate-800 dark:bg-slate-900"
+        (keydown)="onTabKeydown($event)"
+      >
+        @for (t of tabs; track t.value) {
+          <button
+            type="button"
+            role="tab"
+            [id]="'tab-' + t.value"
+            [attr.aria-selected]="activeTab() === t.value"
+            [attr.aria-controls]="'panel-' + t.value"
+            [tabIndex]="activeTab() === t.value ? 0 : -1"
+            (click)="selectTab(t.value)"
+            class="min-h-10 rounded-lg px-4 text-sm font-semibold text-slate-600 aria-selected:bg-slate-900 aria-selected:text-white dark:text-slate-300 dark:aria-selected:bg-white dark:aria-selected:text-slate-900"
+          >
+            {{ t.label }}
+          </button>
+        }
+      </div>
+      <div class="flex items-center gap-2">
+        @if (activeTab() === 'rosa') {
+          <label
+            for="roster-sort"
+            class="text-xs font-semibold text-slate-500 print:hidden dark:text-slate-400"
+            >Ordina</label
+          >
+          <select
+            id="roster-sort"
+            #sorter
+            (change)="setSort(sorter.value)"
+            class="min-h-10 rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold print:hidden dark:border-slate-700 dark:bg-slate-900"
+          >
+            @for (s of sorts; track s.value) {
+              <option [value]="s.value" [selected]="s.value === sort()">{{ s.label }}</option>
+            }
+          </select>
+          @if (rosterPayload(); as payload) {
+            <app-export-menu [payload]="payload" label="Esporta rosa" />
+          }
+        } @else {
+          @if (fixturesPayload(); as payload) {
+            <app-export-menu [payload]="payload" label="Esporta calendario" />
+          }
+        }
+      </div>
+    </div>
+
+    @if (activeTab() === 'rosa') {
+      <section id="panel-rosa" role="tabpanel" aria-labelledby="tab-rosa" class="mt-4">
+        <h2 class="sr-only">Rosa di {{ team.name }}</h2>
+        @if (topBuys().length) {
+          <p class="mb-4 text-sm text-slate-500 dark:text-slate-400">
+            Acquisti più cari:
+            @for (p of topBuys(); track p.name; let last = $last) {
+              <strong class="text-slate-900 dark:text-white">{{ p.name }}</strong> {{ p.cost
+              }}{{ last ? '' : ' · ' }}
+            }
+          </p>
+        }
+        <div class="grid gap-4 lg:grid-cols-2">
+          @for (group of groups(); track group.role.value) {
+            <section
+              [attr.aria-labelledby]="'role-' + group.role.value"
+              class="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
+            >
+              <div
+                class="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-3 dark:border-slate-800"
+              >
+                <h3 [id]="'role-' + group.role.value" class="flex items-center gap-2 font-bold">
+                  <span
+                    class="flex size-7 items-center justify-center rounded-md text-xs font-black"
+                    [class]="roleBadges[group.role.value]"
+                    >{{ group.role.value }}</span
+                  >
+                  {{ group.role.label }}
+                  <span class="text-sm font-medium text-slate-500 dark:text-slate-400"
+                    >({{ group.players.length }})</span
+                  >
+                </h3>
+                <p class="text-xs text-slate-500 tabular-nums dark:text-slate-400">
+                  Spesi
+                  <strong class="text-slate-900 dark:text-white">{{ group.totals.cost }}</strong>
+                </p>
+              </div>
+              <table class="w-full text-sm">
+                <caption class="sr-only">
+                  {{
+                    group.role.label
+                  }}
+                  di
+                  {{
+                    team.name
+                  }}
+                </caption>
+                <thead
+                  class="bg-slate-50 text-[11px] font-semibold tracking-wide text-slate-500 uppercase dark:bg-slate-950/50 dark:text-slate-400"
+                >
+                  <tr>
+                    <th scope="col" class="px-4 py-2 text-left">Calciatore</th>
+                    <th scope="col" class="px-2 py-2 text-right">
+                      <abbr title="Quotazione attuale">Q. att.</abbr>
+                    </th>
+                    <th scope="col" class="px-2 py-2 text-right">
+                      <abbr title="Fantavalore di mercato">FVMp</abbr>
+                    </th>
+                    <th scope="col" class="px-4 py-2 text-right">
+                      <abbr title="Valore di acquisto">V. acq.</abbr>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                  @for (p of group.players; track p.name) {
+                    <tr>
+                      <th scope="row" class="px-4 py-2 text-left font-normal">
+                        <span class="block font-semibold">{{ p.name }}</span>
+                        <span class="block text-xs text-slate-500 dark:text-slate-400">{{
+                          p.team
+                        }}</span>
+                      </th>
+                      <td class="px-2 py-2 text-right tabular-nums">{{ p.quotation }}</td>
+                      <td class="px-2 py-2 text-right tabular-nums">{{ p.fvm }}</td>
+                      <td class="px-4 py-2 text-right font-bold tabular-nums">{{ p.cost }}</td>
+                    </tr>
+                  }
+                </tbody>
+                <tfoot
+                  class="border-t border-slate-200 text-xs font-semibold dark:border-slate-800"
+                >
+                  <tr>
+                    <th scope="row" class="px-4 py-2 text-left text-slate-500 dark:text-slate-400">
+                      Totale
+                    </th>
+                    <td class="px-2 py-2 text-right tabular-nums">{{ group.totals.quotation }}</td>
+                    <td class="px-2 py-2 text-right tabular-nums">{{ group.totals.fvm }}</td>
+                    <td class="px-4 py-2 text-right tabular-nums">{{ group.totals.cost }}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </section>
+          }
+        </div>
+        <p class="mt-4 rounded-2xl bg-slate-100 px-4 py-3 text-sm dark:bg-slate-900">
+          {{ team.roster.length }} calciatori · spesi
+          <strong class="tabular-nums">{{ totals().cost }}</strong> + crediti residui
+          <strong class="tabular-nums">{{ team.credits }}</strong> =
+          <strong class="tabular-nums">{{ totals().cost + team.credits }}</strong> su
+          {{ league.info()?.budget }}
+        </p>
+      </section>
+    } @else {
+      <section
+        id="panel-calendario"
+        role="tabpanel"
+        aria-labelledby="tab-calendario"
+        class="mt-4 grid gap-6"
+      >
+        <h2 class="sr-only">Calendario di {{ team.name }}</h2>
+        @for (
+          block of [
+            { label: 'Da giocare', items: toPlay() },
+            { label: 'Giocate', items: played() },
+          ];
+          track block.label
+        ) {
+          @if (block.items.length) {
+            <section [attr.aria-label]="block.label">
+              <h3
+                class="mb-2 text-xs font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400"
+              >
+                {{ block.label }} ({{ block.items.length }})
+              </h3>
+              <ol
+                class="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
+              >
+                @for (f of block.items; track f.round.round; let first = $first) {
+                  <li
+                    class="flex min-h-16 items-center gap-3 border-b border-slate-100 px-3 py-2 last:border-b-0 sm:px-4 dark:border-slate-800"
+                    [class]="
+                      f.outcome === null && first ? 'bg-emerald-50 dark:bg-emerald-950/40' : ''
+                    "
+                  >
+                    <a
+                      routerLink="/calendario"
+                      [fragment]="'giornata-' + f.round.round"
+                      class="w-12 shrink-0 rounded text-center hover:underline"
+                      [attr.aria-label]="
+                        f.round.round + 'ª giornata, ' + f.round.serieARound + 'ª di Serie A'
+                      "
+                    >
+                      <span class="block text-base font-black tabular-nums"
+                        >{{ f.round.round }}ª</span
+                      >
+                      <span class="block text-[10px] text-slate-500 dark:text-slate-400"
+                        >{{ f.round.serieARound }}ª A</span
+                      >
+                    </a>
+                    <span
+                      class="w-16 shrink-0 text-xs font-semibold text-slate-500 dark:text-slate-400"
+                      >{{ f.home ? 'Casa' : 'Trasferta' }}</span
+                    >
+                    <a
+                      [routerLink]="['/squadre', f.opponent.id]"
+                      class="flex min-w-0 flex-1 items-center gap-2 rounded hover:underline"
+                    >
+                      <app-team-badge [team]="f.opponent" size="sm" />
+                      <span class="truncate text-sm font-semibold">{{ f.opponent.name }}</span>
+                    </a>
+                    @if (f.outcome) {
+                      <span class="text-right">
+                        <span class="block font-black tabular-nums"
+                          >{{ f.goalsFor }}–{{ f.goalsAgainst }}</span
+                        >
+                        <span
+                          class="block text-[11px] text-slate-500 tabular-nums dark:text-slate-400"
+                          >{{ fmt(f.scoreFor!) }} – {{ fmt(f.scoreAgainst!) }}</span
+                        >
+                      </span>
+                      <app-outcome-pill [outcome]="f.outcome" />
+                    } @else if (first) {
+                      <span
+                        class="rounded-full bg-emerald-700 px-2.5 py-1 text-[11px] font-bold text-white"
+                        >Prossima</span
+                      >
+                    }
+                  </li>
+                }
+              </ol>
+            </section>
+          }
+        }
+      </section>
+    }
+  } @else if (league.data()) {
+    <div
+      class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-slate-900"
+    >
+      <h1 class="text-xl font-bold">Squadra non trovata</h1>
+      <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+        Il link potrebbe essere sbagliato.
+      </p>
+      <a
+        routerLink="/squadre"
+        class="mt-4 inline-flex min-h-11 items-center rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white"
+        >Tutte le squadre</a
+      >
+    </div>
+  } @else {
+    <div class="mt-6"><app-league-status /></div>
+  }
+</div>

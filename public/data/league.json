@@ -1,0 +1,3764 @@
+{
+  "league": {
+    "name": "FantaFantastiche 2026",
+    "competition": "Campionato Frizzantino Strafiziante",
+    "budget": 500,
+    "myTeamId": "beermingham",
+    "updatedAt": "2026-12-20"
+  },
+  "teams": [
+    {
+      "id": "beermingham",
+      "short": "BEE",
+      "name": "BEERMINGHAM",
+      "owners": [
+        "Susi",
+        "Dani"
+      ],
+      "credits": 34,
+      "color": "#2563eb",
+      "roster": [
+        {
+          "role": "P",
+          "name": "Bleve",
+          "team": "Lecce",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Falcone",
+          "team": "Lecce",
+          "quotation": 8,
+          "fvm": 6,
+          "cost": 7
+        },
+        {
+          "role": "P",
+          "name": "Gollini",
+          "team": "Roma",
+          "quotation": 7,
+          "fvm": 2,
+          "cost": 38
+        },
+        {
+          "role": "P",
+          "name": "Penev",
+          "team": "Lecce",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Svilar",
+          "team": "Roma",
+          "quotation": 15,
+          "fvm": 33,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Vasquez D.",
+          "team": "Roma",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "D",
+          "name": "Akpoguma",
+          "team": "Frosinone",
+          "quotation": 1,
+          "fvm": 2,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Bisseck",
+          "team": "Inter",
+          "quotation": 12,
+          "fvm": 10,
+          "cost": 21
+        },
+        {
+          "role": "D",
+          "name": "Hainaut",
+          "team": "Venezia",
+          "quotation": 17,
+          "fvm": 21,
+          "cost": 2
+        },
+        {
+          "role": "D",
+          "name": "Jimenez A.",
+          "team": "Fiorentina",
+          "quotation": 14,
+          "fvm": 16,
+          "cost": 5
+        },
+        {
+          "role": "D",
+          "name": "Kalulu",
+          "team": "Juventus",
+          "quotation": 9,
+          "fvm": 10,
+          "cost": 25
+        },
+        {
+          "role": "D",
+          "name": "Pavard",
+          "team": "Inter",
+          "quotation": 3,
+          "fvm": 5,
+          "cost": 2
+        },
+        {
+          "role": "D",
+          "name": "Solet",
+          "team": "Udinese",
+          "quotation": 6,
+          "fvm": 6,
+          "cost": 11
+        },
+        {
+          "role": "D",
+          "name": "Viery",
+          "team": "Fiorentina",
+          "quotation": 4,
+          "fvm": 3,
+          "cost": 5
+        },
+        {
+          "role": "C",
+          "name": "Coulibaly L.",
+          "team": "Lecce",
+          "quotation": 16,
+          "fvm": 8,
+          "cost": 2
+        },
+        {
+          "role": "C",
+          "name": "Konè I.",
+          "team": "Sassuolo",
+          "quotation": 2,
+          "fvm": 8,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Odgaard",
+          "team": "Bologna",
+          "quotation": 6,
+          "fvm": 10,
+          "cost": 3
+        },
+        {
+          "role": "C",
+          "name": "Orsolini",
+          "team": "Bologna",
+          "quotation": 19,
+          "fvm": 50,
+          "cost": 42
+        },
+        {
+          "role": "C",
+          "name": "Romano",
+          "team": "Cagliari",
+          "quotation": 12,
+          "fvm": 10,
+          "cost": 5
+        },
+        {
+          "role": "C",
+          "name": "Samardzic",
+          "team": "Atalanta",
+          "quotation": 10,
+          "fvm": 4,
+          "cost": 35
+        },
+        {
+          "role": "C",
+          "name": "Thorstvedt",
+          "team": "Sassuolo",
+          "quotation": 8,
+          "fvm": 10,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Zaccagni",
+          "team": "Lazio",
+          "quotation": 26,
+          "fvm": 78,
+          "cost": 44
+        },
+        {
+          "role": "A",
+          "name": "Colombo",
+          "team": "Genoa",
+          "quotation": 4,
+          "fvm": 5,
+          "cost": 14
+        },
+        {
+          "role": "A",
+          "name": "Kolo Muani",
+          "team": "Juventus",
+          "quotation": 14,
+          "fvm": 30,
+          "cost": 44
+        },
+        {
+          "role": "A",
+          "name": "Romero D.",
+          "team": "Parma",
+          "quotation": 14,
+          "fvm": 5,
+          "cost": 5
+        },
+        {
+          "role": "A",
+          "name": "Santos A.",
+          "team": "Napoli",
+          "quotation": 6,
+          "fvm": 7,
+          "cost": 8
+        },
+        {
+          "role": "A",
+          "name": "Scamacca",
+          "team": "Atalanta",
+          "quotation": 13,
+          "fvm": 13,
+          "cost": 144
+        },
+        {
+          "role": "A",
+          "name": "Stulic",
+          "team": "Lecce",
+          "quotation": 4,
+          "fvm": 3,
+          "cost": 1
+        }
+      ]
+    },
+    {
+      "id": "ac-athletic-ma-non-troppo",
+      "short": "ATH",
+      "name": "AC Athletic ma non troppo",
+      "owners": [
+        "Rollbas"
+      ],
+      "credits": 30,
+      "color": "#64748b",
+      "roster": [
+        {
+          "role": "P",
+          "name": "Corvi",
+          "team": "Parma",
+          "quotation": 4,
+          "fvm": 1,
+          "cost": 1
+        },
+        {
+          "role": "P",
+          "name": "Daffara",
+          "team": "Parma",
+          "quotation": 11,
+          "fvm": 6,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Ghidotti",
+          "team": "Parma",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Happonen",
+          "team": "Bologna",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Pessina Mas.",
+          "team": "Bologna",
+          "quotation": 2,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Skorupski",
+          "team": "Bologna",
+          "quotation": 16,
+          "fvm": 15,
+          "cost": 2
+        },
+        {
+          "role": "D",
+          "name": "Bracaglia",
+          "team": "Frosinone",
+          "quotation": 11,
+          "fvm": 8,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Bremer",
+          "team": "Juventus",
+          "quotation": 19,
+          "fvm": 35,
+          "cost": 32
+        },
+        {
+          "role": "D",
+          "name": "Couto",
+          "team": "Como",
+          "quotation": 12,
+          "fvm": 16,
+          "cost": 20
+        },
+        {
+          "role": "D",
+          "name": "Molina N.",
+          "team": "Roma",
+          "quotation": 14,
+          "fvm": 18,
+          "cost": 29
+        },
+        {
+          "role": "D",
+          "name": "Scalvini",
+          "team": "Atalanta",
+          "quotation": 6,
+          "fvm": 9,
+          "cost": 14
+        },
+        {
+          "role": "D",
+          "name": "Valdepenas",
+          "team": "Fiorentina",
+          "quotation": 5,
+          "fvm": 5,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Valeri",
+          "team": "Parma",
+          "quotation": 8,
+          "fvm": 9,
+          "cost": 3
+        },
+        {
+          "role": "D",
+          "name": "Walukiewicz",
+          "team": "Sassuolo",
+          "quotation": 2,
+          "fvm": 5,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Calhanoglu",
+          "team": "Inter",
+          "quotation": 24,
+          "fvm": 70,
+          "cost": 52
+        },
+        {
+          "role": "C",
+          "name": "Cristante",
+          "team": "Roma",
+          "quotation": 17,
+          "fvm": 26,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Fazzini",
+          "team": "Cagliari",
+          "quotation": 5,
+          "fvm": 6,
+          "cost": 3
+        },
+        {
+          "role": "C",
+          "name": "Goncalves P.",
+          "team": "Fiorentina",
+          "quotation": 10,
+          "fvm": 15,
+          "cost": 22
+        },
+        {
+          "role": "C",
+          "name": "McTominay",
+          "team": "Napoli",
+          "quotation": 20,
+          "fvm": 85,
+          "cost": 8
+        },
+        {
+          "role": "C",
+          "name": "Moreira",
+          "team": "Milan",
+          "quotation": 23,
+          "fvm": 55,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Ndour",
+          "team": "Fiorentina",
+          "quotation": 5,
+          "fvm": 6,
+          "cost": 7
+        },
+        {
+          "role": "C",
+          "name": "Saelemaekers",
+          "team": "Milan",
+          "quotation": 8,
+          "fvm": 10,
+          "cost": 2
+        },
+        {
+          "role": "A",
+          "name": "Geubbels",
+          "team": "Lecce",
+          "quotation": 5,
+          "fvm": 6,
+          "cost": 15
+        },
+        {
+          "role": "A",
+          "name": "Kean",
+          "team": "Como",
+          "quotation": 12,
+          "fvm": 8,
+          "cost": 36
+        },
+        {
+          "role": "A",
+          "name": "Martinez L.",
+          "team": "Inter",
+          "quotation": 35,
+          "fvm": 195,
+          "cost": 157
+        },
+        {
+          "role": "A",
+          "name": "Simeone",
+          "team": "Torino",
+          "quotation": 19,
+          "fvm": 31,
+          "cost": 22
+        },
+        {
+          "role": "A",
+          "name": "Soulè",
+          "team": "Roma",
+          "quotation": 26,
+          "fvm": 50,
+          "cost": 30
+        },
+        {
+          "role": "A",
+          "name": "Yeboah J.",
+          "team": "Venezia",
+          "quotation": 7,
+          "fvm": 6,
+          "cost": 10
+        }
+      ]
+    },
+    {
+      "id": "ac-denti-nikooo",
+      "short": "DEN",
+      "name": "AC DENTI NIKOOO",
+      "owners": [
+        "Alessandra"
+      ],
+      "credits": 28,
+      "color": "#4f46e5",
+      "roster": [
+        {
+          "role": "P",
+          "name": "Butez",
+          "team": "Como",
+          "quotation": 15,
+          "fvm": 30,
+          "cost": 28
+        },
+        {
+          "role": "P",
+          "name": "Mandas",
+          "team": "Lazio",
+          "quotation": 19,
+          "fvm": 35,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Motta",
+          "team": "Lazio",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Renzetti",
+          "team": "Lazio",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 17
+        },
+        {
+          "role": "P",
+          "name": "Sanchez Ro.",
+          "team": "Como",
+          "quotation": 5,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Vigorito",
+          "team": "Como",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "D",
+          "name": "Bellanova",
+          "team": "Atalanta",
+          "quotation": 7,
+          "fvm": 11,
+          "cost": 10
+        },
+        {
+          "role": "D",
+          "name": "Carlos Augusto",
+          "team": "Inter",
+          "quotation": 17,
+          "fvm": 18,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Di Lorenzo",
+          "team": "Napoli",
+          "quotation": 9,
+          "fvm": 7,
+          "cost": 2
+        },
+        {
+          "role": "D",
+          "name": "Dimarco",
+          "team": "Inter",
+          "quotation": 19,
+          "fvm": 58,
+          "cost": 48
+        },
+        {
+          "role": "D",
+          "name": "Dodò",
+          "team": "Fiorentina",
+          "quotation": 4,
+          "fvm": 3,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Kempf",
+          "team": "Como",
+          "quotation": 7,
+          "fvm": 6,
+          "cost": 3
+        },
+        {
+          "role": "D",
+          "name": "Kossounou",
+          "team": "Atalanta",
+          "quotation": 1,
+          "fvm": 2,
+          "cost": 10
+        },
+        {
+          "role": "D",
+          "name": "Zè Pedro",
+          "team": "Cagliari",
+          "quotation": 6,
+          "fvm": 6,
+          "cost": 4
+        },
+        {
+          "role": "C",
+          "name": "Bernabè",
+          "team": "Parma",
+          "quotation": 3,
+          "fvm": 7,
+          "cost": 13
+        },
+        {
+          "role": "C",
+          "name": "Diouf",
+          "team": "Inter",
+          "quotation": 17,
+          "fvm": 27,
+          "cost": 25
+        },
+        {
+          "role": "C",
+          "name": "Douglas Luiz",
+          "team": "Juventus",
+          "quotation": 8,
+          "fvm": 9,
+          "cost": 13
+        },
+        {
+          "role": "C",
+          "name": "Gineitis",
+          "team": "Torino",
+          "quotation": 8,
+          "fvm": 4,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Gonzalez N.",
+          "team": "Juventus",
+          "quotation": 10,
+          "fvm": 8,
+          "cost": 31
+        },
+        {
+          "role": "C",
+          "name": "Rodriguez Je.",
+          "team": "Como",
+          "quotation": 4,
+          "fvm": 6,
+          "cost": 9
+        },
+        {
+          "role": "C",
+          "name": "Sucic P.",
+          "team": "Inter",
+          "quotation": 16,
+          "fvm": 16,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Zerbin",
+          "team": "Frosinone",
+          "quotation": 10,
+          "fvm": 10,
+          "cost": 1
+        },
+        {
+          "role": "A",
+          "name": "Beto",
+          "team": "Fiorentina",
+          "quotation": 8,
+          "fvm": 6,
+          "cost": 46
+        },
+        {
+          "role": "A",
+          "name": "Boga",
+          "team": "Juventus",
+          "quotation": 11,
+          "fvm": 7,
+          "cost": 3
+        },
+        {
+          "role": "A",
+          "name": "Castro S.",
+          "team": "Roma",
+          "quotation": 15,
+          "fvm": 15,
+          "cost": 59
+        },
+        {
+          "role": "A",
+          "name": "Douvikas",
+          "team": "Como",
+          "quotation": 29,
+          "fvm": 85,
+          "cost": 141
+        },
+        {
+          "role": "A",
+          "name": "Mota",
+          "team": "Monza",
+          "quotation": 14,
+          "fvm": 8,
+          "cost": 4
+        },
+        {
+          "role": "A",
+          "name": "Zapata D.",
+          "team": "Torino",
+          "quotation": 4,
+          "fvm": 4,
+          "cost": 1
+        }
+      ]
+    },
+    {
+      "id": "fanta-lallo-22",
+      "short": "LAL",
+      "name": "Fanta Lallo 22",
+      "owners": [
+        "Laura",
+        "Lollo"
+      ],
+      "credits": 19,
+      "color": "#0ea5e9",
+      "roster": [
+        {
+          "role": "P",
+          "name": "Bijlow",
+          "team": "Genoa",
+          "quotation": 8,
+          "fvm": 5,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Mrozek",
+          "team": "Udinese",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 15
+        },
+        {
+          "role": "P",
+          "name": "Okoye",
+          "team": "Udinese",
+          "quotation": 5,
+          "fvm": 3,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Padelli",
+          "team": "Udinese",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Sommariva",
+          "team": "Genoa",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 7
+        },
+        {
+          "role": "P",
+          "name": "Stolz",
+          "team": "Genoa",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "D",
+          "name": "Gaspar K.",
+          "team": "Lecce",
+          "quotation": 3,
+          "fvm": 4,
+          "cost": 3
+        },
+        {
+          "role": "D",
+          "name": "Helland",
+          "team": "Bologna",
+          "quotation": 4,
+          "fvm": 4,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Hermoso",
+          "team": "Roma",
+          "quotation": 16,
+          "fvm": 23,
+          "cost": 29
+        },
+        {
+          "role": "D",
+          "name": "Marcandalli",
+          "team": "Genoa",
+          "quotation": 5,
+          "fvm": 6,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Mina",
+          "team": "Cagliari",
+          "quotation": 4,
+          "fvm": 6,
+          "cost": 4
+        },
+        {
+          "role": "D",
+          "name": "Miranda J.",
+          "team": "Bologna",
+          "quotation": 18,
+          "fvm": 23,
+          "cost": 15
+        },
+        {
+          "role": "D",
+          "name": "Tavares N.",
+          "team": "Lazio",
+          "quotation": 16,
+          "fvm": 38,
+          "cost": 25
+        },
+        {
+          "role": "D",
+          "name": "Tomori",
+          "team": "Milan",
+          "quotation": 11,
+          "fvm": 6,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Adopo",
+          "team": "Cagliari",
+          "quotation": 14,
+          "fvm": 9,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Calò",
+          "team": "Frosinone",
+          "quotation": 23,
+          "fvm": 52,
+          "cost": 12
+        },
+        {
+          "role": "C",
+          "name": "Cancellieri",
+          "team": "Lazio",
+          "quotation": 11,
+          "fvm": 6,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Cremaschi",
+          "team": "Parma",
+          "quotation": 3,
+          "fvm": 1,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Ekkelenkamp",
+          "team": "Udinese",
+          "quotation": 18,
+          "fvm": 18,
+          "cost": 27
+        },
+        {
+          "role": "C",
+          "name": "Kessiè",
+          "team": "Atalanta",
+          "quotation": 13,
+          "fvm": 11,
+          "cost": 21
+        },
+        {
+          "role": "C",
+          "name": "Loftus-Cheek",
+          "team": "Milan",
+          "quotation": 3,
+          "fvm": 3,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Zielinski",
+          "team": "Inter",
+          "quotation": 18,
+          "fvm": 18,
+          "cost": 20
+        },
+        {
+          "role": "A",
+          "name": "Bobcek",
+          "team": "Frosinone",
+          "quotation": 12,
+          "fvm": 26,
+          "cost": 1
+        },
+        {
+          "role": "A",
+          "name": "Kevin Carlos",
+          "team": "Cagliari",
+          "quotation": 4,
+          "fvm": 2,
+          "cost": 3
+        },
+        {
+          "role": "A",
+          "name": "Kvernadze",
+          "team": "Frosinone",
+          "quotation": 17,
+          "fvm": 21,
+          "cost": 14
+        },
+        {
+          "role": "A",
+          "name": "Lucca",
+          "team": "Napoli",
+          "quotation": 3,
+          "fvm": 4,
+          "cost": 4
+        },
+        {
+          "role": "A",
+          "name": "Malen",
+          "team": "Roma",
+          "quotation": 41,
+          "fvm": 258,
+          "cost": 271
+        },
+        {
+          "role": "A",
+          "name": "Zeballos",
+          "team": "Monza",
+          "quotation": 9,
+          "fvm": 5,
+          "cost": 3
+        }
+      ]
+    },
+    {
+      "id": "fc-better-call-frank",
+      "short": "FRA",
+      "name": "Fc Better Call Frank",
+      "owners": [
+        "Franco",
+        "saraEsimo"
+      ],
+      "credits": 0,
+      "color": "#b45309",
+      "roster": [
+        {
+          "role": "P",
+          "name": "Grabara",
+          "team": "Juventus",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Mascardi",
+          "team": "Torino",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Perri",
+          "team": "Torino",
+          "quotation": 8,
+          "fvm": 4,
+          "cost": 1
+        },
+        {
+          "role": "P",
+          "name": "Pinsoglio",
+          "team": "Juventus",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 36
+        },
+        {
+          "role": "P",
+          "name": "Siviero",
+          "team": "Torino",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Vicario",
+          "team": "Juventus",
+          "quotation": 12,
+          "fvm": 23,
+          "cost": 0
+        },
+        {
+          "role": "D",
+          "name": "Akanji",
+          "team": "Inter",
+          "quotation": 9,
+          "fvm": 8,
+          "cost": 3
+        },
+        {
+          "role": "D",
+          "name": "Belghali",
+          "team": "Torino",
+          "quotation": 13,
+          "fvm": 10,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Britschgi",
+          "team": "Parma",
+          "quotation": 3,
+          "fvm": 5,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Buongiorno",
+          "team": "Napoli",
+          "quotation": 1,
+          "fvm": 3,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Celik",
+          "team": "Juventus",
+          "quotation": 6,
+          "fvm": 5,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Gila",
+          "team": "Milan",
+          "quotation": 16,
+          "fvm": 21,
+          "cost": 3
+        },
+        {
+          "role": "D",
+          "name": "Heggem",
+          "team": "Bologna",
+          "quotation": 4,
+          "fvm": 3,
+          "cost": 3
+        },
+        {
+          "role": "D",
+          "name": "Valle",
+          "team": "Como",
+          "quotation": 8,
+          "fvm": 12,
+          "cost": 6
+        },
+        {
+          "role": "C",
+          "name": "Adzic",
+          "team": "Sassuolo",
+          "quotation": 11,
+          "fvm": 10,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Baldanzi",
+          "team": "Genoa",
+          "quotation": 12,
+          "fvm": 8,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Cissè A.",
+          "team": "Milan",
+          "quotation": 15,
+          "fvm": 45,
+          "cost": 17
+        },
+        {
+          "role": "C",
+          "name": "Conceicao",
+          "team": "Juventus",
+          "quotation": 13,
+          "fvm": 18,
+          "cost": 44
+        },
+        {
+          "role": "C",
+          "name": "Frattesi",
+          "team": "Lazio",
+          "quotation": 21,
+          "fvm": 77,
+          "cost": 71
+        },
+        {
+          "role": "C",
+          "name": "Gaetano",
+          "team": "Atalanta",
+          "quotation": 9,
+          "fvm": 5,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Vergara",
+          "team": "Napoli",
+          "quotation": 10,
+          "fvm": 5,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Zaniolo",
+          "team": "Udinese",
+          "quotation": 16,
+          "fvm": 38,
+          "cost": 34
+        },
+        {
+          "role": "A",
+          "name": "Dovbyk",
+          "team": "Bologna",
+          "quotation": 7,
+          "fvm": 3,
+          "cost": 53
+        },
+        {
+          "role": "A",
+          "name": "Dybala",
+          "team": "Roma",
+          "quotation": 17,
+          "fvm": 20,
+          "cost": 125
+        },
+        {
+          "role": "A",
+          "name": "Esposito Se.",
+          "team": "Sassuolo",
+          "quotation": 19,
+          "fvm": 12,
+          "cost": 46
+        },
+        {
+          "role": "A",
+          "name": "Neres",
+          "team": "Napoli",
+          "quotation": 3,
+          "fvm": 4,
+          "cost": 47
+        },
+        {
+          "role": "A",
+          "name": "Tourè E.",
+          "team": "Parma",
+          "quotation": 6,
+          "fvm": 6,
+          "cost": 2
+        },
+        {
+          "role": "A",
+          "name": "Vitinha O.",
+          "team": "Genoa",
+          "quotation": 5,
+          "fvm": 5,
+          "cost": 1
+        }
+      ]
+    },
+    {
+      "id": "gooolbrillantino",
+      "short": "GOO",
+      "name": "GOOOLBRILLANTINO",
+      "owners": [
+        "Beatrice De Vitis",
+        "Giorgio"
+      ],
+      "credits": 34,
+      "color": "#ea580c",
+      "roster": [
+        {
+          "role": "P",
+          "name": "Carnesecchi",
+          "team": "Atalanta",
+          "quotation": 11,
+          "fvm": 10,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Pompei",
+          "team": "Atalanta",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 31
+        },
+        {
+          "role": "P",
+          "name": "Sportiello",
+          "team": "Atalanta",
+          "quotation": 3,
+          "fvm": 7,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Strajnar",
+          "team": "Monza",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Thiam",
+          "team": "Monza",
+          "quotation": 3,
+          "fvm": 4,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Tornqvist",
+          "team": "Monza",
+          "quotation": 5,
+          "fvm": 1,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Comuzzo",
+          "team": "Torino",
+          "quotation": 9,
+          "fvm": 6,
+          "cost": 12
+        },
+        {
+          "role": "D",
+          "name": "Delprato",
+          "team": "Parma",
+          "quotation": 6,
+          "fvm": 9,
+          "cost": 10
+        },
+        {
+          "role": "D",
+          "name": "Diego Carlos",
+          "team": "Parma",
+          "quotation": 4,
+          "fvm": 5,
+          "cost": 6
+        },
+        {
+          "role": "D",
+          "name": "Pedraza",
+          "team": "Lazio",
+          "quotation": 7,
+          "fvm": 4,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Ramon",
+          "team": "Como",
+          "quotation": 22,
+          "fvm": 50,
+          "cost": 4
+        },
+        {
+          "role": "D",
+          "name": "Ranieri L.",
+          "team": "Fiorentina",
+          "quotation": 2,
+          "fvm": 5,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Rugani",
+          "team": "Juventus",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Wesley",
+          "team": "Roma",
+          "quotation": 21,
+          "fvm": 48,
+          "cost": 45
+        },
+        {
+          "role": "C",
+          "name": "Bakola",
+          "team": "Sassuolo",
+          "quotation": 11,
+          "fvm": 5,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Barella",
+          "team": "Inter",
+          "quotation": 19,
+          "fvm": 34,
+          "cost": 15
+        },
+        {
+          "role": "C",
+          "name": "Comotto",
+          "team": "Milan",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Lobotka",
+          "team": "Napoli",
+          "quotation": 12,
+          "fvm": 6,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Locatelli",
+          "team": "Juventus",
+          "quotation": 5,
+          "fvm": 8,
+          "cost": 2
+        },
+        {
+          "role": "C",
+          "name": "Modric",
+          "team": "Milan",
+          "quotation": 13,
+          "fvm": 29,
+          "cost": 18
+        },
+        {
+          "role": "C",
+          "name": "Pulisic",
+          "team": "Milan",
+          "quotation": 31,
+          "fvm": 108,
+          "cost": 40
+        },
+        {
+          "role": "C",
+          "name": "Rowe",
+          "team": "Atalanta",
+          "quotation": 7,
+          "fvm": 9,
+          "cost": 31
+        },
+        {
+          "role": "A",
+          "name": "Bowie",
+          "team": "Sassuolo",
+          "quotation": 10,
+          "fvm": 6,
+          "cost": 6
+        },
+        {
+          "role": "A",
+          "name": "De Ketelaere",
+          "team": "Atalanta",
+          "quotation": 17,
+          "fvm": 32,
+          "cost": 67
+        },
+        {
+          "role": "A",
+          "name": "Diao",
+          "team": "Como",
+          "quotation": 13,
+          "fvm": 14,
+          "cost": 118
+        },
+        {
+          "role": "A",
+          "name": "Ekhator",
+          "team": "Juventus",
+          "quotation": 2,
+          "fvm": 3,
+          "cost": 2
+        },
+        {
+          "role": "A",
+          "name": "Varela G.",
+          "team": "Monza",
+          "quotation": 25,
+          "fvm": 115,
+          "cost": 4
+        },
+        {
+          "role": "A",
+          "name": "Yildiz",
+          "team": "Juventus",
+          "quotation": 10,
+          "fvm": 28,
+          "cost": 48
+        }
+      ]
+    },
+    {
+      "id": "hellas-madonna",
+      "short": "HEL",
+      "name": "Hellas Madonna",
+      "owners": [
+        "Giorgina"
+      ],
+      "credits": 10,
+      "color": "#ca8a04",
+      "roster": [
+        {
+          "role": "P",
+          "name": "Di Gennaro",
+          "team": "Inter",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Martinez Jo.",
+          "team": "Inter",
+          "quotation": 8,
+          "fvm": 15,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Muric",
+          "team": "Sassuolo",
+          "quotation": 5,
+          "fvm": 4,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Provedel",
+          "team": "Inter",
+          "quotation": 6,
+          "fvm": 4,
+          "cost": 40
+        },
+        {
+          "role": "P",
+          "name": "Russo A.",
+          "team": "Sassuolo",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 1
+        },
+        {
+          "role": "P",
+          "name": "Turati",
+          "team": "Sassuolo",
+          "quotation": 2,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "D",
+          "name": "Bastoni",
+          "team": "Inter",
+          "quotation": 10,
+          "fvm": 14,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Chalobah T.",
+          "team": "Como",
+          "quotation": 7,
+          "fvm": 8,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "De Winter",
+          "team": "Milan",
+          "quotation": 8,
+          "fvm": 7,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Mancini",
+          "team": "Roma",
+          "quotation": 9,
+          "fvm": 15,
+          "cost": 8
+        },
+        {
+          "role": "D",
+          "name": "Ndicka",
+          "team": "Roma",
+          "quotation": 12,
+          "fvm": 15,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Rrahmani",
+          "team": "Napoli",
+          "quotation": 11,
+          "fvm": 19,
+          "cost": 12
+        },
+        {
+          "role": "D",
+          "name": "Theate",
+          "team": "Bologna",
+          "quotation": 10,
+          "fvm": 6,
+          "cost": 11
+        },
+        {
+          "role": "D",
+          "name": "Tiago Gabriel",
+          "team": "Lecce",
+          "quotation": 11,
+          "fvm": 9,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Baturina",
+          "team": "Como",
+          "quotation": 19,
+          "fvm": 41,
+          "cost": 81
+        },
+        {
+          "role": "C",
+          "name": "Chukwueze",
+          "team": "Milan",
+          "quotation": 9,
+          "fvm": 8,
+          "cost": 3
+        },
+        {
+          "role": "C",
+          "name": "Hutchinson",
+          "team": "Milan",
+          "quotation": 12,
+          "fvm": 7,
+          "cost": 2
+        },
+        {
+          "role": "C",
+          "name": "Koopmeiners",
+          "team": "Juventus",
+          "quotation": 16,
+          "fvm": 6,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Mandragora",
+          "team": "Torino",
+          "quotation": 14,
+          "fvm": 16,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Mastantuono",
+          "team": "Fiorentina",
+          "quotation": 17,
+          "fvm": 30,
+          "cost": 17
+        },
+        {
+          "role": "C",
+          "name": "McKennie",
+          "team": "Juventus",
+          "quotation": 13,
+          "fvm": 26,
+          "cost": 7
+        },
+        {
+          "role": "C",
+          "name": "Pasalic",
+          "team": "Atalanta",
+          "quotation": 6,
+          "fvm": 6,
+          "cost": 1
+        },
+        {
+          "role": "A",
+          "name": "Adams A.",
+          "team": "Venezia",
+          "quotation": 11,
+          "fvm": 11,
+          "cost": 13
+        },
+        {
+          "role": "A",
+          "name": "Bonny",
+          "team": "Inter",
+          "quotation": 14,
+          "fvm": 6,
+          "cost": 33
+        },
+        {
+          "role": "A",
+          "name": "Krstovic",
+          "team": "Atalanta",
+          "quotation": 30,
+          "fvm": 113,
+          "cost": 119
+        },
+        {
+          "role": "A",
+          "name": "Maldini",
+          "team": "Cagliari",
+          "quotation": 19,
+          "fvm": 23,
+          "cost": 1
+        },
+        {
+          "role": "A",
+          "name": "Piccoli",
+          "team": "Bologna",
+          "quotation": 8,
+          "fvm": 6,
+          "cost": 12
+        },
+        {
+          "role": "A",
+          "name": "Thuram",
+          "team": "Inter",
+          "quotation": 38,
+          "fvm": 190,
+          "cost": 122
+        }
+      ]
+    },
+    {
+      "id": "i-ragazzi-occhi-cielo",
+      "short": "RAG",
+      "name": "I Ragazzi Occhi Cielo",
+      "owners": [
+        "Rizzo da Lecce",
+        "Ludovica"
+      ],
+      "credits": 33,
+      "color": "#0d9488",
+      "roster": [
+        {
+          "role": "P",
+          "name": "Contini",
+          "team": "Napoli",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Grandi",
+          "team": "Venezia",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 1
+        },
+        {
+          "role": "P",
+          "name": "Meret",
+          "team": "Napoli",
+          "quotation": 7,
+          "fvm": 12,
+          "cost": 31
+        },
+        {
+          "role": "P",
+          "name": "Milinkovic-Savic V.",
+          "team": "Napoli",
+          "quotation": 13,
+          "fvm": 12,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Montipò",
+          "team": "Venezia",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Stankovic F.",
+          "team": "Venezia",
+          "quotation": 12,
+          "fvm": 7,
+          "cost": 0
+        },
+        {
+          "role": "D",
+          "name": "Bernasconi",
+          "team": "Atalanta",
+          "quotation": 4,
+          "fvm": 3,
+          "cost": 10
+        },
+        {
+          "role": "D",
+          "name": "Beukema",
+          "team": "Napoli",
+          "quotation": 5,
+          "fvm": 4,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Comert",
+          "team": "Torino",
+          "quotation": 4,
+          "fvm": 2,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Floriani Mussolini",
+          "team": "Lazio",
+          "quotation": 13,
+          "fvm": 15,
+          "cost": 5
+        },
+        {
+          "role": "D",
+          "name": "Mangas",
+          "team": "Monza",
+          "quotation": 16,
+          "fvm": 13,
+          "cost": 6
+        },
+        {
+          "role": "D",
+          "name": "Obrador",
+          "team": "Sassuolo",
+          "quotation": 4,
+          "fvm": 3,
+          "cost": 9
+        },
+        {
+          "role": "D",
+          "name": "Ostigard",
+          "team": "Genoa",
+          "quotation": 7,
+          "fvm": 11,
+          "cost": 17
+        },
+        {
+          "role": "D",
+          "name": "Zappacosta",
+          "team": "Atalanta",
+          "quotation": 5,
+          "fvm": 6,
+          "cost": 7
+        },
+        {
+          "role": "C",
+          "name": "Alajbegovic",
+          "team": "Juventus",
+          "quotation": 14,
+          "fvm": 13,
+          "cost": 17
+        },
+        {
+          "role": "C",
+          "name": "Colpani",
+          "team": "Monza",
+          "quotation": 7,
+          "fvm": 2,
+          "cost": 11
+        },
+        {
+          "role": "C",
+          "name": "De Bruyne",
+          "team": "Napoli",
+          "quotation": 24,
+          "fvm": 43,
+          "cost": 41
+        },
+        {
+          "role": "C",
+          "name": "Paz N.",
+          "team": "Como",
+          "quotation": 29,
+          "fvm": 113,
+          "cost": 80
+        },
+        {
+          "role": "C",
+          "name": "Perrone",
+          "team": "Como",
+          "quotation": 9,
+          "fvm": 10,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Taylor K.",
+          "team": "Lazio",
+          "quotation": 19,
+          "fvm": 34,
+          "cost": 11
+        },
+        {
+          "role": "C",
+          "name": "Volpato",
+          "team": "Sassuolo",
+          "quotation": 7,
+          "fvm": 3,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Zalewski",
+          "team": "Atalanta",
+          "quotation": 18,
+          "fvm": 23,
+          "cost": 5
+        },
+        {
+          "role": "A",
+          "name": "Berardi",
+          "team": "Sassuolo",
+          "quotation": 13,
+          "fvm": 29,
+          "cost": 42
+        },
+        {
+          "role": "A",
+          "name": "Esposito F.P.",
+          "team": "Inter",
+          "quotation": 28,
+          "fvm": 70,
+          "cost": 56
+        },
+        {
+          "role": "A",
+          "name": "Lontani",
+          "team": "Parma",
+          "quotation": 14,
+          "fvm": 9,
+          "cost": 1
+        },
+        {
+          "role": "A",
+          "name": "Osmajic",
+          "team": "Genoa",
+          "quotation": 20,
+          "fvm": 48,
+          "cost": 49
+        },
+        {
+          "role": "A",
+          "name": "Pellegrino M.",
+          "team": "Fiorentina",
+          "quotation": 18,
+          "fvm": 35,
+          "cost": 27
+        },
+        {
+          "role": "A",
+          "name": "Raspadori",
+          "team": "Atalanta",
+          "quotation": 10,
+          "fvm": 4,
+          "cost": 37
+        }
+      ]
+    },
+    {
+      "id": "peggy-team",
+      "short": "PEG",
+      "name": "Peggy team",
+      "owners": [
+        "Baloo"
+      ],
+      "credits": 41,
+      "color": "#7c3aed",
+      "roster": [
+        {
+          "role": "P",
+          "name": "Desplanches",
+          "team": "Frosinone",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Lolic",
+          "team": "Frosinone",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Maignan",
+          "team": "Milan",
+          "quotation": 14,
+          "fvm": 30,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Palmisani",
+          "team": "Frosinone",
+          "quotation": 10,
+          "fvm": 12,
+          "cost": 1
+        },
+        {
+          "role": "P",
+          "name": "Terracciano",
+          "team": "Milan",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Torriani",
+          "team": "Milan",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 37
+        },
+        {
+          "role": "D",
+          "name": "Balerdi",
+          "team": "Roma",
+          "quotation": 16,
+          "fvm": 13,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Bartesaghi",
+          "team": "Milan",
+          "quotation": 4,
+          "fvm": 5,
+          "cost": 12
+        },
+        {
+          "role": "D",
+          "name": "Estupinan",
+          "team": "Milan",
+          "quotation": 3,
+          "fvm": 4,
+          "cost": 4
+        },
+        {
+          "role": "D",
+          "name": "Gabbia",
+          "team": "Milan",
+          "quotation": 2,
+          "fvm": 4,
+          "cost": 2
+        },
+        {
+          "role": "D",
+          "name": "Hien",
+          "team": "Atalanta",
+          "quotation": 1,
+          "fvm": 3,
+          "cost": 10
+        },
+        {
+          "role": "D",
+          "name": "Pavlovic",
+          "team": "Milan",
+          "quotation": 10,
+          "fvm": 20,
+          "cost": 20
+        },
+        {
+          "role": "D",
+          "name": "Spence",
+          "team": "Inter",
+          "quotation": 6,
+          "fvm": 7,
+          "cost": 19
+        },
+        {
+          "role": "D",
+          "name": "Spinazzola",
+          "team": "Napoli",
+          "quotation": 6,
+          "fvm": 6,
+          "cost": 3
+        },
+        {
+          "role": "C",
+          "name": "Atta",
+          "team": "Fiorentina",
+          "quotation": 8,
+          "fvm": 12,
+          "cost": 27
+        },
+        {
+          "role": "C",
+          "name": "Bernardeschi",
+          "team": "Bologna",
+          "quotation": 18,
+          "fvm": 19,
+          "cost": 11
+        },
+        {
+          "role": "C",
+          "name": "Ederson D.S.",
+          "team": "Atalanta",
+          "quotation": 9,
+          "fvm": 12,
+          "cost": 28
+        },
+        {
+          "role": "C",
+          "name": "Fofana Sa.",
+          "team": "Lecce",
+          "quotation": 2,
+          "fvm": 1,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Gudmundsson A.",
+          "team": "Lazio",
+          "quotation": 9,
+          "fvm": 5,
+          "cost": 40
+        },
+        {
+          "role": "C",
+          "name": "Milla",
+          "team": "Como",
+          "quotation": 8,
+          "fvm": 7,
+          "cost": 6
+        },
+        {
+          "role": "C",
+          "name": "Rabiot",
+          "team": "Milan",
+          "quotation": 31,
+          "fvm": 120,
+          "cost": 38
+        },
+        {
+          "role": "C",
+          "name": "Thuram K.",
+          "team": "Juventus",
+          "quotation": 3,
+          "fvm": 5,
+          "cost": 2
+        },
+        {
+          "role": "A",
+          "name": "Adams C.",
+          "team": "Torino",
+          "quotation": 22,
+          "fvm": 39,
+          "cost": 40
+        },
+        {
+          "role": "A",
+          "name": "Laurientè",
+          "team": "Sassuolo",
+          "quotation": 14,
+          "fvm": 19,
+          "cost": 26
+        },
+        {
+          "role": "A",
+          "name": "Pinamonti",
+          "team": "Lazio",
+          "quotation": 15,
+          "fvm": 10,
+          "cost": 45
+        },
+        {
+          "role": "A",
+          "name": "Raimondo",
+          "team": "Frosinone",
+          "quotation": 18,
+          "fvm": 25,
+          "cost": 13
+        },
+        {
+          "role": "A",
+          "name": "Ramos G.",
+          "team": "Milan",
+          "quotation": 16,
+          "fvm": 60,
+          "cost": 72
+        },
+        {
+          "role": "A",
+          "name": "Sulemana K.",
+          "team": "Atalanta",
+          "quotation": 1,
+          "fvm": 2,
+          "cost": 1
+        }
+      ]
+    },
+    {
+      "id": "yaya-perce",
+      "short": "YAY",
+      "name": "YAYA PERCÉ",
+      "owners": [
+        "Cristina",
+        "Matadorn"
+      ],
+      "credits": 0,
+      "color": "#db2777",
+      "roster": [
+        {
+          "role": "P",
+          "name": "Caprile",
+          "team": "Cagliari",
+          "quotation": 12,
+          "fvm": 13,
+          "cost": 6
+        },
+        {
+          "role": "P",
+          "name": "Christensen O.",
+          "team": "Fiorentina",
+          "quotation": 2,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "De Gea",
+          "team": "Fiorentina",
+          "quotation": 5,
+          "fvm": 4,
+          "cost": 14
+        },
+        {
+          "role": "P",
+          "name": "Lezzerini",
+          "team": "Fiorentina",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Radunovic",
+          "team": "Cagliari",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "P",
+          "name": "Sherri",
+          "team": "Cagliari",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 0
+        },
+        {
+          "role": "D",
+          "name": "Badiashile",
+          "team": "Napoli",
+          "quotation": 3,
+          "fvm": 3,
+          "cost": 14
+        },
+        {
+          "role": "D",
+          "name": "Bella-Kotchap",
+          "team": "Venezia",
+          "quotation": 2,
+          "fvm": 4,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Bertola",
+          "team": "Udinese",
+          "quotation": 2,
+          "fvm": 1,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Cambiaso",
+          "team": "Juventus",
+          "quotation": 6,
+          "fvm": 5,
+          "cost": 9
+        },
+        {
+          "role": "D",
+          "name": "Kamara H.",
+          "team": "Udinese",
+          "quotation": 14,
+          "fvm": 7,
+          "cost": 16
+        },
+        {
+          "role": "D",
+          "name": "Lucumì",
+          "team": "Juventus",
+          "quotation": 5,
+          "fvm": 5,
+          "cost": 1
+        },
+        {
+          "role": "D",
+          "name": "Obert",
+          "team": "Cagliari",
+          "quotation": 5,
+          "fvm": 7,
+          "cost": 5
+        },
+        {
+          "role": "D",
+          "name": "Sverko",
+          "team": "Venezia",
+          "quotation": 1,
+          "fvm": 1,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Da Cunha",
+          "team": "Como",
+          "quotation": 17,
+          "fvm": 32,
+          "cost": 26
+        },
+        {
+          "role": "C",
+          "name": "De Roon",
+          "team": "Roma",
+          "quotation": 6,
+          "fvm": 5,
+          "cost": 1
+        },
+        {
+          "role": "C",
+          "name": "Jones C.",
+          "team": "Inter",
+          "quotation": 7,
+          "fvm": 7,
+          "cost": 16
+        },
+        {
+          "role": "C",
+          "name": "Konè M.",
+          "team": "Roma",
+          "quotation": 16,
+          "fvm": 23,
+          "cost": 15
+        },
+        {
+          "role": "C",
+          "name": "Mora",
+          "team": "Roma",
+          "quotation": 26,
+          "fvm": 55,
+          "cost": 45
+        },
+        {
+          "role": "C",
+          "name": "Politano",
+          "team": "Napoli",
+          "quotation": 17,
+          "fvm": 19,
+          "cost": 8
+        },
+        {
+          "role": "C",
+          "name": "Vlasic",
+          "team": "Torino",
+          "quotation": 9,
+          "fvm": 16,
+          "cost": 15
+        },
+        {
+          "role": "C",
+          "name": "Zambo Anguissa",
+          "team": "Napoli",
+          "quotation": 8,
+          "fvm": 8,
+          "cost": 3
+        },
+        {
+          "role": "A",
+          "name": "Bayo V.",
+          "team": "Udinese",
+          "quotation": 3,
+          "fvm": 2,
+          "cost": 1
+        },
+        {
+          "role": "A",
+          "name": "Davis K.",
+          "team": "Udinese",
+          "quotation": 10,
+          "fvm": 13,
+          "cost": 73
+        },
+        {
+          "role": "A",
+          "name": "Ghedjemis",
+          "team": "Frosinone",
+          "quotation": 22,
+          "fvm": 43,
+          "cost": 1
+        },
+        {
+          "role": "A",
+          "name": "Gnonto",
+          "team": "Fiorentina",
+          "quotation": 4,
+          "fvm": 3,
+          "cost": 1
+        },
+        {
+          "role": "A",
+          "name": "Hojlund",
+          "team": "Napoli",
+          "quotation": 19,
+          "fvm": 60,
+          "cost": 163
+        },
+        {
+          "role": "A",
+          "name": "Woltemade",
+          "team": "Juventus",
+          "quotation": 24,
+          "fvm": 40,
+          "cost": 64
+        }
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "serieARound": 4,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "gooolbrillantino",
+          "result": {
+            "homeGoals": 2,
+            "awayGoals": 3,
+            "homeScore": 70.5,
+            "awayScore": 75.5
+          }
+        },
+        {
+          "home": "ac-denti-nikooo",
+          "away": "fanta-lallo-22",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 4,
+            "homeScore": 69.0,
+            "awayScore": 79.0
+          }
+        },
+        {
+          "home": "yaya-perce",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": {
+            "homeGoals": 0,
+            "awayGoals": 2,
+            "homeScore": 62.0,
+            "awayScore": 71.0
+          }
+        },
+        {
+          "home": "hellas-madonna",
+          "away": "peggy-team",
+          "result": {
+            "homeGoals": 5,
+            "awayGoals": 0,
+            "homeScore": 84.0,
+            "awayScore": 63.5
+          }
+        },
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "fc-better-call-frank",
+          "result": {
+            "homeGoals": 2,
+            "awayGoals": 0,
+            "homeScore": 71.0,
+            "awayScore": 60.5
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "serieARound": 5,
+      "matches": [
+        {
+          "home": "fc-better-call-frank",
+          "away": "beermingham",
+          "result": {
+            "homeGoals": 3,
+            "awayGoals": 3,
+            "homeScore": 74.5,
+            "awayScore": 76.5
+          }
+        },
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "ac-denti-nikooo",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 2,
+            "homeScore": 67.5,
+            "awayScore": 70.5
+          }
+        },
+        {
+          "home": "peggy-team",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": {
+            "homeGoals": 2,
+            "awayGoals": 5,
+            "homeScore": 72.5,
+            "awayScore": 82.5
+          }
+        },
+        {
+          "home": "fanta-lallo-22",
+          "away": "hellas-madonna",
+          "result": {
+            "homeGoals": 2,
+            "awayGoals": 0,
+            "homeScore": 73.5,
+            "awayScore": 60.5
+          }
+        },
+        {
+          "home": "gooolbrillantino",
+          "away": "yaya-perce",
+          "result": {
+            "homeGoals": 2,
+            "awayGoals": 3,
+            "homeScore": 73.5,
+            "awayScore": 74.0
+          }
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "serieARound": 6,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": {
+            "homeGoals": 2,
+            "awayGoals": 1,
+            "homeScore": 71.0,
+            "awayScore": 67.0
+          }
+        },
+        {
+          "home": "ac-denti-nikooo",
+          "away": "gooolbrillantino",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 1,
+            "homeScore": 66.5,
+            "awayScore": 66.5
+          }
+        },
+        {
+          "home": "yaya-perce",
+          "away": "fc-better-call-frank",
+          "result": {
+            "homeGoals": 0,
+            "awayGoals": 0,
+            "homeScore": 62.5,
+            "awayScore": 64.5
+          }
+        },
+        {
+          "home": "hellas-madonna",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 3,
+            "homeScore": 68.0,
+            "awayScore": 75.0
+          }
+        },
+        {
+          "home": "fanta-lallo-22",
+          "away": "peggy-team",
+          "result": {
+            "homeGoals": 2,
+            "awayGoals": 1,
+            "homeScore": 70.5,
+            "awayScore": 69.0
+          }
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "serieARound": 7,
+      "matches": [
+        {
+          "home": "peggy-team",
+          "away": "beermingham",
+          "result": {
+            "homeGoals": 4,
+            "awayGoals": 0,
+            "homeScore": 79.5,
+            "awayScore": 61.5
+          }
+        },
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "fanta-lallo-22",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 1,
+            "homeScore": 67.5,
+            "awayScore": 68.0
+          }
+        },
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "yaya-perce",
+          "result": {
+            "homeGoals": 2,
+            "awayGoals": 0,
+            "homeScore": 70.0,
+            "awayScore": 58.0
+          }
+        },
+        {
+          "home": "fc-better-call-frank",
+          "away": "ac-denti-nikooo",
+          "result": {
+            "homeGoals": 3,
+            "awayGoals": 2,
+            "homeScore": 77.0,
+            "awayScore": 73.5
+          }
+        },
+        {
+          "home": "gooolbrillantino",
+          "away": "hellas-madonna",
+          "result": {
+            "homeGoals": 3,
+            "awayGoals": 1,
+            "homeScore": 74.5,
+            "awayScore": 69.0
+          }
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "serieARound": 8,
+      "matches": [
+        {
+          "home": "yaya-perce",
+          "away": "beermingham",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 0,
+            "homeScore": 69.0,
+            "awayScore": 65.0
+          }
+        },
+        {
+          "home": "ac-denti-nikooo",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": {
+            "homeGoals": 4,
+            "awayGoals": 4,
+            "homeScore": 78.5,
+            "awayScore": 80.0
+          }
+        },
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "peggy-team",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 3,
+            "homeScore": 67.0,
+            "awayScore": 77.0
+          }
+        },
+        {
+          "home": "hellas-madonna",
+          "away": "fc-better-call-frank",
+          "result": {
+            "homeGoals": 5,
+            "awayGoals": 0,
+            "homeScore": 82.5,
+            "awayScore": 62.5
+          }
+        },
+        {
+          "home": "fanta-lallo-22",
+          "away": "gooolbrillantino",
+          "result": {
+            "homeGoals": 3,
+            "awayGoals": 2,
+            "homeScore": 76.0,
+            "awayScore": 73.0
+          }
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "serieARound": 9,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "ac-denti-nikooo",
+          "result": {
+            "homeGoals": 0,
+            "awayGoals": 0,
+            "homeScore": 65.5,
+            "awayScore": 57.5
+          }
+        },
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "hellas-madonna",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 2,
+            "homeScore": 69.0,
+            "awayScore": 70.0
+          }
+        },
+        {
+          "home": "fc-better-call-frank",
+          "away": "fanta-lallo-22",
+          "result": {
+            "homeGoals": 0,
+            "awayGoals": 5,
+            "homeScore": 63.0,
+            "awayScore": 83.5
+          }
+        },
+        {
+          "home": "peggy-team",
+          "away": "yaya-perce",
+          "result": {
+            "homeGoals": 0,
+            "awayGoals": 3,
+            "homeScore": 58.0,
+            "awayScore": 75.5
+          }
+        },
+        {
+          "home": "gooolbrillantino",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": {
+            "homeGoals": 3,
+            "awayGoals": 4,
+            "homeScore": 75.0,
+            "awayScore": 80.5
+          }
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "serieARound": 10,
+      "matches": [
+        {
+          "home": "hellas-madonna",
+          "away": "beermingham",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 0,
+            "homeScore": 67.5,
+            "awayScore": 57.0
+          }
+        },
+        {
+          "home": "ac-denti-nikooo",
+          "away": "yaya-perce",
+          "result": {
+            "homeGoals": 0,
+            "awayGoals": 3,
+            "homeScore": 62.0,
+            "awayScore": 74.5
+          }
+        },
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "fc-better-call-frank",
+          "result": {
+            "homeGoals": 2,
+            "awayGoals": 1,
+            "homeScore": 72.0,
+            "awayScore": 68.5
+          }
+        },
+        {
+          "home": "fanta-lallo-22",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": {
+            "homeGoals": 2,
+            "awayGoals": 4,
+            "homeScore": 71.0,
+            "awayScore": 78.0
+          }
+        },
+        {
+          "home": "gooolbrillantino",
+          "away": "peggy-team",
+          "result": {
+            "homeGoals": 2,
+            "awayGoals": 2,
+            "homeScore": 73.0,
+            "awayScore": 70.5
+          }
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "serieARound": 11,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "fanta-lallo-22",
+          "result": {
+            "homeGoals": 2,
+            "awayGoals": 3,
+            "homeScore": 72.0,
+            "awayScore": 74.0
+          }
+        },
+        {
+          "home": "ac-denti-nikooo",
+          "away": "peggy-team",
+          "result": {
+            "homeGoals": 0,
+            "awayGoals": 0,
+            "homeScore": 63.0,
+            "awayScore": 65.0
+          }
+        },
+        {
+          "home": "yaya-perce",
+          "away": "hellas-madonna",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 4,
+            "homeScore": 66.0,
+            "awayScore": 80.0
+          }
+        },
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": {
+            "homeGoals": 2,
+            "awayGoals": 2,
+            "homeScore": 70.0,
+            "awayScore": 73.0
+          }
+        },
+        {
+          "home": "fc-better-call-frank",
+          "away": "gooolbrillantino",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 0,
+            "homeScore": 69.0,
+            "awayScore": 65.5
+          }
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "serieARound": 12,
+      "matches": [
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "beermingham",
+          "result": {
+            "homeGoals": 6,
+            "awayGoals": 1,
+            "homeScore": 87.5,
+            "awayScore": 66.0
+          }
+        },
+        {
+          "home": "hellas-madonna",
+          "away": "ac-denti-nikooo",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 1,
+            "homeScore": 69.5,
+            "awayScore": 69.0
+          }
+        },
+        {
+          "home": "peggy-team",
+          "away": "fc-better-call-frank",
+          "result": {
+            "homeGoals": 2,
+            "awayGoals": 3,
+            "homeScore": 70.0,
+            "awayScore": 77.0
+          }
+        },
+        {
+          "home": "fanta-lallo-22",
+          "away": "yaya-perce",
+          "result": {
+            "homeGoals": 4,
+            "awayGoals": 2,
+            "homeScore": 80.0,
+            "awayScore": 71.0
+          }
+        },
+        {
+          "home": "gooolbrillantino",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": {
+            "homeGoals": 7,
+            "awayGoals": 3,
+            "homeScore": 92.0,
+            "awayScore": 75.0
+          }
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "serieARound": 13,
+      "matches": [
+        {
+          "home": "gooolbrillantino",
+          "away": "beermingham",
+          "result": {
+            "homeGoals": 0,
+            "awayGoals": 0,
+            "homeScore": 65.0,
+            "awayScore": 65.0
+          }
+        },
+        {
+          "home": "fanta-lallo-22",
+          "away": "ac-denti-nikooo",
+          "result": {
+            "homeGoals": 4,
+            "awayGoals": 5,
+            "homeScore": 79.0,
+            "awayScore": 84.5
+          }
+        },
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "yaya-perce",
+          "result": {
+            "homeGoals": 2,
+            "awayGoals": 1,
+            "homeScore": 73.0,
+            "awayScore": 69.0
+          }
+        },
+        {
+          "home": "peggy-team",
+          "away": "hellas-madonna",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 3,
+            "homeScore": 66.5,
+            "awayScore": 77.0
+          }
+        },
+        {
+          "home": "fc-better-call-frank",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": {
+            "homeGoals": 0,
+            "awayGoals": 4,
+            "homeScore": 64.0,
+            "awayScore": 79.5
+          }
+        }
+      ]
+    },
+    {
+      "round": 11,
+      "serieARound": 14,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "fc-better-call-frank",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 0,
+            "homeScore": 68.0,
+            "awayScore": 62.5
+          }
+        },
+        {
+          "home": "ac-denti-nikooo",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": {
+            "homeGoals": 0,
+            "awayGoals": 6,
+            "homeScore": 63.5,
+            "awayScore": 88.0
+          }
+        },
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "peggy-team",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 0,
+            "homeScore": 67.5,
+            "awayScore": 61.0
+          }
+        },
+        {
+          "home": "hellas-madonna",
+          "away": "fanta-lallo-22",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 1,
+            "homeScore": 67.5,
+            "awayScore": 66.5
+          }
+        },
+        {
+          "home": "yaya-perce",
+          "away": "gooolbrillantino",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 0,
+            "homeScore": 68.0,
+            "awayScore": 65.0
+          }
+        }
+      ]
+    },
+    {
+      "round": 12,
+      "serieARound": 15,
+      "matches": [
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "beermingham",
+          "result": {
+            "homeGoals": 3,
+            "awayGoals": 2,
+            "homeScore": 76.5,
+            "awayScore": 71.5
+          }
+        },
+        {
+          "home": "gooolbrillantino",
+          "away": "ac-denti-nikooo",
+          "result": {
+            "homeGoals": 4,
+            "awayGoals": 0,
+            "homeScore": 81.0,
+            "awayScore": 63.0
+          }
+        },
+        {
+          "home": "fc-better-call-frank",
+          "away": "yaya-perce",
+          "result": {
+            "homeGoals": 2,
+            "awayGoals": 2,
+            "homeScore": 70.0,
+            "awayScore": 72.5
+          }
+        },
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "hellas-madonna",
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 0,
+            "homeScore": 68.0,
+            "awayScore": 60.0
+          }
+        },
+        {
+          "home": "peggy-team",
+          "away": "fanta-lallo-22",
+          "result": {
+            "homeGoals": 0,
+            "awayGoals": 1,
+            "homeScore": 64.5,
+            "awayScore": 69.0
+          }
+        }
+      ]
+    },
+    {
+      "round": 13,
+      "serieARound": 16,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "peggy-team",
+          "result": null
+        },
+        {
+          "home": "fanta-lallo-22",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": null
+        },
+        {
+          "home": "yaya-perce",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": null
+        },
+        {
+          "home": "ac-denti-nikooo",
+          "away": "fc-better-call-frank",
+          "result": null
+        },
+        {
+          "home": "hellas-madonna",
+          "away": "gooolbrillantino",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 14,
+      "serieARound": 17,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "yaya-perce",
+          "result": null
+        },
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "ac-denti-nikooo",
+          "result": null
+        },
+        {
+          "home": "peggy-team",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": null
+        },
+        {
+          "home": "fc-better-call-frank",
+          "away": "hellas-madonna",
+          "result": null
+        },
+        {
+          "home": "gooolbrillantino",
+          "away": "fanta-lallo-22",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 15,
+      "serieARound": 18,
+      "matches": [
+        {
+          "home": "ac-denti-nikooo",
+          "away": "beermingham",
+          "result": null
+        },
+        {
+          "home": "hellas-madonna",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": null
+        },
+        {
+          "home": "fanta-lallo-22",
+          "away": "fc-better-call-frank",
+          "result": null
+        },
+        {
+          "home": "yaya-perce",
+          "away": "peggy-team",
+          "result": null
+        },
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "gooolbrillantino",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 16,
+      "serieARound": 19,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "hellas-madonna",
+          "result": null
+        },
+        {
+          "home": "yaya-perce",
+          "away": "ac-denti-nikooo",
+          "result": null
+        },
+        {
+          "home": "fc-better-call-frank",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": null
+        },
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "fanta-lallo-22",
+          "result": null
+        },
+        {
+          "home": "peggy-team",
+          "away": "gooolbrillantino",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 17,
+      "serieARound": 20,
+      "matches": [
+        {
+          "home": "fanta-lallo-22",
+          "away": "beermingham",
+          "result": null
+        },
+        {
+          "home": "peggy-team",
+          "away": "ac-denti-nikooo",
+          "result": null
+        },
+        {
+          "home": "hellas-madonna",
+          "away": "yaya-perce",
+          "result": null
+        },
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": null
+        },
+        {
+          "home": "gooolbrillantino",
+          "away": "fc-better-call-frank",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 18,
+      "serieARound": 21,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": null
+        },
+        {
+          "home": "ac-denti-nikooo",
+          "away": "hellas-madonna",
+          "result": null
+        },
+        {
+          "home": "fc-better-call-frank",
+          "away": "peggy-team",
+          "result": null
+        },
+        {
+          "home": "yaya-perce",
+          "away": "fanta-lallo-22",
+          "result": null
+        },
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "gooolbrillantino",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 19,
+      "serieARound": 22,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "gooolbrillantino",
+          "result": null
+        },
+        {
+          "home": "ac-denti-nikooo",
+          "away": "fanta-lallo-22",
+          "result": null
+        },
+        {
+          "home": "yaya-perce",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": null
+        },
+        {
+          "home": "hellas-madonna",
+          "away": "peggy-team",
+          "result": null
+        },
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "fc-better-call-frank",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 20,
+      "serieARound": 23,
+      "matches": [
+        {
+          "home": "fc-better-call-frank",
+          "away": "beermingham",
+          "result": null
+        },
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "ac-denti-nikooo",
+          "result": null
+        },
+        {
+          "home": "peggy-team",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": null
+        },
+        {
+          "home": "fanta-lallo-22",
+          "away": "hellas-madonna",
+          "result": null
+        },
+        {
+          "home": "gooolbrillantino",
+          "away": "yaya-perce",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 21,
+      "serieARound": 24,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": null
+        },
+        {
+          "home": "ac-denti-nikooo",
+          "away": "gooolbrillantino",
+          "result": null
+        },
+        {
+          "home": "yaya-perce",
+          "away": "fc-better-call-frank",
+          "result": null
+        },
+        {
+          "home": "hellas-madonna",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": null
+        },
+        {
+          "home": "fanta-lallo-22",
+          "away": "peggy-team",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 22,
+      "serieARound": 25,
+      "matches": [
+        {
+          "home": "peggy-team",
+          "away": "beermingham",
+          "result": null
+        },
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "fanta-lallo-22",
+          "result": null
+        },
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "yaya-perce",
+          "result": null
+        },
+        {
+          "home": "fc-better-call-frank",
+          "away": "ac-denti-nikooo",
+          "result": null
+        },
+        {
+          "home": "gooolbrillantino",
+          "away": "hellas-madonna",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 23,
+      "serieARound": 26,
+      "matches": [
+        {
+          "home": "yaya-perce",
+          "away": "beermingham",
+          "result": null
+        },
+        {
+          "home": "ac-denti-nikooo",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": null
+        },
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "peggy-team",
+          "result": null
+        },
+        {
+          "home": "hellas-madonna",
+          "away": "fc-better-call-frank",
+          "result": null
+        },
+        {
+          "home": "fanta-lallo-22",
+          "away": "gooolbrillantino",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 24,
+      "serieARound": 27,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "ac-denti-nikooo",
+          "result": null
+        },
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "hellas-madonna",
+          "result": null
+        },
+        {
+          "home": "fc-better-call-frank",
+          "away": "fanta-lallo-22",
+          "result": null
+        },
+        {
+          "home": "peggy-team",
+          "away": "yaya-perce",
+          "result": null
+        },
+        {
+          "home": "gooolbrillantino",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 25,
+      "serieARound": 28,
+      "matches": [
+        {
+          "home": "hellas-madonna",
+          "away": "beermingham",
+          "result": null
+        },
+        {
+          "home": "ac-denti-nikooo",
+          "away": "yaya-perce",
+          "result": null
+        },
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "fc-better-call-frank",
+          "result": null
+        },
+        {
+          "home": "fanta-lallo-22",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": null
+        },
+        {
+          "home": "gooolbrillantino",
+          "away": "peggy-team",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 26,
+      "serieARound": 29,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "fanta-lallo-22",
+          "result": null
+        },
+        {
+          "home": "ac-denti-nikooo",
+          "away": "peggy-team",
+          "result": null
+        },
+        {
+          "home": "yaya-perce",
+          "away": "hellas-madonna",
+          "result": null
+        },
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": null
+        },
+        {
+          "home": "fc-better-call-frank",
+          "away": "gooolbrillantino",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 27,
+      "serieARound": 30,
+      "matches": [
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "beermingham",
+          "result": null
+        },
+        {
+          "home": "hellas-madonna",
+          "away": "ac-denti-nikooo",
+          "result": null
+        },
+        {
+          "home": "peggy-team",
+          "away": "fc-better-call-frank",
+          "result": null
+        },
+        {
+          "home": "fanta-lallo-22",
+          "away": "yaya-perce",
+          "result": null
+        },
+        {
+          "home": "gooolbrillantino",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 28,
+      "serieARound": 31,
+      "matches": [
+        {
+          "home": "gooolbrillantino",
+          "away": "beermingham",
+          "result": null
+        },
+        {
+          "home": "fanta-lallo-22",
+          "away": "ac-denti-nikooo",
+          "result": null
+        },
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "yaya-perce",
+          "result": null
+        },
+        {
+          "home": "peggy-team",
+          "away": "hellas-madonna",
+          "result": null
+        },
+        {
+          "home": "fc-better-call-frank",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 29,
+      "serieARound": 32,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "fc-better-call-frank",
+          "result": null
+        },
+        {
+          "home": "ac-denti-nikooo",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": null
+        },
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "peggy-team",
+          "result": null
+        },
+        {
+          "home": "hellas-madonna",
+          "away": "fanta-lallo-22",
+          "result": null
+        },
+        {
+          "home": "yaya-perce",
+          "away": "gooolbrillantino",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 30,
+      "serieARound": 33,
+      "matches": [
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "beermingham",
+          "result": null
+        },
+        {
+          "home": "gooolbrillantino",
+          "away": "ac-denti-nikooo",
+          "result": null
+        },
+        {
+          "home": "fc-better-call-frank",
+          "away": "yaya-perce",
+          "result": null
+        },
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "hellas-madonna",
+          "result": null
+        },
+        {
+          "home": "peggy-team",
+          "away": "fanta-lallo-22",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 31,
+      "serieARound": 34,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "peggy-team",
+          "result": null
+        },
+        {
+          "home": "fanta-lallo-22",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": null
+        },
+        {
+          "home": "yaya-perce",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": null
+        },
+        {
+          "home": "ac-denti-nikooo",
+          "away": "fc-better-call-frank",
+          "result": null
+        },
+        {
+          "home": "hellas-madonna",
+          "away": "gooolbrillantino",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 32,
+      "serieARound": 35,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "yaya-perce",
+          "result": null
+        },
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "ac-denti-nikooo",
+          "result": null
+        },
+        {
+          "home": "peggy-team",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": null
+        },
+        {
+          "home": "fc-better-call-frank",
+          "away": "hellas-madonna",
+          "result": null
+        },
+        {
+          "home": "gooolbrillantino",
+          "away": "fanta-lallo-22",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 33,
+      "serieARound": 36,
+      "matches": [
+        {
+          "home": "ac-denti-nikooo",
+          "away": "beermingham",
+          "result": null
+        },
+        {
+          "home": "hellas-madonna",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": null
+        },
+        {
+          "home": "fanta-lallo-22",
+          "away": "fc-better-call-frank",
+          "result": null
+        },
+        {
+          "home": "yaya-perce",
+          "away": "peggy-team",
+          "result": null
+        },
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "gooolbrillantino",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 34,
+      "serieARound": 37,
+      "matches": [
+        {
+          "home": "beermingham",
+          "away": "hellas-madonna",
+          "result": null
+        },
+        {
+          "home": "yaya-perce",
+          "away": "ac-denti-nikooo",
+          "result": null
+        },
+        {
+          "home": "fc-better-call-frank",
+          "away": "i-ragazzi-occhi-cielo",
+          "result": null
+        },
+        {
+          "home": "ac-athletic-ma-non-troppo",
+          "away": "fanta-lallo-22",
+          "result": null
+        },
+        {
+          "home": "peggy-team",
+          "away": "gooolbrillantino",
+          "result": null
+        }
+      ]
+    },
+    {
+      "round": 35,
+      "serieARound": 38,
+      "matches": [
+        {
+          "home": "fanta-lallo-22",
+          "away": "beermingham",
+          "result": null
+        },
+        {
+          "home": "peggy-team",
+          "away": "ac-denti-nikooo",
+          "result": null
+        },
+        {
+          "home": "hellas-madonna",
+          "away": "yaya-perce",
+          "result": null
+        },
+        {
+          "home": "i-ragazzi-occhi-cielo",
+          "away": "ac-athletic-ma-non-troppo",
+          "result": null
+        },
+        {
+          "home": "gooolbrillantino",
+          "away": "fc-better-call-frank",
+          "result": null
+        }
+      ]
+    }
+  ]
+}
