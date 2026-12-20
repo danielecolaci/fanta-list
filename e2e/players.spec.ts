@@ -480,14 +480,14 @@ test('desktop 1280 px: tabella densa, sidebar, ordinamento e intestazione sticky
     .poll(() =>
       table.locator('thead').evaluate((element) => Math.round(element.getBoundingClientRect().top)),
     )
-    .toBe(74);
+    .toBe(139);
   await expect
     .poll(() =>
       page
         .getByRole('complementary', { name: 'Filtri' })
         .evaluate((element) => Math.round(element.getBoundingClientRect().top)),
     )
-    .toBe(90);
+    .toBe(155);
 });
 
 test('skeleton mobile e righe skeleton desktop durante il caricamento del JSON', async ({
@@ -698,7 +698,7 @@ test('tablet e desktop stretto: nessun overflow, toolbar sticky e una sola vista
     const search = page.getByRole('searchbox', { name: 'Cerca per nome o squadra' });
     await expect
       .poll(() => search.evaluate((element) => Math.round(element.getBoundingClientRect().top)))
-      .toBe(width < 1024 ? 13 : 15);
+      .toBe(width < 1024 ? 13 : 80);
     if (width === 768) {
       await page.screenshot({ path: 'test-results/tablet.png' });
       await filterTrigger(page).click();

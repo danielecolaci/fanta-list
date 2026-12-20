@@ -25,6 +25,6 @@ dialog[open] {
 
 @media (min-width: 64rem) {
   :host {
-    --table-top: 4.625rem;
+    --table-top: calc(4.625rem + var(--app-header));
   }
 }
