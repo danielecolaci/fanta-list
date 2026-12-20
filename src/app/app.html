@@ -107,7 +107,7 @@
   aria-label="Sezioni"
   class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden print:hidden dark:border-slate-800 dark:bg-slate-950/95"
 >
-  <ul class="mx-auto grid max-w-xl grid-cols-5">
+  <ul class="mx-auto grid max-w-2xl grid-cols-6">
     @for (item of nav; track item.path) {
       <li>
         <a
@@ -115,9 +115,9 @@
           routerLinkActive="tab-active"
           [routerLinkActiveOptions]="{ exact: item.exact }"
           ariaCurrentWhenActive="page"
-          class="tab-link flex min-h-16 flex-col items-center justify-center gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400"
+          class="tab-link flex min-h-16 flex-col items-center justify-center gap-1 text-[10px] font-semibold min-[400px]:text-[11px] text-slate-500 dark:text-slate-400"
         >
-          <span class="tab-pill flex h-7 w-12 items-center justify-center rounded-full">
+          <span class="tab-pill flex h-7 w-11 items-center justify-center rounded-full">
             <svg
               aria-hidden="true"
               class="size-5"

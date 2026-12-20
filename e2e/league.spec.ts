@@ -24,6 +24,7 @@ test('la navigazione porta a tutte le sezioni', async ({ page }) => {
     ['Squadre', /\/squadre$/, 'Squadre e rose'],
     ['Calendario', /\/calendario$/, 'Calendario'],
     ['Classifica', /\/classifica$/, 'Classifica'],
+    ['Asta', /\/asta\/modello$/, 'Modello punti attesi'],
   ];
   for (const [label, url, heading] of sections) {
     const link = (await nav(page)).getByRole('link', { name: label });
@@ -94,6 +95,7 @@ for (const width of [390, 1280]) {
       '/squadre/beermingham?tab=calendario',
       '/calendario',
       '/classifica',
+      '/asta/modello',
     ];
     for (const path of paths) {
       await page.goto(path);
@@ -105,3 +107,45 @@ for (const width of [390, 1280]) {
     }
   });
 }
+
+test('il modello dei punti attesi filtra, ordina e spiega ogni giocatore', async ({ page }) => {
+  await page.goto('/asta/modello');
+  const table = page.getByRole('table', { name: /Punti attesi dei giocatori/ });
+  await expect(table.getByRole('row').nth(1)).toBeVisible();
+  // Goalkeepers are out of the model.
+  await expect(page.getByRole('combobox', { name: 'Ruolo' }).locator('option')).toHaveText([
+    'Tutti',
+    'Difensori',
+    'Centrocampisti',
+    'Attaccanti',
+  ]);
+
+  await page.getByRole('combobox', { name: 'Proprietario' }).selectOption('noi');
+  await expect(page).toHaveURL(/chi=noi/);
+  await expect(table.getByRole('rowheader', { name: /Zaccagni/ })).toBeVisible();
+  await expect(table.getByRole('rowheader', { name: /Noslin/ })).toHaveCount(0);
+  // Colombo is out for the season: no expected votes.
+  const colombo = table
+    .getByRole('row')
+    .filter({ has: page.getByRole('rowheader', { name: /Colombo Genoa/ }) });
+  await expect(colombo.getByText('Fuori stagione')).toBeVisible();
+  await expect(colombo.getByRole('cell', { name: '0%' })).toBeVisible();
+
+  await page.getByRole('combobox', { name: 'Proprietario' }).selectOption('liberi');
+  await page.getByRole('searchbox', { name: 'Cerca' }).fill('noslin');
+  await expect(page).toHaveURL(/q=noslin/);
+  const noslin = table
+    .getByRole('row')
+    .filter({ has: page.getByRole('rowheader', { name: /Noslin/ }) });
+  await noslin.getByRole('button', { name: 'Apri dettaglio di Noslin' }).click();
+  await expect(
+    page.getByRole('table', { name: 'Previsione per giornata di Noslin' }),
+  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Fantavoto atteso quando gioca' })).toBeVisible();
+
+  // The settings change the projection and survive a reload.
+  await page.getByRole('combobox', { name: "Data dell'asta" }).selectOption('2027-02-28');
+  await expect(page.getByText(/giornate di lega dalla 23ª alla 35ª/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('combobox', { name: "Data dell'asta" })).toHaveValue('2027-02-28');
+});

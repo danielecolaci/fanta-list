@@ -38,5 +38,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/league/pages/standings-page/standings-page').then((m) => m.StandingsPage),
   },
+  { path: 'asta', pathMatch: 'full', redirectTo: 'asta/modello' },
+  {
+    path: 'asta/modello',
+    title: 'Modello punti attesi · Asta di riparazione · FantaList',
+    loadComponent: () =>
+      import('./features/auction/pages/model-page/model-page').then((m) => m.ModelPage),
+  },
   { path: '**', redirectTo: '' },
 ];

@@ -1,0 +1,444 @@
+<div class="mx-auto max-w-7xl px-3 pb-10 sm:px-6 lg:px-8">
+  <app-page-header
+    eyebrow="Asta di riparazione"
+    heading="Modello punti attesi"
+    [description]="
+      'Difensori, centrocampisti e attaccanti (portieri esclusi). Statistiche fantacalcio.it al ' +
+      longDate(auction.context()?.input?.stats?.fetchedAt ?? '') +
+      '.'
+    "
+  >
+    @if (payload(); as p) {
+      <app-export-menu [payload]="p" />
+    }
+  </app-page-header>
+
+  @if (auction.context() && league.data()) {
+    <section
+      aria-label="Impostazioni del modello"
+      class="mb-4 grid gap-3 rounded-2xl border border-slate-200 bg-white p-3 sm:grid-cols-2 sm:p-4 lg:grid-cols-6 dark:border-slate-800 dark:bg-slate-900 print:hidden"
+    >
+      <div class="lg:col-span-2">
+        <label
+          for="model-search"
+          class="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400"
+          >Cerca</label
+        >
+        <input
+          id="model-search"
+          #search
+          type="search"
+          [value]="q() ?? ''"
+          (input)="setParam('q', search.value)"
+          placeholder="Nome o squadra"
+          class="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950"
+        />
+      </div>
+      <div>
+        <label
+          for="model-role"
+          class="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400"
+          >Ruolo</label
+        >
+        <select
+          id="model-role"
+          #roleSelect
+          (change)="setParam('ruolo', roleSelect.value)"
+          class="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950"
+        >
+          <option value="" [selected]="!role()">Tutti</option>
+          @for (r of roles; track r) {
+            <option [value]="r" [selected]="role() === r">{{ roleLabels[r] }}</option>
+          }
+        </select>
+      </div>
+      <div>
+        <label
+          for="model-owner"
+          class="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400"
+          >Proprietario</label
+        >
+        <select
+          id="model-owner"
+          #ownerSelect
+          (change)="setParam('chi', ownerSelect.value === 'tutti' ? null : ownerSelect.value)"
+          class="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950"
+        >
+          @for (f of ownerFilters; track f.value) {
+            <option [value]="f.value" [selected]="owner() === f.value">{{ f.label }}</option>
+          }
+        </select>
+      </div>
+      <div>
+        <label
+          for="model-date"
+          class="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400"
+          >Data dell'asta</label
+        >
+        <select
+          id="model-date"
+          #dateSelect
+          (change)="setParam('data', dateSelect.value)"
+          class="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950"
+        >
+          @for (d of dateOptions(); track d) {
+            <option [value]="d" [selected]="auctionDate() === d">{{ longDate(d) }}</option>
+          }
+        </select>
+      </div>
+      <div>
+        <label
+          for="model-sort"
+          class="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400"
+          >Ordina per</label
+        >
+        <select
+          id="model-sort"
+          #sortSelect
+          (change)="setParam('ordine', sortSelect.value === 'valore' ? null : sortSelect.value)"
+          class="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950"
+        >
+          @for (s of sorts; track s.value) {
+            <option [value]="s.value" [selected]="sort() === s.value">{{ s.label }}</option>
+          }
+        </select>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 sm:col-span-2 lg:col-span-6">
+        <label class="inline-flex min-h-10 items-center gap-2 text-sm font-semibold">
+          <input
+            type="checkbox"
+            class="size-4 accent-emerald-700"
+            [checked]="cupsOn()"
+            (change)="setParam('coppe', cupsOn() ? '0' : null)"
+          />
+          Turnover per le coppe (±5 giorni)
+        </label>
+        <p class="text-xs text-slate-500 dark:text-slate-400" aria-live="polite">
+          {{ rows().length }} giocatori · {{ remainingRounds() }} giornate di lega dalla
+          {{ firstRound() }}ª alla 35ª
+        </p>
+      </div>
+    </section>
+
+    <details
+      class="mb-4 rounded-2xl border border-slate-200 bg-white p-4 text-sm dark:border-slate-800 dark:bg-slate-900 print:hidden"
+    >
+      <summary class="cursor-pointer font-bold">Come funziona il modello</summary>
+      <ul class="mt-3 list-disc space-y-1.5 pl-5 text-slate-600 dark:text-slate-300">
+        <li>
+          <strong>Probabilità di voto</strong>: partite a voto sulle partite della sua squadra,
+          avvicinata a una stima basata sulla quotazione quando le presenze sono poche. Poi scende
+          per infortuni, squalifiche attese (una ogni {{ model.yellowsPerBan }} gialli, di più se è
+          diffidato) e, se attivo, turnover nei 5 giorni prima o dopo una partita di coppa (pieno
+          fino a 3 giorni). I titolari fissi ruotano meno.
+        </li>
+        <li>
+          <strong>Fantavoto atteso</strong> quando gioca: media voto + 3 × gol (rigori esclusi) +
+          assist − ½ ammonizioni − espulsioni, ogni tasso avvicinato a una media di ruolo se ha
+          giocato poco. Gol e assist crescono in casa e contro difese che subiscono molto; il voto
+          dei difensori scende contro attacchi forti.
+        </li>
+        <li>
+          <strong>Rigori</strong>: rigori a partita della squadra × quota del rigorista (lista di
+          fantacalcio.it e rigori tirati) × valore netto di un rigore ({{
+            model.penaltyConversion * 100
+          }}% segnati a +3, sbagliati a −3). Chi batte i piazzati ha qualche assist in più.
+        </li>
+        <li>
+          <strong>Modificatore della difesa</strong>: per i difensori conta anche la loro parte del
+          modificatore, circa 1 punto per ogni punto di voto sopra il 6.
+        </li>
+        <li>
+          <strong>Punti attesi</strong>: somma, giornata per giornata, di probabilità × fantavoto.
+          <strong>Valore</strong>: gli stessi punti meno quelli che darebbe un rimpiazzo da
+          {{ replacement }} (panchinaro o 4 d'ufficio mediati), cioè quanto il giocatore sposta
+          davvero.
+        </li>
+      </ul>
+      <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+        Le date delle coppe dopo gennaio sono stimate; l'elenco delle squadre ancora in Coppa Italia
+        è parziale. Si aggiornano con la skill "aggiorna-dati-asta".
+      </p>
+    </details>
+
+    <div
+      class="overflow-x-auto rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
+    >
+      <table class="w-full text-sm">
+        <caption class="sr-only">
+          Punti attesi dei giocatori dalla data dell'asta a fine campionato
+        </caption>
+        <thead
+          class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold tracking-wide text-slate-500 uppercase dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-400"
+        >
+          <tr>
+            <th scope="col" class="hidden w-10 py-3 pl-3 text-right sm:table-cell print:table-cell">
+              <abbr title="Posizione nel ruolo per valore">#</abbr>
+            </th>
+            <th scope="col" class="px-2 py-3 text-left sm:px-3">Giocatore</th>
+            <th scope="col" class="hidden px-2 py-3 text-left md:table-cell print:table-cell">
+              Proprietario
+            </th>
+            <th scope="col" class="hidden px-2 py-3 text-right sm:table-cell print:table-cell">
+              <abbr title="Partite a voto su partite della squadra">Pv</abbr>
+            </th>
+            <th scope="col" class="hidden px-2 py-3 text-right sm:table-cell print:table-cell">
+              <abbr title="Fantamedia della stagione">FM</abbr>
+            </th>
+            <th scope="col" class="px-1 py-3 text-right sm:px-2">
+              <abbr title="Probabilità media di voto nelle giornate restanti">Voto</abbr>
+            </th>
+            <th scope="col" class="px-1 py-3 text-right sm:px-2">
+              <abbr title="Fantavoto atteso quando gioca">FV</abbr>
+            </th>
+            <th scope="col" class="hidden px-2 py-3 text-right lg:table-cell print:table-cell">
+              <abbr title="Punti attesi fino a fine campionato">Punti</abbr>
+            </th>
+            <th scope="col" class="px-1 py-3 text-right sm:px-2">
+              <abbr title="Punti sopra il rimpiazzo fino a fine campionato"
+                ><span class="sm:hidden">Val.</span
+                ><span class="hidden sm:inline">Valore</span></abbr
+              >
+            </th>
+            <th scope="col" class="w-9 py-3 pr-1 sm:w-10 sm:pr-3">
+              <span class="sr-only">Dettaglio</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+          @for (p of visibleRows(); track p.player.id) {
+            @let ownerTeamValue = ownerTeam(p.player.id);
+            @let mine = ownerTeamValue && league.isMine(ownerTeamValue.id);
+            @let open = expanded() === p.player.id;
+            @let tagList = tags(p);
+            <tr [class]="mine ? 'bg-emerald-50 dark:bg-emerald-950/40' : ''">
+              <td
+                class="hidden py-2.5 pl-3 text-right font-black tabular-nums sm:table-cell print:table-cell"
+              >
+                {{ roleRank().get(p.player.id) }}
+              </td>
+              <th scope="row" class="px-2 py-2.5 text-left font-normal sm:px-3">
+                <span class="flex items-start gap-2">
+                  <span
+                    class="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-md text-[11px] font-black"
+                    [class]="roleBadges[p.role]"
+                    [attr.aria-label]="roleLabels[p.role]"
+                    >{{ p.role }}</span
+                  >
+                  <span class="min-w-0">
+                    <span class="block leading-tight font-semibold">{{ p.player.name }}</span>
+                    <span class="block text-xs text-slate-500 dark:text-slate-400"
+                      >{{ p.player.team
+                      }}<span class="md:hidden">
+                        · {{ ownerTeamValue ? ownerTeamValue.short : 'Libero' }}</span
+                      ></span
+                    >
+                    @if (tagList.length) {
+                      <span class="mt-1 flex flex-wrap gap-1">
+                        @for (tag of tagList; track tag) {
+                          <span
+                            class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                            >{{ tag }}</span
+                          >
+                        }
+                      </span>
+                    }
+                  </span>
+                </span>
+              </th>
+              <td class="hidden px-2 py-2.5 md:table-cell print:table-cell">
+                @if (ownerTeamValue) {
+                  <a
+                    [routerLink]="['/squadre', ownerTeamValue.id]"
+                    class="inline-flex min-h-10 items-center gap-2 hover:underline"
+                  >
+                    <app-team-badge [team]="ownerTeamValue" size="sm" />
+                    <span class="text-xs font-semibold">{{ ownerTeamValue.short }}</span>
+                  </a>
+                } @else {
+                  <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-400"
+                    >Libero</span
+                  >
+                }
+              </td>
+              <td class="hidden px-2 py-2.5 text-right tabular-nums sm:table-cell print:table-cell">
+                {{ p.stat?.pv ?? 0 }}/{{ p.teamGames }}
+              </td>
+              <td class="hidden px-2 py-2.5 text-right tabular-nums sm:table-cell print:table-cell">
+                {{ p.stat ? num(p.stat.fm) : '–' }}
+              </td>
+              <td class="px-1 py-2.5 text-right tabular-nums sm:px-2">{{ pct(p.pAvg) }}</td>
+              <td class="px-1 py-2.5 text-right tabular-nums sm:px-2">{{ num(p.xfv) }}</td>
+              <td class="hidden px-2 py-2.5 text-right tabular-nums lg:table-cell print:table-cell">
+                {{ num(p.points, 1) }}
+              </td>
+              <td class="px-1 py-2.5 text-right font-black tabular-nums sm:px-2">
+                {{ num(p.value, 1) }}
+              </td>
+              <td class="py-2.5 pr-1 text-right sm:pr-3 print:hidden">
+                <button
+                  type="button"
+                  class="inline-flex size-9 items-center justify-center rounded-lg hover:bg-slate-100 sm:size-10 dark:hover:bg-slate-800"
+                  [attr.aria-expanded]="open"
+                  [attr.aria-controls]="'detail-' + p.player.id"
+                  [attr.aria-label]="
+                    (open ? 'Chiudi dettaglio di ' : 'Apri dettaglio di ') + p.player.name
+                  "
+                  (click)="toggle(p.player.id)"
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    class="transition-transform"
+                    [class.rotate-180]="open"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </td>
+            </tr>
+            @if (open) {
+              <tr [id]="'detail-' + p.player.id" class="bg-slate-50 dark:bg-slate-950/40">
+                <td colspan="10" class="px-2 py-4 sm:px-6">
+                  <div
+                    class="sticky left-3 grid max-w-[calc(100vw-2.5rem)] gap-4 sm:max-w-none lg:grid-cols-[18rem_1fr]"
+                  >
+                    <div>
+                      <h2
+                        class="mb-2 text-xs font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400"
+                      >
+                        Fantavoto atteso quando gioca
+                      </h2>
+                      <dl class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 tabular-nums">
+                        <dt>Voto</dt>
+                        <dd class="text-right">{{ num(p.parts.vote) }}</dd>
+                        <dt>Gol</dt>
+                        <dd class="text-right">{{ signed(p.parts.goals) }}</dd>
+                        <dt>Assist</dt>
+                        <dd class="text-right">{{ signed(p.parts.assists) }}</dd>
+                        <dt>Rigori</dt>
+                        <dd class="text-right">{{ signed(p.parts.penalties) }}</dd>
+                        <dt>Cartellini</dt>
+                        <dd class="text-right">{{ signed(p.parts.cards) }}</dd>
+                        @if (p.role === 'D') {
+                          <dt>Modificatore</dt>
+                          <dd class="text-right">{{ signed(p.parts.modifier) }}</dd>
+                        }
+                        <dt class="border-t border-slate-200 pt-1 font-bold dark:border-slate-700">
+                          Totale
+                        </dt>
+                        <dd
+                          class="border-t border-slate-200 pt-1 text-right font-bold dark:border-slate-700"
+                        >
+                          {{ num(p.xfv) }}
+                        </dd>
+                      </dl>
+                      <dl
+                        class="mt-3 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-xs tabular-nums text-slate-600 dark:text-slate-300"
+                      >
+                        <dt>Probabilità di voto di base</dt>
+                        <dd class="text-right">{{ pct(p.pBase) }}</dd>
+                        <dt>Voti attesi</dt>
+                        <dd class="text-right">
+                          {{ num(p.expectedVotes, 1) }} su {{ p.fixtures.length }}
+                        </dd>
+                        <dt>Squalifiche attese</dt>
+                        <dd class="text-right">{{ num(p.expectedBans, 1) }}</dd>
+                        @if (p.stat) {
+                          <dt>Stagione</dt>
+                          <dd class="text-right">
+                            {{ p.stat.gol }} gol ({{ p.stat.rigS }}/{{ p.stat.rigT }} rig.) ·
+                            {{ p.stat.ass }} ass · {{ p.stat.amm }} amm · MV {{ num(p.stat.mv) }}
+                          </dd>
+                        }
+                        @if (p.injury) {
+                          <dt>Infortunio</dt>
+                          <dd class="text-right">{{ p.injury.note }}</dd>
+                        }
+                      </dl>
+                    </div>
+                    <div class="min-w-0 overflow-x-auto">
+                      <h2
+                        class="mb-2 text-xs font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400"
+                      >
+                        Giornata per giornata
+                      </h2>
+                      <table class="w-full text-xs">
+                        <caption class="sr-only">
+                          Previsione per giornata di
+                          {{
+                            p.player.name
+                          }}
+                        </caption>
+                        <thead class="text-left text-slate-500 dark:text-slate-400">
+                          <tr>
+                            <th scope="col" class="py-1 pr-2">G.</th>
+                            <th scope="col" class="py-1 pr-2">Data</th>
+                            <th scope="col" class="py-1 pr-2">Partita</th>
+                            <th scope="col" class="py-1 pr-2 text-right">Voto</th>
+                            <th scope="col" class="py-1 pr-2 text-right">FV</th>
+                            <th scope="col" class="py-1">Note</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          @for (f of p.fixtures; track f.fantaRound) {
+                            <tr class="border-t border-slate-200 dark:border-slate-800">
+                              <td class="py-1 pr-2 tabular-nums">{{ f.fantaRound }}ª</td>
+                              <td class="py-1 pr-2 whitespace-nowrap">{{ shortDate(f.date) }}</td>
+                              <td class="py-1 pr-2 whitespace-nowrap">
+                                {{ f.home ? 'vs' : '@' }}
+                                {{ teamNames().get(f.opponent) ?? f.opponent }}
+                              </td>
+                              <td class="py-1 pr-2 text-right tabular-nums">{{ pct(f.p) }}</td>
+                              <td class="py-1 pr-2 text-right tabular-nums">{{ num(f.xfv) }}</td>
+                              <td class="py-1 text-slate-500 dark:text-slate-400">
+                                {{ f.notes.join(' · ') }}
+                              </td>
+                            </tr>
+                          }
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            }
+          } @empty {
+            <tr>
+              <td colspan="10" class="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
+                Nessun giocatore con questi filtri.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (rows().length > visibleRows().length) {
+      <div class="mt-4 text-center print:hidden">
+        <button
+          type="button"
+          (click)="showMore()"
+          class="min-h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
+        >
+          Mostra altri ({{ rows().length - visibleRows().length }})
+        </button>
+      </div>
+    }
+  } @else if (auction.error(); as message) {
+    <p
+      role="alert"
+      class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 dark:border-rose-900 dark:bg-rose-950 dark:text-rose-200"
+    >
+      {{ message }}
+    </p>
+  } @else {
+    <p class="py-10 text-center text-sm text-slate-500 dark:text-slate-400" aria-live="polite">
+      Caricamento dei dati…
+    </p>
+  }
+</div>

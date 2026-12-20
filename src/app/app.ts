@@ -49,6 +49,13 @@ export const NAV_ITEMS: readonly NavItem[] = [
     exact: false,
     icon: 'M8 21V11M16 21V7M12 21V3M4 21h16',
   },
+  {
+    path: '/asta',
+    label: 'Asta',
+    short: 'Asta',
+    exact: false,
+    icon: 'm14 13-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10m5 6 6-6M8 8l6-6m-5 5 8 8',
+  },
 ];
 
 @Component({

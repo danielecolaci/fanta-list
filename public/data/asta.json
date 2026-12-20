@@ -1,0 +1,74 @@
+{
+  "updatedAt": "2026-12-20",
+  "auctionDate": "2027-01-31",
+  "auctionDateOptions": ["2027-01-10", "2027-01-17", "2027-01-24", "2027-01-31", "2027-02-07", "2027-02-14", "2027-02-21", "2027-02-28"],
+  "releaseRefund": null,
+  "releaseRefundNote": "Regola del rimborso agli svincoli ancora da definire. Chi va all'estero è rimborsato d'ufficio.",
+  "injuries": [
+    { "id": "A-colombo-genoa", "until": null, "note": "Rottura del crociato, stagione finita" },
+    { "id": "C-felici-cagliari", "until": null, "note": "Rottura del crociato" },
+    { "id": "D-leysen-f-sassuolo", "until": null, "note": "Rottura del crociato" },
+    { "id": "D-parisi-fiorentina", "until": "2027-01-04", "note": "Rientro previsto a fine dicembre" }
+  ],
+  "cups": [
+    {
+      "id": "ucl",
+      "name": "Champions League",
+      "turnover": 0.12,
+      "datesEstimated": true,
+      "teams": { "INT": 1, "COM": 0.9, "NAP": 0.6, "ROM": 0.6 },
+      "stages": [
+        { "name": "Fase campionato", "dates": ["2027-01-20", "2027-01-27"], "reach": 1 },
+        { "name": "Playoff", "dates": ["2027-02-16", "2027-02-23"], "reach": 0.7 },
+        { "name": "Ottavi", "dates": ["2027-03-09", "2027-03-16"], "reach": 0.55 },
+        { "name": "Quarti", "dates": ["2027-04-06", "2027-04-13"], "reach": 0.3 },
+        { "name": "Semifinali", "dates": ["2027-04-27", "2027-05-04"], "reach": 0.15 }
+      ]
+    },
+    {
+      "id": "uel",
+      "name": "Europa League",
+      "turnover": 0.1,
+      "datesEstimated": true,
+      "teams": { "MIL": 1, "JUV": 1 },
+      "stages": [
+        { "name": "Fase campionato", "dates": ["2027-01-21", "2027-01-28"], "reach": 1 },
+        { "name": "Playoff", "dates": ["2027-02-18", "2027-02-25"], "reach": 0.75 },
+        { "name": "Ottavi", "dates": ["2027-03-11", "2027-03-18"], "reach": 0.6 },
+        { "name": "Quarti", "dates": ["2027-04-08", "2027-04-15"], "reach": 0.35 },
+        { "name": "Semifinali", "dates": ["2027-04-29", "2027-05-06"], "reach": 0.18 }
+      ]
+    },
+    {
+      "id": "uecl",
+      "name": "Conference League",
+      "turnover": 0.1,
+      "datesEstimated": true,
+      "teams": { "ATA": 1 },
+      "stages": [
+        { "name": "Playoff", "dates": ["2027-02-18", "2027-02-25"], "reach": 0.7 },
+        { "name": "Ottavi", "dates": ["2027-03-11", "2027-03-18"], "reach": 0.6 },
+        { "name": "Quarti", "dates": ["2027-04-08", "2027-04-15"], "reach": 0.38 },
+        { "name": "Semifinali", "dates": ["2027-04-29", "2027-05-06"], "reach": 0.22 }
+      ]
+    },
+    {
+      "id": "coppa-italia",
+      "name": "Coppa Italia",
+      "turnover": 0.05,
+      "datesEstimated": true,
+      "teams": { "ROM": 1, "MIL": 1, "MON": 1, "ATA": 1, "UDI": 1 },
+      "teamsIncomplete": true,
+      "stages": [
+        {
+          "name": "Ottavi",
+          "dates": ["2027-01-13"],
+          "teamDates": { "ROM": ["2027-01-12"], "MIL": ["2027-01-13"], "MON": ["2027-01-13"], "ATA": ["2027-01-26"], "UDI": ["2027-01-26"] },
+          "reach": 1
+        },
+        { "name": "Quarti", "dates": ["2027-02-03", "2027-02-10"], "reach": 0.25, "note": "Gara secca in una delle due date: probabilità dimezzata" },
+        { "name": "Semifinali", "dates": ["2027-03-03", "2027-04-21"], "reach": 0.25 }
+      ]
+    }
+  ]
+}

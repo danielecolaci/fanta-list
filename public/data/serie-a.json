@@ -1,0 +1,2772 @@
+{
+ "season": "2026/27",
+ "sources": [
+  "https://www.fantacalcio.it/rigoristi-serie-a",
+  "https://github.com/openfootball/football.json"
+ ],
+ "fetchedAt": "2026-12-20",
+ "teams": [
+  {
+   "code": "ATA",
+   "name": "Atalanta",
+   "rigori": [
+    "Kessiè",
+    "Raspadori",
+    "Ederson D.S."
+   ],
+   "piazzati": [
+    "De Ketelaere",
+    "Samardzic",
+    "Gaetano"
+   ]
+  },
+  {
+   "code": "BOL",
+   "name": "Bologna",
+   "rigori": [
+    "Orsolini",
+    "Bernardeschi",
+    "Dovbyk"
+   ],
+   "piazzati": [
+    "Orsolini",
+    "Bernardeschi",
+    "Miranda J."
+   ]
+  },
+  {
+   "code": "CAG",
+   "name": "Cagliari",
+   "rigori": [
+    "Nzola",
+    "Kevin Carlos",
+    "Mina"
+   ],
+   "piazzati": [
+    "Fazzini",
+    "Maldini",
+    "Romano"
+   ]
+  },
+  {
+   "code": "COM",
+   "name": "Como",
+   "rigori": [
+    "Da Cunha",
+    "Kean",
+    "Douvikas"
+   ],
+   "piazzati": [
+    "Paz N.",
+    "Baturina",
+    "Milla"
+   ]
+  },
+  {
+   "code": "FIO",
+   "name": "Fiorentina",
+   "rigori": [
+    "Goncalves P.",
+    "Mastantuono",
+    "Beto"
+   ],
+   "piazzati": [
+    "Mastantuono",
+    "Atta",
+    "Goncalves P."
+   ]
+  },
+  {
+   "code": "FRO",
+   "name": "Frosinone",
+   "rigori": [
+    "Calò",
+    "Schmid",
+    "Bobcek"
+   ],
+   "piazzati": [
+    "Calò",
+    "Schmid",
+    "Ghedjemis"
+   ]
+  },
+  {
+   "code": "GEN",
+   "name": "Genoa",
+   "rigori": [
+    "Osmajic",
+    "Messias",
+    "Ostigard"
+   ],
+   "piazzati": [
+    "Baldanzi",
+    "Vitinha O.",
+    "Messias"
+   ]
+  },
+  {
+   "code": "INT",
+   "name": "Inter",
+   "rigori": [
+    "Calhanoglu",
+    "Zielinski",
+    "Sucic P."
+   ],
+   "piazzati": [
+    "Calhanoglu",
+    "Dimarco",
+    "Zielinski"
+   ]
+  },
+  {
+   "code": "JUV",
+   "name": "Juventus",
+   "rigori": [
+    "Kolo Muani",
+    "Woltemade",
+    "Gonzalez N."
+   ],
+   "piazzati": [
+    "Yildiz",
+    "Locatelli",
+    "Douglas Luiz"
+   ]
+  },
+  {
+   "code": "LAZ",
+   "name": "Lazio",
+   "rigori": [
+    "Zaccagni",
+    "Taylor K.",
+    "Pinamonti"
+   ],
+   "piazzati": [
+    "Rovella",
+    "Zaccagni",
+    "Gudmundsson A."
+   ]
+  },
+  {
+   "code": "LEC",
+   "name": "Lecce",
+   "rigori": [
+    "Geubbels",
+    "Stulic",
+    "Berisha M."
+   ],
+   "piazzati": [
+    "Pierotti",
+    "Berisha M.",
+    "Gandelman"
+   ]
+  },
+  {
+   "code": "MIL",
+   "name": "Milan",
+   "rigori": [
+    "Ramos G.",
+    "Pulisic",
+    "Modric"
+   ],
+   "piazzati": [
+    "Modric",
+    "Pulisic",
+    "Saelemaekers"
+   ]
+  },
+  {
+   "code": "MON",
+   "name": "Monza",
+   "rigori": [
+    "Cutrone",
+    "Varela G.",
+    "Ngonge"
+   ],
+   "piazzati": [
+    "Ngonge",
+    "Folorunsho",
+    "Pessina"
+   ]
+  },
+  {
+   "code": "NAP",
+   "name": "Napoli",
+   "rigori": [
+    "De Bruyne",
+    "Hojlund",
+    "Politano"
+   ],
+   "piazzati": [
+    "De Bruyne",
+    "Politano",
+    "Neres"
+   ]
+  },
+  {
+   "code": "PAR",
+   "name": "Parma",
+   "rigori": [
+    "Bernabè",
+    "Sierro",
+    "Valeri"
+   ],
+   "piazzati": [
+    "Bernabè",
+    "Nicolussi Caviglia",
+    "Valeri"
+   ]
+  },
+  {
+   "code": "ROM",
+   "name": "Roma",
+   "rigori": [
+    "Malen",
+    "Dybala",
+    "Castro S."
+   ],
+   "piazzati": [
+    "Dybala",
+    "Malen",
+    "Pellegrini Lo."
+   ]
+  },
+  {
+   "code": "SAS",
+   "name": "Sassuolo",
+   "rigori": [
+    "Berardi",
+    "Esposito Se.",
+    "Laurientè"
+   ],
+   "piazzati": [
+    "Berardi",
+    "Laurientè",
+    "Adzic"
+   ]
+  },
+  {
+   "code": "TOR",
+   "name": "Torino",
+   "rigori": [
+    "Vlasic",
+    "Simeone",
+    "Mandragora"
+   ],
+   "piazzati": [
+    "Vlasic",
+    "Mandragora",
+    "Gineitis"
+   ]
+  },
+  {
+   "code": "UDI",
+   "name": "Udinese",
+   "rigori": [
+    "Davis K.",
+    "Solet",
+    "Zaniolo"
+   ],
+   "piazzati": [
+    "Zaniolo",
+    "Ekkelenkamp",
+    "Chakvetadze"
+   ]
+  },
+  {
+   "code": "VEN",
+   "name": "Venezia",
+   "rigori": [
+    "Busio",
+    "Yeboah J.",
+    "Adams A."
+   ],
+   "piazzati": [
+    "Busio",
+    "Yeboah J.",
+    "Perez K."
+   ]
+  }
+ ],
+ "matches": [
+  {
+   "md": 1,
+   "date": "2026-08-22",
+   "home": "GEN",
+   "away": "NAP",
+   "score": [
+    0,
+    2
+   ]
+  },
+  {
+   "md": 1,
+   "date": "2026-08-22",
+   "home": "INT",
+   "away": "MON",
+   "score": [
+    4,
+    1
+   ]
+  },
+  {
+   "md": 1,
+   "date": "2026-08-22",
+   "home": "PAR",
+   "away": "CAG",
+   "score": [
+    0,
+    1
+   ]
+  },
+  {
+   "md": 1,
+   "date": "2026-08-22",
+   "home": "UDI",
+   "away": "COM",
+   "score": [
+    1,
+    1
+   ]
+  },
+  {
+   "md": 1,
+   "date": "2026-08-23",
+   "home": "ATA",
+   "away": "SAS",
+   "score": [
+    2,
+    1
+   ]
+  },
+  {
+   "md": 1,
+   "date": "2026-08-23",
+   "home": "FRO",
+   "away": "JUV",
+   "score": [
+    0,
+    1
+   ]
+  },
+  {
+   "md": 1,
+   "date": "2026-08-23",
+   "home": "TOR",
+   "away": "MIL",
+   "score": [
+    1,
+    2
+   ]
+  },
+  {
+   "md": 1,
+   "date": "2026-08-23",
+   "home": "VEN",
+   "away": "LEC",
+   "score": [
+    0,
+    2
+   ]
+  },
+  {
+   "md": 1,
+   "date": "2026-08-24",
+   "home": "BOL",
+   "away": "LAZ",
+   "score": [
+    0,
+    1
+   ]
+  },
+  {
+   "md": 1,
+   "date": "2026-08-24",
+   "home": "ROM",
+   "away": "FIO",
+   "score": [
+    4,
+    0
+   ]
+  },
+  {
+   "md": 2,
+   "date": "2026-08-28",
+   "home": "MIL",
+   "away": "VEN",
+   "score": [
+    2,
+    0
+   ]
+  },
+  {
+   "md": 2,
+   "date": "2026-08-29",
+   "home": "FIO",
+   "away": "FRO",
+   "score": [
+    0,
+    3
+   ]
+  },
+  {
+   "md": 2,
+   "date": "2026-08-29",
+   "home": "JUV",
+   "away": "PAR",
+   "score": [
+    2,
+    0
+   ]
+  },
+  {
+   "md": 2,
+   "date": "2026-08-29",
+   "home": "MON",
+   "away": "UDI",
+   "score": [
+    2,
+    3
+   ]
+  },
+  {
+   "md": 2,
+   "date": "2026-08-29",
+   "home": "SAS",
+   "away": "TOR",
+   "score": [
+    2,
+    1
+   ]
+  },
+  {
+   "md": 2,
+   "date": "2026-08-30",
+   "home": "CAG",
+   "away": "INT",
+   "score": [
+    0,
+    1
+   ]
+  },
+  {
+   "md": 2,
+   "date": "2026-08-30",
+   "home": "LAZ",
+   "away": "GEN",
+   "score": [
+    1,
+    0
+   ]
+  },
+  {
+   "md": 2,
+   "date": "2026-08-30",
+   "home": "NAP",
+   "away": "COM",
+   "score": [
+    1,
+    2
+   ]
+  },
+  {
+   "md": 2,
+   "date": "2026-08-31",
+   "home": "ATA",
+   "away": "BOL",
+   "score": [
+    1,
+    0
+   ]
+  },
+  {
+   "md": 2,
+   "date": "2026-08-31",
+   "home": "LEC",
+   "away": "ROM",
+   "score": [
+    0,
+    4
+   ]
+  },
+  {
+   "md": 3,
+   "date": "2026-09-04",
+   "home": "GEN",
+   "away": "COM",
+   "score": [
+    1,
+    4
+   ]
+  },
+  {
+   "md": 3,
+   "date": "2026-09-05",
+   "home": "FIO",
+   "away": "TOR",
+   "score": [
+    1,
+    2
+   ]
+  },
+  {
+   "md": 3,
+   "date": "2026-09-05",
+   "home": "INT",
+   "away": "NAP",
+   "score": [
+    3,
+    2
+   ]
+  },
+  {
+   "md": 3,
+   "date": "2026-09-05",
+   "home": "ROM",
+   "away": "ATA",
+   "score": [
+    2,
+    1
+   ]
+  },
+  {
+   "md": 3,
+   "date": "2026-09-06",
+   "home": "BOL",
+   "away": "SAS",
+   "score": [
+    2,
+    2
+   ]
+  },
+  {
+   "md": 3,
+   "date": "2026-09-06",
+   "home": "FRO",
+   "away": "VEN",
+   "score": [
+    3,
+    2
+   ]
+  },
+  {
+   "md": 3,
+   "date": "2026-09-06",
+   "home": "JUV",
+   "away": "MIL",
+   "score": [
+    1,
+    1
+   ]
+  },
+  {
+   "md": 3,
+   "date": "2026-09-06",
+   "home": "PAR",
+   "away": "MON",
+   "score": [
+    1,
+    1
+   ]
+  },
+  {
+   "md": 3,
+   "date": "2026-09-07",
+   "home": "CAG",
+   "away": "LEC",
+   "score": [
+    1,
+    0
+   ]
+  },
+  {
+   "md": 3,
+   "date": "2026-09-07",
+   "home": "UDI",
+   "away": "LAZ",
+   "score": [
+    1,
+    2
+   ]
+  },
+  {
+   "md": 4,
+   "date": "2026-09-11",
+   "home": "VEN",
+   "away": "FIO",
+   "score": [
+    2,
+    4
+   ]
+  },
+  {
+   "md": 4,
+   "date": "2026-09-12",
+   "home": "ATA",
+   "away": "CAG",
+   "score": [
+    1,
+    2
+   ]
+  },
+  {
+   "md": 4,
+   "date": "2026-09-12",
+   "home": "GEN",
+   "away": "FRO",
+   "score": [
+    1,
+    1
+   ]
+  },
+  {
+   "md": 4,
+   "date": "2026-09-12",
+   "home": "LAZ",
+   "away": "MIL",
+   "score": [
+    2,
+    2
+   ]
+  },
+  {
+   "md": 4,
+   "date": "2026-09-13",
+   "home": "LEC",
+   "away": "MON",
+   "score": [
+    3,
+    2
+   ]
+  },
+  {
+   "md": 4,
+   "date": "2026-09-13",
+   "home": "NAP",
+   "away": "BOL",
+   "score": [
+    1,
+    0
+   ]
+  },
+  {
+   "md": 4,
+   "date": "2026-09-13",
+   "home": "SAS",
+   "away": "JUV",
+   "score": [
+    3,
+    2
+   ]
+  },
+  {
+   "md": 4,
+   "date": "2026-09-14",
+   "home": "COM",
+   "away": "PAR",
+   "score": [
+    2,
+    1
+   ]
+  },
+  {
+   "md": 4,
+   "date": "2026-09-14",
+   "home": "INT",
+   "away": "UDI",
+   "score": [
+    5,
+    3
+   ]
+  },
+  {
+   "md": 4,
+   "date": "2026-09-14",
+   "home": "TOR",
+   "away": "ROM",
+   "score": [
+    0,
+    2
+   ]
+  },
+  {
+   "md": 5,
+   "date": "2026-09-18",
+   "home": "MON",
+   "away": "SAS",
+   "score": [
+    2,
+    1
+   ]
+  },
+  {
+   "md": 5,
+   "date": "2026-09-19",
+   "home": "BOL",
+   "away": "TOR",
+   "score": [
+    1,
+    1
+   ]
+  },
+  {
+   "md": 5,
+   "date": "2026-09-19",
+   "home": "ROM",
+   "away": "INT",
+   "score": [
+    2,
+    2
+   ]
+  },
+  {
+   "md": 5,
+   "date": "2026-09-19",
+   "home": "UDI",
+   "away": "CAG",
+   "score": [
+    0,
+    1
+   ]
+  },
+  {
+   "md": 5,
+   "date": "2026-09-19",
+   "home": "VEN",
+   "away": "LAZ",
+   "score": [
+    0,
+    2
+   ]
+  },
+  {
+   "md": 5,
+   "date": "2026-09-20",
+   "home": "FIO",
+   "away": "NAP",
+   "score": [
+    1,
+    1
+   ]
+  },
+  {
+   "md": 5,
+   "date": "2026-09-20",
+   "home": "FRO",
+   "away": "COM",
+   "score": [
+    2,
+    0
+   ]
+  },
+  {
+   "md": 5,
+   "date": "2026-09-20",
+   "home": "JUV",
+   "away": "ATA",
+   "score": [
+    2,
+    0
+   ]
+  },
+  {
+   "md": 5,
+   "date": "2026-09-20",
+   "home": "MIL",
+   "away": "LEC",
+   "score": [
+    3,
+    0
+   ]
+  },
+  {
+   "md": 5,
+   "date": "2026-09-20",
+   "home": "PAR",
+   "away": "GEN",
+   "score": [
+    2,
+    1
+   ]
+  },
+  {
+   "md": 6,
+   "date": "2026-10-10",
+   "home": "GEN",
+   "away": "FIO"
+  },
+  {
+   "md": 6,
+   "date": "2026-10-10",
+   "home": "INT",
+   "away": "PAR"
+  },
+  {
+   "md": 6,
+   "date": "2026-10-10",
+   "home": "NAP",
+   "away": "FRO"
+  },
+  {
+   "md": 6,
+   "date": "2026-10-11",
+   "home": "CAG",
+   "away": "JUV"
+  },
+  {
+   "md": 6,
+   "date": "2026-10-11",
+   "home": "COM",
+   "away": "ROM"
+  },
+  {
+   "md": 6,
+   "date": "2026-10-11",
+   "home": "LAZ",
+   "away": "MON"
+  },
+  {
+   "md": 6,
+   "date": "2026-10-11",
+   "home": "LEC",
+   "away": "BOL"
+  },
+  {
+   "md": 6,
+   "date": "2026-10-11",
+   "home": "SAS",
+   "away": "MIL"
+  },
+  {
+   "md": 6,
+   "date": "2026-10-12",
+   "home": "ATA",
+   "away": "VEN"
+  },
+  {
+   "md": 6,
+   "date": "2026-10-12",
+   "home": "TOR",
+   "away": "UDI"
+  },
+  {
+   "md": 7,
+   "date": "2026-10-16",
+   "home": "FRO",
+   "away": "SAS"
+  },
+  {
+   "md": 7,
+   "date": "2026-10-17",
+   "home": "BOL",
+   "away": "INT"
+  },
+  {
+   "md": 7,
+   "date": "2026-10-17",
+   "home": "ROM",
+   "away": "GEN"
+  },
+  {
+   "md": 7,
+   "date": "2026-10-17",
+   "home": "VEN",
+   "away": "NAP"
+  },
+  {
+   "md": 7,
+   "date": "2026-10-18",
+   "home": "FIO",
+   "away": "COM"
+  },
+  {
+   "md": 7,
+   "date": "2026-10-18",
+   "home": "JUV",
+   "away": "LAZ"
+  },
+  {
+   "md": 7,
+   "date": "2026-10-18",
+   "home": "MIL",
+   "away": "ATA"
+  },
+  {
+   "md": 7,
+   "date": "2026-10-18",
+   "home": "UDI",
+   "away": "LEC"
+  },
+  {
+   "md": 7,
+   "date": "2026-10-19",
+   "home": "MON",
+   "away": "CAG"
+  },
+  {
+   "md": 7,
+   "date": "2026-10-19",
+   "home": "PAR",
+   "away": "TOR"
+  },
+  {
+   "md": 8,
+   "date": "2026-10-23",
+   "home": "TOR",
+   "away": "MON"
+  },
+  {
+   "md": 8,
+   "date": "2026-10-24",
+   "home": "CAG",
+   "away": "BOL"
+  },
+  {
+   "md": 8,
+   "date": "2026-10-24",
+   "home": "COM",
+   "away": "SAS"
+  },
+  {
+   "md": 8,
+   "date": "2026-10-24",
+   "home": "LAZ",
+   "away": "PAR"
+  },
+  {
+   "md": 8,
+   "date": "2026-10-24",
+   "home": "NAP",
+   "away": "ROM"
+  },
+  {
+   "md": 8,
+   "date": "2026-10-25",
+   "home": "ATA",
+   "away": "FRO"
+  },
+  {
+   "md": 8,
+   "date": "2026-10-25",
+   "home": "GEN",
+   "away": "VEN"
+  },
+  {
+   "md": 8,
+   "date": "2026-10-25",
+   "home": "INT",
+   "away": "FIO"
+  },
+  {
+   "md": 8,
+   "date": "2026-10-25",
+   "home": "LEC",
+   "away": "JUV"
+  },
+  {
+   "md": 8,
+   "date": "2026-10-25",
+   "home": "UDI",
+   "away": "MIL"
+  },
+  {
+   "md": 9,
+   "date": "2026-10-27",
+   "home": "ROM",
+   "away": "CAG"
+  },
+  {
+   "md": 9,
+   "date": "2026-10-27",
+   "home": "SAS",
+   "away": "LAZ"
+  },
+  {
+   "md": 9,
+   "date": "2026-10-27",
+   "home": "TOR",
+   "away": "COM"
+  },
+  {
+   "md": 9,
+   "date": "2026-10-28",
+   "home": "GEN",
+   "away": "JUV"
+  },
+  {
+   "md": 9,
+   "date": "2026-10-28",
+   "home": "MIL",
+   "away": "BOL"
+  },
+  {
+   "md": 9,
+   "date": "2026-10-28",
+   "home": "MON",
+   "away": "NAP"
+  },
+  {
+   "md": 9,
+   "date": "2026-10-28",
+   "home": "PAR",
+   "away": "UDI"
+  },
+  {
+   "md": 9,
+   "date": "2026-10-28",
+   "home": "VEN",
+   "away": "INT"
+  },
+  {
+   "md": 9,
+   "date": "2026-10-29",
+   "home": "FIO",
+   "away": "ATA"
+  },
+  {
+   "md": 9,
+   "date": "2026-10-29",
+   "home": "FRO",
+   "away": "LEC"
+  },
+  {
+   "md": 10,
+   "date": "2026-10-31",
+   "home": "BOL",
+   "away": "MON"
+  },
+  {
+   "md": 10,
+   "date": "2026-10-31",
+   "home": "MIL",
+   "away": "INT"
+  },
+  {
+   "md": 10,
+   "date": "2026-10-31",
+   "home": "UDI",
+   "away": "ROM"
+  },
+  {
+   "md": 10,
+   "date": "2026-11-01",
+   "home": "COM",
+   "away": "VEN"
+  },
+  {
+   "md": 10,
+   "date": "2026-11-01",
+   "home": "FRO",
+   "away": "TOR"
+  },
+  {
+   "md": 10,
+   "date": "2026-11-01",
+   "home": "JUV",
+   "away": "NAP"
+  },
+  {
+   "md": 10,
+   "date": "2026-11-01",
+   "home": "LAZ",
+   "away": "CAG"
+  },
+  {
+   "md": 10,
+   "date": "2026-11-01",
+   "home": "LEC",
+   "away": "GEN"
+  },
+  {
+   "md": 10,
+   "date": "2026-11-02",
+   "home": "ATA",
+   "away": "PAR"
+  },
+  {
+   "md": 10,
+   "date": "2026-11-02",
+   "home": "SAS",
+   "away": "FIO"
+  },
+  {
+   "md": 11,
+   "date": "2026-11-06",
+   "home": "VEN",
+   "away": "UDI"
+  },
+  {
+   "md": 11,
+   "date": "2026-11-07",
+   "home": "CAG",
+   "away": "FRO"
+  },
+  {
+   "md": 11,
+   "date": "2026-11-07",
+   "home": "PAR",
+   "away": "BOL"
+  },
+  {
+   "md": 11,
+   "date": "2026-11-07",
+   "home": "ROM",
+   "away": "SAS"
+  },
+  {
+   "md": 11,
+   "date": "2026-11-07",
+   "home": "TOR",
+   "away": "LEC"
+  },
+  {
+   "md": 11,
+   "date": "2026-11-08",
+   "home": "FIO",
+   "away": "JUV"
+  },
+  {
+   "md": 11,
+   "date": "2026-11-08",
+   "home": "GEN",
+   "away": "MIL"
+  },
+  {
+   "md": 11,
+   "date": "2026-11-08",
+   "home": "INT",
+   "away": "COM"
+  },
+  {
+   "md": 11,
+   "date": "2026-11-08",
+   "home": "MON",
+   "away": "ATA"
+  },
+  {
+   "md": 11,
+   "date": "2026-11-08",
+   "home": "NAP",
+   "away": "LAZ"
+  },
+  {
+   "md": 12,
+   "date": "2026-11-21",
+   "home": "COM",
+   "away": "CAG"
+  },
+  {
+   "md": 12,
+   "date": "2026-11-21",
+   "home": "LAZ",
+   "away": "LEC"
+  },
+  {
+   "md": 12,
+   "date": "2026-11-21",
+   "home": "NAP",
+   "away": "TOR"
+  },
+  {
+   "md": 12,
+   "date": "2026-11-21",
+   "home": "PAR",
+   "away": "ROM"
+  },
+  {
+   "md": 12,
+   "date": "2026-11-22",
+   "home": "ATA",
+   "away": "INT"
+  },
+  {
+   "md": 12,
+   "date": "2026-11-22",
+   "home": "BOL",
+   "away": "UDI"
+  },
+  {
+   "md": 12,
+   "date": "2026-11-22",
+   "home": "MIL",
+   "away": "FRO"
+  },
+  {
+   "md": 12,
+   "date": "2026-11-22",
+   "home": "SAS",
+   "away": "GEN"
+  },
+  {
+   "md": 12,
+   "date": "2026-11-23",
+   "home": "JUV",
+   "away": "VEN"
+  },
+  {
+   "md": 12,
+   "date": "2026-11-23",
+   "home": "MON",
+   "away": "FIO"
+  },
+  {
+   "md": 13,
+   "date": "2026-11-29",
+   "home": "CAG",
+   "away": "MIL"
+  },
+  {
+   "md": 13,
+   "date": "2026-11-29",
+   "home": "COM",
+   "away": "JUV"
+  },
+  {
+   "md": 13,
+   "date": "2026-11-29",
+   "home": "FRO",
+   "away": "PAR"
+  },
+  {
+   "md": 13,
+   "date": "2026-11-29",
+   "home": "INT",
+   "away": "GEN"
+  },
+  {
+   "md": 13,
+   "date": "2026-11-29",
+   "home": "LEC",
+   "away": "ATA"
+  },
+  {
+   "md": 13,
+   "date": "2026-11-29",
+   "home": "ROM",
+   "away": "MON"
+  },
+  {
+   "md": 13,
+   "date": "2026-11-29",
+   "home": "SAS",
+   "away": "NAP"
+  },
+  {
+   "md": 13,
+   "date": "2026-11-29",
+   "home": "TOR",
+   "away": "LAZ"
+  },
+  {
+   "md": 13,
+   "date": "2026-11-29",
+   "home": "UDI",
+   "away": "FIO"
+  },
+  {
+   "md": 13,
+   "date": "2026-11-29",
+   "home": "VEN",
+   "away": "BOL"
+  },
+  {
+   "md": 14,
+   "date": "2026-12-06",
+   "home": "BOL",
+   "away": "ROM"
+  },
+  {
+   "md": 14,
+   "date": "2026-12-06",
+   "home": "FIO",
+   "away": "CAG"
+  },
+  {
+   "md": 14,
+   "date": "2026-12-06",
+   "home": "FRO",
+   "away": "INT"
+  },
+  {
+   "md": 14,
+   "date": "2026-12-06",
+   "home": "GEN",
+   "away": "TOR"
+  },
+  {
+   "md": 14,
+   "date": "2026-12-06",
+   "home": "JUV",
+   "away": "UDI"
+  },
+  {
+   "md": 14,
+   "date": "2026-12-06",
+   "home": "LAZ",
+   "away": "ATA"
+  },
+  {
+   "md": 14,
+   "date": "2026-12-06",
+   "home": "MIL",
+   "away": "PAR"
+  },
+  {
+   "md": 14,
+   "date": "2026-12-06",
+   "home": "MON",
+   "away": "COM"
+  },
+  {
+   "md": 14,
+   "date": "2026-12-06",
+   "home": "NAP",
+   "away": "LEC"
+  },
+  {
+   "md": 14,
+   "date": "2026-12-06",
+   "home": "VEN",
+   "away": "SAS"
+  },
+  {
+   "md": 15,
+   "date": "2026-12-13",
+   "home": "ATA",
+   "away": "GEN"
+  },
+  {
+   "md": 15,
+   "date": "2026-12-13",
+   "home": "CAG",
+   "away": "VEN"
+  },
+  {
+   "md": 15,
+   "date": "2026-12-13",
+   "home": "COM",
+   "away": "BOL"
+  },
+  {
+   "md": 15,
+   "date": "2026-12-13",
+   "home": "INT",
+   "away": "TOR"
+  },
+  {
+   "md": 15,
+   "date": "2026-12-13",
+   "home": "JUV",
+   "away": "MON"
+  },
+  {
+   "md": 15,
+   "date": "2026-12-13",
+   "home": "LAZ",
+   "away": "ROM"
+  },
+  {
+   "md": 15,
+   "date": "2026-12-13",
+   "home": "LEC",
+   "away": "SAS"
+  },
+  {
+   "md": 15,
+   "date": "2026-12-13",
+   "home": "NAP",
+   "away": "MIL"
+  },
+  {
+   "md": 15,
+   "date": "2026-12-13",
+   "home": "PAR",
+   "away": "FIO"
+  },
+  {
+   "md": 15,
+   "date": "2026-12-13",
+   "home": "UDI",
+   "away": "FRO"
+  },
+  {
+   "md": 16,
+   "date": "2026-12-20",
+   "home": "ATA",
+   "away": "NAP"
+  },
+  {
+   "md": 16,
+   "date": "2026-12-20",
+   "home": "FIO",
+   "away": "BOL"
+  },
+  {
+   "md": 16,
+   "date": "2026-12-20",
+   "home": "FRO",
+   "away": "LAZ"
+  },
+  {
+   "md": 16,
+   "date": "2026-12-20",
+   "home": "GEN",
+   "away": "UDI"
+  },
+  {
+   "md": 16,
+   "date": "2026-12-20",
+   "home": "LEC",
+   "away": "INT"
+  },
+  {
+   "md": 16,
+   "date": "2026-12-20",
+   "home": "MIL",
+   "away": "COM"
+  },
+  {
+   "md": 16,
+   "date": "2026-12-20",
+   "home": "ROM",
+   "away": "JUV"
+  },
+  {
+   "md": 16,
+   "date": "2026-12-20",
+   "home": "SAS",
+   "away": "PAR"
+  },
+  {
+   "md": 16,
+   "date": "2026-12-20",
+   "home": "TOR",
+   "away": "CAG"
+  },
+  {
+   "md": 16,
+   "date": "2026-12-20",
+   "home": "VEN",
+   "away": "MON"
+  },
+  {
+   "md": 17,
+   "date": "2027-01-03",
+   "home": "BOL",
+   "away": "JUV"
+  },
+  {
+   "md": 17,
+   "date": "2027-01-03",
+   "home": "CAG",
+   "away": "GEN"
+  },
+  {
+   "md": 17,
+   "date": "2027-01-03",
+   "home": "COM",
+   "away": "LEC"
+  },
+  {
+   "md": 17,
+   "date": "2027-01-03",
+   "home": "FIO",
+   "away": "LAZ"
+  },
+  {
+   "md": 17,
+   "date": "2027-01-03",
+   "home": "INT",
+   "away": "SAS"
+  },
+  {
+   "md": 17,
+   "date": "2027-01-03",
+   "home": "MON",
+   "away": "MIL"
+  },
+  {
+   "md": 17,
+   "date": "2027-01-03",
+   "home": "PAR",
+   "away": "NAP"
+  },
+  {
+   "md": 17,
+   "date": "2027-01-03",
+   "home": "ROM",
+   "away": "FRO"
+  },
+  {
+   "md": 17,
+   "date": "2027-01-03",
+   "home": "TOR",
+   "away": "VEN"
+  },
+  {
+   "md": 17,
+   "date": "2027-01-03",
+   "home": "UDI",
+   "away": "ATA"
+  },
+  {
+   "md": 18,
+   "date": "2027-01-06",
+   "home": "ATA",
+   "away": "COM"
+  },
+  {
+   "md": 18,
+   "date": "2027-01-06",
+   "home": "FRO",
+   "away": "BOL"
+  },
+  {
+   "md": 18,
+   "date": "2027-01-06",
+   "home": "GEN",
+   "away": "MON"
+  },
+  {
+   "md": 18,
+   "date": "2027-01-06",
+   "home": "JUV",
+   "away": "TOR"
+  },
+  {
+   "md": 18,
+   "date": "2027-01-06",
+   "home": "LAZ",
+   "away": "INT"
+  },
+  {
+   "md": 18,
+   "date": "2027-01-06",
+   "home": "LEC",
+   "away": "PAR"
+  },
+  {
+   "md": 18,
+   "date": "2027-01-06",
+   "home": "MIL",
+   "away": "FIO"
+  },
+  {
+   "md": 18,
+   "date": "2027-01-06",
+   "home": "NAP",
+   "away": "CAG"
+  },
+  {
+   "md": 18,
+   "date": "2027-01-06",
+   "home": "SAS",
+   "away": "UDI"
+  },
+  {
+   "md": 18,
+   "date": "2027-01-06",
+   "home": "VEN",
+   "away": "ROM"
+  },
+  {
+   "md": 19,
+   "date": "2027-01-10",
+   "home": "BOL",
+   "away": "GEN"
+  },
+  {
+   "md": 19,
+   "date": "2027-01-10",
+   "home": "CAG",
+   "away": "SAS"
+  },
+  {
+   "md": 19,
+   "date": "2027-01-10",
+   "home": "COM",
+   "away": "LAZ"
+  },
+  {
+   "md": 19,
+   "date": "2027-01-10",
+   "home": "FIO",
+   "away": "LEC"
+  },
+  {
+   "md": 19,
+   "date": "2027-01-10",
+   "home": "INT",
+   "away": "JUV"
+  },
+  {
+   "md": 19,
+   "date": "2027-01-10",
+   "home": "MON",
+   "away": "FRO"
+  },
+  {
+   "md": 19,
+   "date": "2027-01-10",
+   "home": "PAR",
+   "away": "VEN"
+  },
+  {
+   "md": 19,
+   "date": "2027-01-10",
+   "home": "ROM",
+   "away": "MIL"
+  },
+  {
+   "md": 19,
+   "date": "2027-01-10",
+   "home": "TOR",
+   "away": "ATA"
+  },
+  {
+   "md": 19,
+   "date": "2027-01-10",
+   "home": "UDI",
+   "away": "NAP"
+  },
+  {
+   "md": 20,
+   "date": "2027-01-17",
+   "home": "ATA",
+   "away": "ROM"
+  },
+  {
+   "md": 20,
+   "date": "2027-01-17",
+   "home": "CAG",
+   "away": "COM"
+  },
+  {
+   "md": 20,
+   "date": "2027-01-17",
+   "home": "JUV",
+   "away": "GEN"
+  },
+  {
+   "md": 20,
+   "date": "2027-01-17",
+   "home": "LAZ",
+   "away": "BOL"
+  },
+  {
+   "md": 20,
+   "date": "2027-01-17",
+   "home": "LEC",
+   "away": "UDI"
+  },
+  {
+   "md": 20,
+   "date": "2027-01-17",
+   "home": "MIL",
+   "away": "TOR"
+  },
+  {
+   "md": 20,
+   "date": "2027-01-17",
+   "home": "NAP",
+   "away": "FIO"
+  },
+  {
+   "md": 20,
+   "date": "2027-01-17",
+   "home": "PAR",
+   "away": "INT"
+  },
+  {
+   "md": 20,
+   "date": "2027-01-17",
+   "home": "SAS",
+   "away": "MON"
+  },
+  {
+   "md": 20,
+   "date": "2027-01-17",
+   "home": "VEN",
+   "away": "FRO"
+  },
+  {
+   "md": 21,
+   "date": "2027-01-24",
+   "home": "BOL",
+   "away": "ATA"
+  },
+  {
+   "md": 21,
+   "date": "2027-01-24",
+   "home": "COM",
+   "away": "NAP"
+  },
+  {
+   "md": 21,
+   "date": "2027-01-24",
+   "home": "FIO",
+   "away": "SAS"
+  },
+  {
+   "md": 21,
+   "date": "2027-01-24",
+   "home": "FRO",
+   "away": "MIL"
+  },
+  {
+   "md": 21,
+   "date": "2027-01-24",
+   "home": "GEN",
+   "away": "PAR"
+  },
+  {
+   "md": 21,
+   "date": "2027-01-24",
+   "home": "INT",
+   "away": "VEN"
+  },
+  {
+   "md": 21,
+   "date": "2027-01-24",
+   "home": "JUV",
+   "away": "CAG"
+  },
+  {
+   "md": 21,
+   "date": "2027-01-24",
+   "home": "LEC",
+   "away": "TOR"
+  },
+  {
+   "md": 21,
+   "date": "2027-01-24",
+   "home": "MON",
+   "away": "LAZ"
+  },
+  {
+   "md": 21,
+   "date": "2027-01-24",
+   "home": "ROM",
+   "away": "UDI"
+  },
+  {
+   "md": 22,
+   "date": "2027-01-31",
+   "home": "ATA",
+   "away": "FIO"
+  },
+  {
+   "md": 22,
+   "date": "2027-01-31",
+   "home": "CAG",
+   "away": "PAR"
+  },
+  {
+   "md": 22,
+   "date": "2027-01-31",
+   "home": "GEN",
+   "away": "LEC"
+  },
+  {
+   "md": 22,
+   "date": "2027-01-31",
+   "home": "LAZ",
+   "away": "VEN"
+  },
+  {
+   "md": 22,
+   "date": "2027-01-31",
+   "home": "MIL",
+   "away": "JUV"
+  },
+  {
+   "md": 22,
+   "date": "2027-01-31",
+   "home": "MON",
+   "away": "ROM"
+  },
+  {
+   "md": 22,
+   "date": "2027-01-31",
+   "home": "NAP",
+   "away": "INT"
+  },
+  {
+   "md": 22,
+   "date": "2027-01-31",
+   "home": "SAS",
+   "away": "COM"
+  },
+  {
+   "md": 22,
+   "date": "2027-01-31",
+   "home": "TOR",
+   "away": "FRO"
+  },
+  {
+   "md": 22,
+   "date": "2027-01-31",
+   "home": "UDI",
+   "away": "BOL"
+  },
+  {
+   "md": 23,
+   "date": "2027-02-07",
+   "home": "ATA",
+   "away": "LAZ"
+  },
+  {
+   "md": 23,
+   "date": "2027-02-07",
+   "home": "BOL",
+   "away": "MIL"
+  },
+  {
+   "md": 23,
+   "date": "2027-02-07",
+   "home": "COM",
+   "away": "MON"
+  },
+  {
+   "md": 23,
+   "date": "2027-02-07",
+   "home": "FIO",
+   "away": "UDI"
+  },
+  {
+   "md": 23,
+   "date": "2027-02-07",
+   "home": "INT",
+   "away": "CAG"
+  },
+  {
+   "md": 23,
+   "date": "2027-02-07",
+   "home": "JUV",
+   "away": "SAS"
+  },
+  {
+   "md": 23,
+   "date": "2027-02-07",
+   "home": "LEC",
+   "away": "NAP"
+  },
+  {
+   "md": 23,
+   "date": "2027-02-07",
+   "home": "PAR",
+   "away": "FRO"
+  },
+  {
+   "md": 23,
+   "date": "2027-02-07",
+   "home": "ROM",
+   "away": "TOR"
+  },
+  {
+   "md": 23,
+   "date": "2027-02-07",
+   "home": "VEN",
+   "away": "GEN"
+  },
+  {
+   "md": 24,
+   "date": "2027-02-14",
+   "home": "BOL",
+   "away": "COM"
+  },
+  {
+   "md": 24,
+   "date": "2027-02-14",
+   "home": "CAG",
+   "away": "LAZ"
+  },
+  {
+   "md": 24,
+   "date": "2027-02-14",
+   "home": "FRO",
+   "away": "FIO"
+  },
+  {
+   "md": 24,
+   "date": "2027-02-14",
+   "home": "GEN",
+   "away": "ATA"
+  },
+  {
+   "md": 24,
+   "date": "2027-02-14",
+   "home": "INT",
+   "away": "MIL"
+  },
+  {
+   "md": 24,
+   "date": "2027-02-14",
+   "home": "MON",
+   "away": "LEC"
+  },
+  {
+   "md": 24,
+   "date": "2027-02-14",
+   "home": "NAP",
+   "away": "JUV"
+  },
+  {
+   "md": 24,
+   "date": "2027-02-14",
+   "home": "ROM",
+   "away": "PAR"
+  },
+  {
+   "md": 24,
+   "date": "2027-02-14",
+   "home": "TOR",
+   "away": "SAS"
+  },
+  {
+   "md": 24,
+   "date": "2027-02-14",
+   "home": "UDI",
+   "away": "VEN"
+  },
+  {
+   "md": 25,
+   "date": "2027-02-21",
+   "home": "ATA",
+   "away": "MON"
+  },
+  {
+   "md": 25,
+   "date": "2027-02-21",
+   "home": "COM",
+   "away": "TOR"
+  },
+  {
+   "md": 25,
+   "date": "2027-02-21",
+   "home": "FIO",
+   "away": "INT"
+  },
+  {
+   "md": 25,
+   "date": "2027-02-21",
+   "home": "JUV",
+   "away": "BOL"
+  },
+  {
+   "md": 25,
+   "date": "2027-02-21",
+   "home": "LAZ",
+   "away": "NAP"
+  },
+  {
+   "md": 25,
+   "date": "2027-02-21",
+   "home": "LEC",
+   "away": "FRO"
+  },
+  {
+   "md": 25,
+   "date": "2027-02-21",
+   "home": "MIL",
+   "away": "GEN"
+  },
+  {
+   "md": 25,
+   "date": "2027-02-21",
+   "home": "SAS",
+   "away": "ROM"
+  },
+  {
+   "md": 25,
+   "date": "2027-02-21",
+   "home": "UDI",
+   "away": "PAR"
+  },
+  {
+   "md": 25,
+   "date": "2027-02-21",
+   "home": "VEN",
+   "away": "CAG"
+  },
+  {
+   "md": 26,
+   "date": "2027-02-28",
+   "home": "BOL",
+   "away": "LEC"
+  },
+  {
+   "md": 26,
+   "date": "2027-02-28",
+   "home": "CAG",
+   "away": "UDI"
+  },
+  {
+   "md": 26,
+   "date": "2027-02-28",
+   "home": "COM",
+   "away": "MIL"
+  },
+  {
+   "md": 26,
+   "date": "2027-02-28",
+   "home": "FRO",
+   "away": "NAP"
+  },
+  {
+   "md": 26,
+   "date": "2027-02-28",
+   "home": "GEN",
+   "away": "LAZ"
+  },
+  {
+   "md": 26,
+   "date": "2027-02-28",
+   "home": "INT",
+   "away": "ATA"
+  },
+  {
+   "md": 26,
+   "date": "2027-02-28",
+   "home": "MON",
+   "away": "JUV"
+  },
+  {
+   "md": 26,
+   "date": "2027-02-28",
+   "home": "PAR",
+   "away": "SAS"
+  },
+  {
+   "md": 26,
+   "date": "2027-02-28",
+   "home": "ROM",
+   "away": "VEN"
+  },
+  {
+   "md": 26,
+   "date": "2027-02-28",
+   "home": "TOR",
+   "away": "FIO"
+  },
+  {
+   "md": 27,
+   "date": "2027-03-07",
+   "home": "ATA",
+   "away": "TOR"
+  },
+  {
+   "md": 27,
+   "date": "2027-03-07",
+   "home": "FIO",
+   "away": "VEN"
+  },
+  {
+   "md": 27,
+   "date": "2027-03-07",
+   "home": "JUV",
+   "away": "ROM"
+  },
+  {
+   "md": 27,
+   "date": "2027-03-07",
+   "home": "LAZ",
+   "away": "FRO"
+  },
+  {
+   "md": 27,
+   "date": "2027-03-07",
+   "home": "LEC",
+   "away": "COM"
+  },
+  {
+   "md": 27,
+   "date": "2027-03-07",
+   "home": "MIL",
+   "away": "CAG"
+  },
+  {
+   "md": 27,
+   "date": "2027-03-07",
+   "home": "MON",
+   "away": "GEN"
+  },
+  {
+   "md": 27,
+   "date": "2027-03-07",
+   "home": "NAP",
+   "away": "PAR"
+  },
+  {
+   "md": 27,
+   "date": "2027-03-07",
+   "home": "SAS",
+   "away": "BOL"
+  },
+  {
+   "md": 27,
+   "date": "2027-03-07",
+   "home": "UDI",
+   "away": "INT"
+  },
+  {
+   "md": 28,
+   "date": "2027-03-14",
+   "home": "BOL",
+   "away": "NAP"
+  },
+  {
+   "md": 28,
+   "date": "2027-03-14",
+   "home": "CAG",
+   "away": "FIO"
+  },
+  {
+   "md": 28,
+   "date": "2027-03-14",
+   "home": "COM",
+   "away": "UDI"
+  },
+  {
+   "md": 28,
+   "date": "2027-03-14",
+   "home": "FRO",
+   "away": "MON"
+  },
+  {
+   "md": 28,
+   "date": "2027-03-14",
+   "home": "GEN",
+   "away": "ROM"
+  },
+  {
+   "md": 28,
+   "date": "2027-03-14",
+   "home": "LAZ",
+   "away": "JUV"
+  },
+  {
+   "md": 28,
+   "date": "2027-03-14",
+   "home": "MIL",
+   "away": "SAS"
+  },
+  {
+   "md": 28,
+   "date": "2027-03-14",
+   "home": "PAR",
+   "away": "LEC"
+  },
+  {
+   "md": 28,
+   "date": "2027-03-14",
+   "home": "TOR",
+   "away": "INT"
+  },
+  {
+   "md": 28,
+   "date": "2027-03-14",
+   "home": "VEN",
+   "away": "ATA"
+  },
+  {
+   "md": 29,
+   "date": "2027-03-21",
+   "home": "ATA",
+   "away": "MIL"
+  },
+  {
+   "md": 29,
+   "date": "2027-03-21",
+   "home": "FIO",
+   "away": "GEN"
+  },
+  {
+   "md": 29,
+   "date": "2027-03-21",
+   "home": "INT",
+   "away": "FRO"
+  },
+  {
+   "md": 29,
+   "date": "2027-03-21",
+   "home": "JUV",
+   "away": "COM"
+  },
+  {
+   "md": 29,
+   "date": "2027-03-21",
+   "home": "MON",
+   "away": "BOL"
+  },
+  {
+   "md": 29,
+   "date": "2027-03-21",
+   "home": "NAP",
+   "away": "VEN"
+  },
+  {
+   "md": 29,
+   "date": "2027-03-21",
+   "home": "PAR",
+   "away": "LAZ"
+  },
+  {
+   "md": 29,
+   "date": "2027-03-21",
+   "home": "ROM",
+   "away": "LEC"
+  },
+  {
+   "md": 29,
+   "date": "2027-03-21",
+   "home": "SAS",
+   "away": "CAG"
+  },
+  {
+   "md": 29,
+   "date": "2027-03-21",
+   "home": "UDI",
+   "away": "TOR"
+  },
+  {
+   "md": 30,
+   "date": "2027-04-04",
+   "home": "CAG",
+   "away": "NAP"
+  },
+  {
+   "md": 30,
+   "date": "2027-04-04",
+   "home": "COM",
+   "away": "FIO"
+  },
+  {
+   "md": 30,
+   "date": "2027-04-04",
+   "home": "FRO",
+   "away": "UDI"
+  },
+  {
+   "md": 30,
+   "date": "2027-04-04",
+   "home": "GEN",
+   "away": "INT"
+  },
+  {
+   "md": 30,
+   "date": "2027-04-04",
+   "home": "LEC",
+   "away": "LAZ"
+  },
+  {
+   "md": 30,
+   "date": "2027-04-04",
+   "home": "MIL",
+   "away": "MON"
+  },
+  {
+   "md": 30,
+   "date": "2027-04-04",
+   "home": "ROM",
+   "away": "BOL"
+  },
+  {
+   "md": 30,
+   "date": "2027-04-04",
+   "home": "SAS",
+   "away": "ATA"
+  },
+  {
+   "md": 30,
+   "date": "2027-04-04",
+   "home": "TOR",
+   "away": "JUV"
+  },
+  {
+   "md": 30,
+   "date": "2027-04-04",
+   "home": "VEN",
+   "away": "PAR"
+  },
+  {
+   "md": 31,
+   "date": "2027-04-11",
+   "home": "BOL",
+   "away": "VEN"
+  },
+  {
+   "md": 31,
+   "date": "2027-04-11",
+   "home": "CAG",
+   "away": "ATA"
+  },
+  {
+   "md": 31,
+   "date": "2027-04-11",
+   "home": "FIO",
+   "away": "MIL"
+  },
+  {
+   "md": 31,
+   "date": "2027-04-11",
+   "home": "FRO",
+   "away": "GEN"
+  },
+  {
+   "md": 31,
+   "date": "2027-04-11",
+   "home": "INT",
+   "away": "ROM"
+  },
+  {
+   "md": 31,
+   "date": "2027-04-11",
+   "home": "JUV",
+   "away": "LEC"
+  },
+  {
+   "md": 31,
+   "date": "2027-04-11",
+   "home": "LAZ",
+   "away": "TOR"
+  },
+  {
+   "md": 31,
+   "date": "2027-04-11",
+   "home": "NAP",
+   "away": "SAS"
+  },
+  {
+   "md": 31,
+   "date": "2027-04-11",
+   "home": "PAR",
+   "away": "COM"
+  },
+  {
+   "md": 31,
+   "date": "2027-04-11",
+   "home": "UDI",
+   "away": "MON"
+  },
+  {
+   "md": 32,
+   "date": "2027-04-18",
+   "home": "ATA",
+   "away": "UDI"
+  },
+  {
+   "md": 32,
+   "date": "2027-04-18",
+   "home": "BOL",
+   "away": "CAG"
+  },
+  {
+   "md": 32,
+   "date": "2027-04-18",
+   "home": "COM",
+   "away": "FRO"
+  },
+  {
+   "md": 32,
+   "date": "2027-04-18",
+   "home": "FIO",
+   "away": "PAR"
+  },
+  {
+   "md": 32,
+   "date": "2027-04-18",
+   "home": "MIL",
+   "away": "NAP"
+  },
+  {
+   "md": 32,
+   "date": "2027-04-18",
+   "home": "MON",
+   "away": "INT"
+  },
+  {
+   "md": 32,
+   "date": "2027-04-18",
+   "home": "ROM",
+   "away": "LAZ"
+  },
+  {
+   "md": 32,
+   "date": "2027-04-18",
+   "home": "SAS",
+   "away": "LEC"
+  },
+  {
+   "md": 32,
+   "date": "2027-04-18",
+   "home": "TOR",
+   "away": "GEN"
+  },
+  {
+   "md": 32,
+   "date": "2027-04-18",
+   "home": "VEN",
+   "away": "JUV"
+  },
+  {
+   "md": 33,
+   "date": "2027-04-25",
+   "home": "CAG",
+   "away": "MON"
+  },
+  {
+   "md": 33,
+   "date": "2027-04-25",
+   "home": "FRO",
+   "away": "ROM"
+  },
+  {
+   "md": 33,
+   "date": "2027-04-25",
+   "home": "GEN",
+   "away": "SAS"
+  },
+  {
+   "md": 33,
+   "date": "2027-04-25",
+   "home": "INT",
+   "away": "BOL"
+  },
+  {
+   "md": 33,
+   "date": "2027-04-25",
+   "home": "JUV",
+   "away": "FIO"
+  },
+  {
+   "md": 33,
+   "date": "2027-04-25",
+   "home": "LAZ",
+   "away": "COM"
+  },
+  {
+   "md": 33,
+   "date": "2027-04-25",
+   "home": "LEC",
+   "away": "MIL"
+  },
+  {
+   "md": 33,
+   "date": "2027-04-25",
+   "home": "NAP",
+   "away": "UDI"
+  },
+  {
+   "md": 33,
+   "date": "2027-04-25",
+   "home": "PAR",
+   "away": "ATA"
+  },
+  {
+   "md": 33,
+   "date": "2027-04-25",
+   "home": "VEN",
+   "away": "TOR"
+  },
+  {
+   "md": 34,
+   "date": "2027-05-02",
+   "home": "ATA",
+   "away": "JUV"
+  },
+  {
+   "md": 34,
+   "date": "2027-05-02",
+   "home": "BOL",
+   "away": "FIO"
+  },
+  {
+   "md": 34,
+   "date": "2027-05-02",
+   "home": "COM",
+   "away": "INT"
+  },
+  {
+   "md": 34,
+   "date": "2027-05-02",
+   "home": "LEC",
+   "away": "CAG"
+  },
+  {
+   "md": 34,
+   "date": "2027-05-02",
+   "home": "MIL",
+   "away": "LAZ"
+  },
+  {
+   "md": 34,
+   "date": "2027-05-02",
+   "home": "MON",
+   "away": "VEN"
+  },
+  {
+   "md": 34,
+   "date": "2027-05-02",
+   "home": "ROM",
+   "away": "NAP"
+  },
+  {
+   "md": 34,
+   "date": "2027-05-02",
+   "home": "SAS",
+   "away": "FRO"
+  },
+  {
+   "md": 34,
+   "date": "2027-05-02",
+   "home": "TOR",
+   "away": "PAR"
+  },
+  {
+   "md": 34,
+   "date": "2027-05-02",
+   "home": "UDI",
+   "away": "GEN"
+  },
+  {
+   "md": 35,
+   "date": "2027-05-09",
+   "home": "FIO",
+   "away": "ROM"
+  },
+  {
+   "md": 35,
+   "date": "2027-05-09",
+   "home": "FRO",
+   "away": "ATA"
+  },
+  {
+   "md": 35,
+   "date": "2027-05-09",
+   "home": "GEN",
+   "away": "CAG"
+  },
+  {
+   "md": 35,
+   "date": "2027-05-09",
+   "home": "INT",
+   "away": "LEC"
+  },
+  {
+   "md": 35,
+   "date": "2027-05-09",
+   "home": "LAZ",
+   "away": "SAS"
+  },
+  {
+   "md": 35,
+   "date": "2027-05-09",
+   "home": "NAP",
+   "away": "MON"
+  },
+  {
+   "md": 35,
+   "date": "2027-05-09",
+   "home": "PAR",
+   "away": "MIL"
+  },
+  {
+   "md": 35,
+   "date": "2027-05-09",
+   "home": "TOR",
+   "away": "BOL"
+  },
+  {
+   "md": 35,
+   "date": "2027-05-09",
+   "home": "UDI",
+   "away": "JUV"
+  },
+  {
+   "md": 35,
+   "date": "2027-05-09",
+   "home": "VEN",
+   "away": "COM"
+  },
+  {
+   "md": 36,
+   "date": "2027-05-16",
+   "home": "BOL",
+   "away": "FRO"
+  },
+  {
+   "md": 36,
+   "date": "2027-05-16",
+   "home": "CAG",
+   "away": "TOR"
+  },
+  {
+   "md": 36,
+   "date": "2027-05-16",
+   "home": "COM",
+   "away": "ATA"
+  },
+  {
+   "md": 36,
+   "date": "2027-05-16",
+   "home": "JUV",
+   "away": "INT"
+  },
+  {
+   "md": 36,
+   "date": "2027-05-16",
+   "home": "LAZ",
+   "away": "UDI"
+  },
+  {
+   "md": 36,
+   "date": "2027-05-16",
+   "home": "LEC",
+   "away": "FIO"
+  },
+  {
+   "md": 36,
+   "date": "2027-05-16",
+   "home": "MIL",
+   "away": "ROM"
+  },
+  {
+   "md": 36,
+   "date": "2027-05-16",
+   "home": "MON",
+   "away": "PAR"
+  },
+  {
+   "md": 36,
+   "date": "2027-05-16",
+   "home": "NAP",
+   "away": "GEN"
+  },
+  {
+   "md": 36,
+   "date": "2027-05-16",
+   "home": "SAS",
+   "away": "VEN"
+  },
+  {
+   "md": 37,
+   "date": "2027-05-23",
+   "home": "ATA",
+   "away": "LEC"
+  },
+  {
+   "md": 37,
+   "date": "2027-05-23",
+   "home": "FIO",
+   "away": "MON"
+  },
+  {
+   "md": 37,
+   "date": "2027-05-23",
+   "home": "FRO",
+   "away": "CAG"
+  },
+  {
+   "md": 37,
+   "date": "2027-05-23",
+   "home": "GEN",
+   "away": "BOL"
+  },
+  {
+   "md": 37,
+   "date": "2027-05-23",
+   "home": "INT",
+   "away": "LAZ"
+  },
+  {
+   "md": 37,
+   "date": "2027-05-23",
+   "home": "PAR",
+   "away": "JUV"
+  },
+  {
+   "md": 37,
+   "date": "2027-05-23",
+   "home": "ROM",
+   "away": "COM"
+  },
+  {
+   "md": 37,
+   "date": "2027-05-23",
+   "home": "TOR",
+   "away": "NAP"
+  },
+  {
+   "md": 37,
+   "date": "2027-05-23",
+   "home": "UDI",
+   "away": "SAS"
+  },
+  {
+   "md": 37,
+   "date": "2027-05-23",
+   "home": "VEN",
+   "away": "MIL"
+  },
+  {
+   "md": 38,
+   "date": "2027-05-30",
+   "home": "BOL",
+   "away": "PAR"
+  },
+  {
+   "md": 38,
+   "date": "2027-05-30",
+   "home": "CAG",
+   "away": "ROM"
+  },
+  {
+   "md": 38,
+   "date": "2027-05-30",
+   "home": "COM",
+   "away": "GEN"
+  },
+  {
+   "md": 38,
+   "date": "2027-05-30",
+   "home": "JUV",
+   "away": "FRO"
+  },
+  {
+   "md": 38,
+   "date": "2027-05-30",
+   "home": "LAZ",
+   "away": "FIO"
+  },
+  {
+   "md": 38,
+   "date": "2027-05-30",
+   "home": "LEC",
+   "away": "VEN"
+  },
+  {
+   "md": 38,
+   "date": "2027-05-30",
+   "home": "MIL",
+   "away": "UDI"
+  },
+  {
+   "md": 38,
+   "date": "2027-05-30",
+   "home": "MON",
+   "away": "TOR"
+  },
+  {
+   "md": 38,
+   "date": "2027-05-30",
+   "home": "NAP",
+   "away": "ATA"
+  },
+  {
+   "md": 38,
+   "date": "2027-05-30",
+   "home": "SAS",
+   "away": "INT"
+  }
+ ]
+}
