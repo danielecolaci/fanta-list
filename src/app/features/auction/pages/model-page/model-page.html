@@ -13,6 +13,8 @@
     }
   </app-page-header>
 
+  <app-auction-tabs [data]="data()" [coppe]="coppe()" />
+
   @if (auction.context() && league.data()) {
     <section
       aria-label="Impostazioni del modello"

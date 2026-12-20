@@ -6,15 +6,16 @@ calendario, risultati e classifica. Tutto è esportabile.
 
 ## Pagine
 
-| Percorso        | Contenuto                                                                                                                                                                                                                                |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`             | Home di Beermingham: posizione, punti, crediti, forma, prossima partita con precedenti, ultimi risultati, ultima giornata, mini classifica e crediti di tutti per l’asta.                                                                |
-| `/listone`      | Listone degli svincolati con filtri e stato d’asta.                                                                                                                                                                                      |
-| `/squadre`      | Tutte le fantasquadre: crediti, posizione, punti, forma; ordinabili.                                                                                                                                                                     |
-| `/squadre/:id`  | Scheda squadra: rosa per ruolo con subtotali (`?ordine=costo\|fvm\|nome`) e calendario con risultati (`?tab=calendario`). Selettore e frecce per passare alle altre squadre.                                                             |
-| `/calendario`   | Le 35 giornate, filtrabili per squadra e stato (`?squadra=beermingham&stato=giocate`), salto rapido a ogni giornata (`#giornata-13`).                                                                                                    |
-| `/classifica`   | Classifica completa (G, V, N, P, GF, GS, DR, forma, Pt totali, Pt) e classifica a una giornata passata (`?giornata=5`) con le variazioni di posizione.                                                                                   |
-| `/asta/modello` | Modello dei punti attesi per l’asta di riparazione: difensori, centrocampisti e attaccanti con probabilità di voto, fantavoto atteso e valore sopra il rimpiazzo, giornata per giornata (`?ruolo=A&chi=liberi&data=2027-02-14&coppe=0`). |
+| Percorso          | Contenuto                                                                                                                                                                                                                                |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`               | Home di Beermingham: posizione, punti, crediti, forma, prossima partita con precedenti, ultimi risultati, ultima giornata, mini classifica e crediti di tutti per l’asta.                                                                |
+| `/listone`        | Listone degli svincolati con filtri e stato d’asta.                                                                                                                                                                                      |
+| `/squadre`        | Tutte le fantasquadre: crediti, posizione, punti, forma; ordinabili.                                                                                                                                                                     |
+| `/squadre/:id`    | Scheda squadra: rosa per ruolo con subtotali (`?ordine=costo\|fvm\|nome`) e calendario con risultati (`?tab=calendario`). Selettore e frecce per passare alle altre squadre.                                                             |
+| `/calendario`     | Le 35 giornate, filtrabili per squadra e stato (`?squadra=beermingham&stato=giocate`), salto rapido a ogni giornata (`#giornata-13`).                                                                                                    |
+| `/classifica`     | Classifica completa (G, V, N, P, GF, GS, DR, forma, Pt totali, Pt) e classifica a una giornata passata (`?giornata=5`) con le variazioni di posizione.                                                                                   |
+| `/asta/modello`   | Modello dei punti attesi per l’asta di riparazione: difensori, centrocampisti e attaccanti con probabilità di voto, fantavoto atteso e valore sopra il rimpiazzo, giornata per giornata (`?ruolo=A&chi=liberi&data=2027-02-14&coppe=0`). |
+| `/asta/avversari` | Previsione delle altre squadre: svincoli probabili, crediti all’asta, posti da riempire, acquisti probabili e prezzi previsti con le squadre favorite (`?rimborso=meta\|quotazione\|pieno\|nessuno`).                                    |
 
 La navigazione è nella barra in alto da desktop e nella tab bar in basso da smartphone; ogni vista
 ha un URL condivisibile e Indietro/Avanti ripristinano la posizione.
@@ -133,6 +134,11 @@ Il modello (`src/app/features/auction/models/expected-points.ts`) legge:
 Per ogni giornata di lega dopo l’asta stima la probabilità di voto (presenze, infortuni, squalifiche,
 turnover nei 5 giorni attorno a una coppa) e il fantavoto atteso (voto, gol, assist, rigori,
 cartellini, modificatore della difesa; casa/trasferta e forza dell’avversario). I portieri sono esclusi.
+
+La previsione degli avversari (`src/app/features/auction/models/market.ts`) stima gli svincoli di ogni
+squadra (chi vale meno di un rimpiazzo prendibile a poco, chi è fuori per la stagione) e simula 400
+volte l’asta a voce: vince chi rilancia di più e paga 1 credito più del secondo. Il rimborso degli
+svincoli è uno scenario finché la regola non è nota.
 
 Per aggiornare i dati con Claude Code c’è la skill `aggiorna-dati-asta` (`.claude/skills/`): scarica le
 pagine con `scripts/asta/fetch-fantacalcio.mjs`, ricostruisce i file con

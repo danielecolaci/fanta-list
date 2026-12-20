@@ -1,5 +1,13 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { afterNextRender, DestroyRef, effect, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import {
+  afterNextRender,
+  DestroyRef,
+  effect,
+  inject,
+  Injectable,
+  PLATFORM_ID,
+  signal,
+} from '@angular/core';
 
 export type ThemePreference = 'light' | 'dark' | 'system';
 

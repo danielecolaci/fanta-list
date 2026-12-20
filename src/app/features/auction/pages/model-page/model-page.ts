@@ -12,9 +12,9 @@ import {
   FieldRole,
   MODEL,
   PlayerProjection,
-  projectAll,
 } from '../../models/expected-points';
 import { AuctionDataService } from '../../services/auction-data.service';
+import { AuctionTabs } from '../../components/auction-tabs';
 
 type OwnerFilter = 'tutti' | 'liberi' | 'noi' | 'altri';
 type SortKey = 'valore' | 'punti' | 'fv' | 'voto';
@@ -55,7 +55,7 @@ const LONG_DATE = new Intl.DateTimeFormat('it-IT', {
 
 @Component({
   selector: 'app-model-page',
-  imports: [RouterLink, PageHeader, ExportMenu, TeamBadge],
+  imports: [RouterLink, PageHeader, ExportMenu, TeamBadge, AuctionTabs],
   templateUrl: './model-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -95,12 +95,7 @@ export class ModelPage {
     return SORTS.some((s) => s.value === value) ? (value as SortKey) : 'valore';
   });
   readonly cupsOn = computed(() => this.coppe() !== '0');
-  readonly auctionDate = computed(() => {
-    const config = this.auction.config();
-    const value = this.data();
-    if (value && config?.auctionDateOptions.includes(value)) return value;
-    return config?.auctionDate ?? '';
-  });
+  readonly auctionDate = computed(() => this.auction.auctionDate(this.data()));
   readonly dateOptions = computed(() => this.auction.config()?.auctionDateOptions ?? []);
 
   readonly teamNames = computed(
@@ -110,16 +105,7 @@ export class ModelPage {
       ),
   );
 
-  readonly projections = computed(() => {
-    const context = this.auction.context();
-    if (!context || !this.auctionDate()) return [];
-    return projectAll(context, {
-      ...DEFAULT_OPTIONS,
-      auctionDate: this.auctionDate(),
-      rounds: this.auction.rounds(),
-      cups: this.cupsOn(),
-    });
-  });
+  readonly projections = computed(() => this.auction.project(this.auctionDate(), this.cupsOn()));
 
   /** Rank by value within each role, over every player. */
   readonly roleRank = computed(() => {

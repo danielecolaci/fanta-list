@@ -45,5 +45,11 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/auction/pages/model-page/model-page').then((m) => m.ModelPage),
   },
+  {
+    path: 'asta/avversari',
+    title: 'Previsione avversari · Asta di riparazione · FantaList',
+    loadComponent: () =>
+      import('./features/auction/pages/opponents-page/opponents-page').then((m) => m.OpponentsPage),
+  },
   { path: '**', redirectTo: '' },
 ];

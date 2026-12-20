@@ -96,6 +96,7 @@ for (const width of [390, 1280]) {
       '/calendario',
       '/classifica',
       '/asta/modello',
+      '/asta/avversari',
     ];
     for (const path of paths) {
       await page.goto(path);
@@ -148,4 +149,37 @@ test('il modello dei punti attesi filtra, ordina e spiega ogni giocatore', async
   await expect(page.getByText(/giornate di lega dalla 23ª alla 35ª/)).toBeVisible();
   await page.reload();
   await expect(page.getByRole('combobox', { name: "Data dell'asta" })).toHaveValue('2027-02-28');
+});
+
+test('la previsione degli avversari mostra svincoli, acquisti e prezzi', async ({ page }) => {
+  await page.goto('/asta/modello?data=2027-02-14');
+  await page
+    .getByRole('navigation', { name: "Pagine dell'asta" })
+    .getByRole('link', { name: 'Avversari' })
+    .click();
+  await expect(page).toHaveURL(/\/asta\/avversari\?data=2027-02-14/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Previsione avversari' })).toBeVisible();
+  await expect(page.getByRole('combobox', { name: "Data dell'asta" })).toHaveValue('2027-02-14');
+
+  // Ten teams, ours last.
+  const cards = page.getByRole('article');
+  await expect(cards).toHaveCount(10);
+  await expect(cards.last().getByRole('heading', { name: 'BEERMINGHAM' })).toBeVisible();
+  // Colombo is out for the season: Beermingham almost surely releases him.
+  await expect(
+    page.getByRole('region', { name: 'Probabili svincoli di BEERMINGHAM' }).getByText('Colombo'),
+  ).toBeVisible();
+
+  const prices = page.getByRole('table', { name: /Prezzi previsti/ });
+  await expect(prices.getByRole('rowheader', { name: /Noslin/ })).toBeVisible();
+
+  // The refund rule is a scenario: no refund means fewer credits.
+  await expect(page.getByText(/regola del rimborso non è ancora nota/)).toBeVisible();
+  await page.getByRole('combobox', { name: 'Rimborso agli svincoli' }).selectOption('nessuno');
+  await expect(page).toHaveURL(/rimborso=nessuno/);
+  await expect(
+    page
+      .getByRole('region', { name: 'Probabili svincoli di Fc Better Call Frank' })
+      .getByText('Nessuno probabile.'),
+  ).toBeVisible();
 });
