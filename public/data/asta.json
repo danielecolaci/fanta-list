@@ -62,16 +62,23 @@
       "name": "Coppa Italia",
       "turnover": 0.05,
       "datesEstimated": true,
-      "teams": { "ROM": 1, "MIL": 1, "MON": 1, "ATA": 1, "UDI": 1 },
-      "teamsIncomplete": true,
+      "teams": { "INT": 1, "JUV": 1, "BOL": 1, "FIO": 1, "ROM": 1, "MIL": 1, "MON": 1, "ATA": 1, "UDI": 1 },
+      "note": "Ottavi di dicembre: Inter, Cremonese (in B), Juventus, Bologna e Fiorentina ai quarti. A gennaio Roma-Verona (12), Milan-Monza (13), Atalanta-Udinese (26).",
       "stages": [
         {
           "name": "Ottavi",
           "dates": ["2027-01-13"],
           "teamDates": { "ROM": ["2027-01-12"], "MIL": ["2027-01-13"], "MON": ["2027-01-13"], "ATA": ["2027-01-26"], "UDI": ["2027-01-26"] },
-          "reach": 1
+          "reach": 0,
+          "teamReach": { "ROM": 1, "MIL": 1, "MON": 1, "ATA": 1, "UDI": 1 }
         },
-        { "name": "Quarti", "dates": ["2027-02-03", "2027-02-10"], "reach": 0.25, "note": "Gara secca in una delle due date: probabilità dimezzata" },
+        {
+          "name": "Quarti",
+          "dates": ["2027-02-03", "2027-02-10"],
+          "reach": 0.5,
+          "teamReach": { "ROM": 0.4, "MIL": 0.3, "MON": 0.2, "ATA": 0.3, "UDI": 0.2 },
+          "note": "Gara secca in una delle due date: probabilità dimezzata; chi gioca ancora gli ottavi deve prima passarli"
+        },
         { "name": "Semifinali", "dates": ["2027-03-03", "2027-04-21"], "reach": 0.25 }
       ]
     }

@@ -277,7 +277,8 @@ export function cupPressure(
         const days = Math.abs(dayDiff(date, cupDate));
         const weight = MODEL.cupWindow[days] ?? 0;
         if (!weight) continue;
-        keep *= 1 - cup.turnover * weight * inCup * stage.reach;
+        const reach = stage.teamReach?.[team] ?? stage.reach;
+        keep *= 1 - cup.turnover * weight * inCup * reach;
         const label = `${cup.name}, ${stage.name.toLowerCase()}`;
         closest.set(label, Math.min(days, closest.get(label) ?? Infinity));
       }

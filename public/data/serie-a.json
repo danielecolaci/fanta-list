@@ -4,7 +4,7 @@
   "https://www.fantacalcio.it/rigoristi-serie-a",
   "https://github.com/openfootball/football.json"
  ],
- "fetchedAt": "2026-12-20",
+ "fetchedAt": "2026-12-21",
  "teams": [
   {
    "code": "ATA",
@@ -81,8 +81,8 @@
    "name": "Frosinone",
    "rigori": [
     "Calò",
-    "Schmid",
-    "Bobcek"
+    "Raimondo",
+    "Schmid"
    ],
    "piazzati": [
     "Calò",
@@ -249,12 +249,12 @@
    "name": "Torino",
    "rigori": [
     "Vlasic",
-    "Simeone",
-    "Mandragora"
+    "Mandragora",
+    "Simeone"
    ],
    "piazzati": [
-    "Vlasic",
     "Mandragora",
+    "Vlasic",
     "Gineitis"
    ]
   },

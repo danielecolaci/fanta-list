@@ -73,6 +73,8 @@ export interface CupStage {
   teamDates?: Record<string, string[]>;
   /** Probability that a team still in the cup gets to this stage. */
   reach: number;
+  /** Per-team probability, when some teams are already through and others are not. */
+  teamReach?: Record<string, number>;
   note?: string;
 }
 
