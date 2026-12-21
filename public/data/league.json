@@ -4,7 +4,7 @@
     "competition": "Campionato Frizzantino Strafiziante",
     "budget": 500,
     "myTeamId": "beermingham",
-    "updatedAt": "2026-12-20"
+    "updatedAt": "2026-12-21"
   },
   "teams": [
     {
@@ -3054,27 +3054,52 @@
         {
           "home": "beermingham",
           "away": "peggy-team",
-          "result": null
+          "result": {
+            "homeGoals": 4,
+            "awayGoals": 0,
+            "homeScore": 78.0,
+            "awayScore": 61.0
+          }
         },
         {
           "home": "fanta-lallo-22",
           "away": "i-ragazzi-occhi-cielo",
-          "result": null
+          "result": {
+            "homeGoals": 0,
+            "awayGoals": 2,
+            "homeScore": 65.0,
+            "awayScore": 73.5
+          }
         },
         {
           "home": "yaya-perce",
           "away": "ac-athletic-ma-non-troppo",
-          "result": null
+          "result": {
+            "homeGoals": 3,
+            "awayGoals": 1,
+            "homeScore": 76.5,
+            "awayScore": 68.5
+          }
         },
         {
           "home": "ac-denti-nikooo",
           "away": "fc-better-call-frank",
-          "result": null
+          "result": {
+            "homeGoals": 1,
+            "awayGoals": 4,
+            "homeScore": 68.0,
+            "awayScore": 78.5
+          }
         },
         {
           "home": "hellas-madonna",
           "away": "gooolbrillantino",
-          "result": null
+          "result": {
+            "homeGoals": 4,
+            "awayGoals": 3,
+            "homeScore": 81.0,
+            "awayScore": 77.5
+          }
         }
       ]
     },

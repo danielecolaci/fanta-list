@@ -29,10 +29,10 @@ export const BONUS = {
 export const MODEL = {
   /** Prior matches of weight for vote probability, per-vote rates and average vote. */
   kVotes: 4,
-  kRates: 5,
+  kRates: 8,
   /** Red cards are rare: one in 15 matches says little. */
   kReds: 30,
-  kVote: 4,
+  kVote: 6,
   /** Matches of weight for team attack and defence ratings. */
   kTeam: 8,
   /** Penalty conversion rate in Serie A. */
@@ -52,14 +52,47 @@ export const MODEL = {
   comebackFactor: 0.5,
 } as const;
 
+/**
+ * What a player of this role and this market value usually does, per match with a vote.
+ * Calibrated on Serie A 2026-27 by FVM percentile within the role (FVM reflects past
+ * seasons too): a top player is expected to bring bonuses even in a bad patch.
+ */
+const PEDIGREE_PCT = [0.25, 0.625, 0.825, 0.935, 0.985] as const;
 const ROLE_PRIOR: Record<
   FieldRole,
-  { vote: number; goals: number; assists: number; yellows: number }
+  { vote: readonly number[]; goals: readonly number[]; assists: readonly number[]; yellows: number }
 > = {
-  D: { vote: 5.95, goals: 0.04, assists: 0.05, yellows: 0.22 },
-  C: { vote: 5.95, goals: 0.08, assists: 0.1, yellows: 0.2 },
-  A: { vote: 5.9, goals: 0.25, assists: 0.08, yellows: 0.1 },
+  D: {
+    vote: [5.75, 5.8, 5.92, 6.05, 6.25],
+    goals: [0.015, 0.029, 0.056, 0.067, 0.1],
+    assists: [0.03, 0.045, 0.073, 0.12, 0.2],
+    yellows: 0.22,
+  },
+  C: {
+    vote: [5.8, 5.92, 6.05, 6.25, 6.35],
+    goals: [0.046, 0.083, 0.114, 0.25, 0.38],
+    assists: [0.048, 0.084, 0.13, 0.14, 0.19],
+    yellows: 0.2,
+  },
+  A: {
+    vote: [5.75, 5.95, 6.05, 6.4, 6.55],
+    goals: [0.07, 0.155, 0.3, 0.55, 0.75],
+    assists: [0.042, 0.09, 0.1, 0.15, 0.2],
+    yellows: 0.1,
+  },
 };
+
+/** Linear interpolation of a pedigree table at a percentile. */
+export function pedigree(table: readonly number[], pct: number): number {
+  if (pct <= PEDIGREE_PCT[0]) return table[0];
+  for (let i = 1; i < PEDIGREE_PCT.length; i++) {
+    if (pct <= PEDIGREE_PCT[i]) {
+      const t = (pct - PEDIGREE_PCT[i - 1]) / (PEDIGREE_PCT[i] - PEDIGREE_PCT[i - 1]);
+      return table[i - 1] + t * (table[i] - table[i - 1]);
+    }
+  }
+  return table[table.length - 1];
+}
 
 export interface ModelInput {
   listone: readonly Player[];
@@ -151,6 +184,8 @@ export interface ModelContext {
   ratings: Map<string, TeamRating>;
   statsById: Map<string, StatLine>;
   quotationPct: Map<string, number>;
+  /** Percentile of the FVM within the role: the player's pedigree. */
+  fvmPct: Map<string, number>;
 }
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -202,17 +237,23 @@ export function createContext(input: ModelInput): ModelContext {
   for (const line of input.stats.players) if (line.id) statsById.set(line.id, line);
 
   // Percentile of each player's quotation within his role: the market's view of him.
-  const quotationPct = new Map<string, number>();
+  const quotationPct = percentiles(input.listone, (p) => p.quotation.value);
+  const fvmPct = percentiles(input.listone, (p) => p.fvm.value);
+  return { input, ratings: teamRatings(input.stats), statsById, quotationPct, fvmPct };
+}
+
+function percentiles(listone: readonly Player[], key: (p: Player) => number): Map<string, number> {
+  const result = new Map<string, number>();
   for (const role of FIELD_ROLES) {
-    const players = input.listone.filter((p) => p.macroRole === role);
-    const sorted = players.map((p) => p.quotation.value).sort((a, b) => a - b);
+    const players = listone.filter((p) => p.macroRole === role);
+    const sorted = players.map(key).sort((a, b) => a - b);
     for (const player of players) {
-      const below = sorted.filter((q) => q < player.quotation.value).length;
-      const equal = sorted.filter((q) => q === player.quotation.value).length;
-      quotationPct.set(player.id, (below + equal / 2) / sorted.length);
+      const below = sorted.filter((q) => q < key(player)).length;
+      const equal = sorted.filter((q) => q === key(player)).length;
+      result.set(player.id, (below + equal / 2) / sorted.length);
     }
   }
-  return { input, ratings: teamRatings(input.stats), statsById, quotationPct };
+  return result;
 }
 
 /** Share of a Serie A match's votes the team's players lose to cup turnover (0 to 1). */
@@ -271,22 +312,27 @@ export function projectPlayer(
   const games = input.stats.teamGames[team] ?? 0;
   const pct = context.quotationPct.get(player.id) ?? 0.5;
   const prior = ROLE_PRIOR[role];
+  const fvmPct = context.fvmPct.get(player.id) ?? 0.5;
 
   // Vote probability: share of the team's matches with a vote, shrunk to a prior set by price.
   const pPrior = 0.25 + 0.6 * pct;
   const pBase = clamp(shrink(pv, games, pPrior, MODEL.kVotes), 0, 0.97);
 
   // Per-vote rates.
-  const scale = 0.5 + pct;
   const penaltyGoals = stat?.rigS ?? 0;
-  const goalsRate = shrink((stat?.gol ?? 0) - penaltyGoals, pv, prior.goals * scale, MODEL.kRates);
+  const goalsRate = shrink(
+    (stat?.gol ?? 0) - penaltyGoals,
+    pv,
+    pedigree(prior.goals, fvmPct),
+    MODEL.kRates,
+  );
   const setPieceRank = takerRank(serieATeam.piazzati, player);
   const assistsRate =
-    shrink(stat?.ass ?? 0, pv, prior.assists * scale, MODEL.kRates) +
+    shrink(stat?.ass ?? 0, pv, pedigree(prior.assists, fvmPct), MODEL.kRates) +
     (setPieceRank === null ? 0 : MODEL.setPieceAssist[setPieceRank] * 0.5);
   const yellowsRate = shrink(stat?.amm ?? 0, pv, prior.yellows, MODEL.kRates);
   const redsRate = shrink(stat?.esp ?? 0, pv, 0.01, MODEL.kReds);
-  const vote = shrink((stat?.mv ?? 0) * pv, pv, prior.vote + 0.2 * (pct - 0.5), MODEL.kVote);
+  const vote = shrink((stat?.mv ?? 0) * pv, pv, pedigree(prior.vote, fvmPct), MODEL.kVote);
 
   // Penalties: the team's rate × the player's share × net value of a kick.
   const penaltyRank = takerRank(serieATeam.rigori, player);
@@ -409,10 +455,10 @@ export function projectPlayer(
     pAvg: fixtures.length ? expectedVotes / fixtures.length : 0,
     parts,
     xfv: expectedVotes ? points / expectedVotes : parts.vote + parts.goals + parts.assists,
-    expectedVotes,
-    expectedBans,
-    points,
-    value,
+    expectedVotes: expectedVotes,
+    expectedBans: expectedBans,
+    points: points,
+    value: value,
     penaltyRank,
     setPieceRank,
     injury,

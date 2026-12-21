@@ -82,7 +82,8 @@ Usa AskUserQuestion, al massimo 4 domande per volta, e solo per quello che non s
 2. **Data dell'asta**: è fissata? Se sì, mettila in `auctionDate` e assicurati che sia anche in `auctionDateOptions`.
 3. **Rose e crediti**: qualcuno ha già svincolato, o è stato rimborsato per un giocatore andato all'estero? Se sì, aggiorna `public/data/league.json`: rosa e `credits`, con V.acq + crediti = 500.
 4. **Risultati della lega**: ci sono giornate giocate da aggiungere in `league.json`?
-5. **Altro che solo l'utente sa**: per esempio voci di mercato su chi vuole cosa, o giocatori che l'utente vuole seguire.
+5. **Le nostre scelte**: chi svincoliamo di sicuro e chi non svincoliamo mai? Aggiorna `ourChoices.release` e `ourChoices.keep` in `asta.json` (id del listone) e la data in `ourChoices.note`.
+6. **Altro che solo l'utente sa**: per esempio voci di mercato su chi vuole cosa, o giocatori che l'utente vuole seguire.
 
 Se l'utente non sa rispondere, lascia il valore com'è e vai avanti.
 

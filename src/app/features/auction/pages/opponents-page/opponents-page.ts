@@ -137,18 +137,13 @@ export class OpponentsPage {
       '',
       `🛡️ ${t.team.name} (${t.position}°, ${t.credits} cr)`,
       ...t.profile,
-      t.releases.length
-        ? `Svincoli: ${t.releases
-            .slice(0, 6)
-            .map((r) => `${r.projection.player.name} ${this.pct(r.p)}`)
-            .join(', ')}`
-        : 'Svincoli: nessuno probabile',
-      t.targets.length
-        ? `Acquisti: ${t.targets
-            .slice(0, 6)
-            .map((x) => `${x.projection.player.name} ${this.pct(x.p)} ~${Math.round(x.price)} cr`)
-            .join(', ')}`
-        : '',
+      `Scenario più probabile (${this.pct(t.scenario.share)} delle simulazioni)`,
+      `Svincola: ${t.scenario.releases.map((r) => r.projection.player.name).join(', ') || 'nessuno'}`,
+      `Compra: ${
+        t.scenario.buys
+          .map((x) => `${x.projection.player.name} ~${Math.round(x.price)} cr`)
+          .join(', ') || 'nessuno'
+      }`,
     ]);
     return {
       filename: `previsione-avversari-${this.auctionDate()}`,
@@ -220,6 +215,12 @@ export class OpponentsPage {
   originText(p: PlayerForecast): string {
     if (!p.owner) return 'Libero';
     return `Svincolo ${this.teamShort(p.owner)} (${this.pct(p.pAvailable)})`;
+  }
+
+  /** Releases outside the most likely scenario that still have a fair chance. */
+  otherReleases(t: TeamForecast): TeamForecast['releases'] {
+    const inScenario = new Set(t.scenario.releases.map((r) => r.projection.player.id));
+    return t.releases.filter((r) => !inScenario.has(r.projection.player.id) && r.p >= 0.15);
   }
 
   pct(value: number): string {

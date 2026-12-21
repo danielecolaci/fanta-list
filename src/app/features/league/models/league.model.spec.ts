@@ -34,7 +34,7 @@ describe('league model', () => {
     expect(league.teams.length).toBe(10);
     expect(league.teams.every((team) => team.roster.length === 28)).toBeTrue();
     expect(league.rounds.length).toBe(35);
-    expect(league.rounds.filter(isPlayed).length).toBe(12);
+    expect(league.rounds.filter(isPlayed).length).toBe(13);
     expect(league.rounds.every((round) => round.serieARound === round.round + 3)).toBeTrue();
   });
 
@@ -64,20 +64,20 @@ describe('league model', () => {
       row.totalScore,
     ]);
     expect(rows).toEqual([
-      ['RAG', 26, 890],
-      ['LAL', 26, 890],
-      ['ATH', 23, 886],
-      ['HEL', 20, 855.5],
-      ['YAY', 17, 822],
-      ['GOO', 15, 879.5],
-      ['FRA', 12, 813],
-      ['DEN', 11, 820.5],
-      ['BEE', 9, 809.5],
-      ['PEG', 8, 817],
+      ['RAG', 29, 963.5],
+      ['LAL', 26, 955],
+      ['ATH', 23, 954.5],
+      ['HEL', 23, 936.5],
+      ['YAY', 20, 898.5],
+      ['GOO', 15, 957],
+      ['FRA', 15, 891.5],
+      ['BEE', 12, 887.5],
+      ['DEN', 11, 888.5],
+      ['PEG', 8, 878],
     ]);
     const bee = computeStandings(league).find((row) => row.team.id === 'beermingham')!;
     expect([bee.won, bee.drawn, bee.lost, bee.goalsFor, bee.goalsAgainst]).toEqual([
-      2, 3, 7, 13, 25,
+      3, 3, 7, 17, 25,
     ]);
   });
 
@@ -94,8 +94,8 @@ describe('league model', () => {
       jasmine.objectContaining({ home: true, goalsFor: 2, goalsAgainst: 3, outcome: 'P' }),
     );
     const next = fixtures.find((fixture) => fixture.outcome === null)!;
-    expect(next.round.round).toBe(13);
-    expect(next.opponent.id).toBe('peggy-team');
+    expect(next.round.round).toBe(14);
+    expect(next.opponent.id).toBe('yaya-perce');
     expect(next.home).toBeTrue();
   });
 
@@ -144,8 +144,8 @@ describe('league export', () => {
   it('esporta tutte le rose, la classifica e i calendari', () => {
     expect(allRostersExport(league.teams, league.league).rows.length).toBe(280);
     const standings = standingsExport(computeStandings(league), league.league);
-    expect(exporter.toCsv(standings)).toContain('I Ragazzi Occhi Cielo;12;8;2;2');
-    expect(exporter.toCsv(standings)).toContain('855,5');
+    expect(exporter.toCsv(standings)).toContain('I Ragazzi Occhi Cielo;13;9;2;2');
+    expect(exporter.toCsv(standings)).toContain('936,5');
     const teams = new Map(league.teams.map((team) => [team.id, team]));
     expect(calendarExport(league.rounds, teams, league.league).rows.length).toBe(175);
     const fixtures = fixturesExport(
@@ -154,7 +154,7 @@ describe('league export', () => {
       league.league,
     );
     expect(fixtures.rows.length).toBe(35);
-    expect(fixtures.text).toContain('13ª vs Peggy team: da giocare');
+    expect(fixtures.text).toContain('14ª vs YAYA PERCÉ: da giocare');
   });
 
   it('il CSV protegge separatori e virgolette', () => {

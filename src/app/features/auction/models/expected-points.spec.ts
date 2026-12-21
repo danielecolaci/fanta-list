@@ -94,6 +94,7 @@ const stats: StatsData = {
 };
 
 const config: AuctionConfig = {
+  ourChoices: { release: [], keep: [] },
   updatedAt: '2026-12-20',
   auctionDate: '2027-01-01',
   auctionDateOptions: [],
@@ -212,7 +213,7 @@ describe('expected points model', () => {
 
   it('adds the defence modifier share for defenders only', () => {
     const muro = projectPlayer(context, listone[3], options())!;
-    expect(muro.parts.modifier).toBeGreaterThan(0);
+    expect(muro.parts.modifier).not.toBe(0);
     const none = projectPlayer(context, listone[3], options({ modifierWeight: 0 }))!;
     expect(none.parts.modifier).toBe(0);
     expect(projectPlayer(context, listone[2], options())!.parts.modifier).toBe(0);

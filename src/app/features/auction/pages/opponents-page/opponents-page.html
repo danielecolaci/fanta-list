@@ -187,66 +187,74 @@
             }
           </ul>
 
-          <div class="mt-3 grid gap-3 sm:grid-cols-2">
+          <p class="mt-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            Scenario più probabile ({{ pct(t.scenario.share) }} delle simulazioni): chi esce e chi
+            entra, ruolo per ruolo.
+          </p>
+          <div class="mt-1 grid gap-3 sm:grid-cols-2">
             <section [attr.aria-label]="'Probabili svincoli di ' + t.team.name">
               <h4
                 class="mb-1 text-xs font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400"
               >
-                Probabili svincoli
+                Svincola
               </h4>
-              @if (t.releases.length) {
+              @if (t.scenario.releases.length) {
                 <ul class="space-y-1 text-sm">
-                  @for (r of t.releases.slice(0, 6); track r.projection.player.id) {
-                    <li class="flex items-baseline justify-between gap-2">
-                      <span class="min-w-0">
-                        <span
-                          class="mr-1 inline-flex size-5 items-center justify-center rounded text-[10px] font-black"
-                          [class]="roleBadges[r.projection.role]"
-                          >{{ r.projection.role }}</span
-                        >
-                        <span class="font-semibold">{{ r.projection.player.name }}</span>
-                        <span class="block pl-6 text-xs text-slate-500 dark:text-slate-400"
-                          >{{ r.reason }}{{ r.refund ? ' · +' + r.refund + ' cr' : '' }}</span
-                        >
-                      </span>
-                      <span class="shrink-0 font-bold tabular-nums">{{ pct(r.p) }}</span>
+                  @for (r of t.scenario.releases; track r.projection.player.id) {
+                    <li>
+                      <span
+                        class="mr-1 inline-flex size-5 items-center justify-center rounded text-[10px] font-black"
+                        [class]="roleBadges[r.projection.role]"
+                        >{{ r.projection.role }}</span
+                      >
+                      <span class="font-semibold">{{ r.projection.player.name }}</span>
+                      <span class="block pl-6 text-xs text-slate-500 dark:text-slate-400"
+                        >{{ r.reason }}{{ r.refund ? ' · +' + r.refund + ' cr' : '' }}</span
+                      >
                     </li>
                   }
                 </ul>
               } @else {
-                <p class="text-sm text-slate-500 dark:text-slate-400">Nessuno probabile.</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Nessuno.</p>
               }
             </section>
             <section [attr.aria-label]="'Probabili acquisti di ' + t.team.name">
               <h4
                 class="mb-1 text-xs font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400"
               >
-                Probabili acquisti
+                Compra
               </h4>
-              @if (t.targets.length) {
+              @if (t.scenario.buys.length) {
                 <ul class="space-y-1 text-sm">
-                  @for (x of t.targets.slice(0, 6); track x.projection.player.id) {
-                    <li class="flex items-baseline justify-between gap-2">
-                      <span class="min-w-0">
-                        <span
-                          class="mr-1 inline-flex size-5 items-center justify-center rounded text-[10px] font-black"
-                          [class]="roleBadges[x.projection.role]"
-                          >{{ x.projection.role }}</span
-                        >
-                        <span class="font-semibold">{{ x.projection.player.name }}</span>
-                        <span class="block pl-6 text-xs text-slate-500 dark:text-slate-400"
-                          >{{ x.projection.player.team }} · circa {{ num(x.price) }} cr</span
-                        >
-                      </span>
-                      <span class="shrink-0 font-bold tabular-nums">{{ pct(x.p) }}</span>
+                  @for (x of t.scenario.buys; track x.projection.player.id) {
+                    <li>
+                      <span
+                        class="mr-1 inline-flex size-5 items-center justify-center rounded text-[10px] font-black"
+                        [class]="roleBadges[x.projection.role]"
+                        >{{ x.projection.role }}</span
+                      >
+                      <span class="font-semibold">{{ x.projection.player.name }}</span>
+                      <span class="block pl-6 text-xs text-slate-500 dark:text-slate-400"
+                        >{{ x.projection.player.team }} · circa {{ num(x.price) }} cr</span
+                      >
                     </li>
                   }
                 </ul>
               } @else {
-                <p class="text-sm text-slate-500 dark:text-slate-400">Nessuno in particolare.</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Nessuno.</p>
               }
             </section>
           </div>
+          @if (otherReleases(t); as others) {
+            @if (others.length) {
+              <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                Altri svincoli possibili:
+                @for (r of others; track r.projection.player.id; let last = $last) {
+                  {{ r.projection.player.name }} {{ pct(r.p) }}{{ last ? '' : ',' }}
+                }
+              </p>
+            }
+          }
         </article>
       }
     </div>

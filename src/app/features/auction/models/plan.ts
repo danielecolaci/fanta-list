@@ -26,7 +26,7 @@ export const PLAN = {
   /** Minimum odds a player of another team is released to count on him. */
   minAvailable: 0.8,
   /** A release must gain at least this many points: releasing is certain, buying is not. */
-  minReleaseGain: 2,
+  minReleaseGain: 4,
   /**
    * Bought players count a bit less than the ones we keep: we may not get them, and a
    * projection is less reliable than a player we know.
@@ -76,8 +76,22 @@ export interface BuyPlan {
 
 export interface Release {
   owned: OwnedForPlan;
-  /** Team value gained by this release, given the ones before it. */
+  /** Team value gained by this release, given the ones before it (0 if we decided it). */
   gain: number;
+  /** True if we decided it, false if the plan suggests it. */
+  decided: boolean;
+}
+
+/** What we decided and what happened at the auction so far. */
+export interface PlanChoices {
+  /** Our players we release for sure. */
+  release?: ReadonlySet<string>;
+  /** Our players we never release. */
+  keep?: ReadonlySet<string>;
+  /** Players we bought, with the price. */
+  bought?: readonly { candidate: PlanCandidate; price: number }[];
+  /** Players others bought. */
+  gone?: ReadonlySet<string>;
 }
 
 export interface AuctionPlan {
@@ -272,7 +286,11 @@ export function bestBuys(state: BuyState, options: BuyOptions = {}): BuyPlan | n
   return { value: bestValue, budget, spent, picks, buys, fillers };
 }
 
-function stateFor(input: PlanInput, released: ReadonlySet<string>): BuyState {
+function stateFor(
+  input: PlanInput,
+  released: ReadonlySet<string>,
+  choices: PlanChoices = {},
+): BuyState {
   const kept = { D: [], C: [], A: [] } as Record<
     FieldRole,
     { projection: PlayerProjection; price: number }[]
@@ -282,7 +300,18 @@ function stateFor(input: PlanInput, released: ReadonlySet<string>): BuyState {
     if (released.has(owned.projection.player.id)) budget += owned.refund;
     else kept[owned.projection.role].push({ projection: owned.projection, price: 0 });
   }
-  return { budget, kept, candidates: input.candidates, filler: fillerValues(input.candidates) };
+  const taken = new Set(choices.gone ?? []);
+  for (const { candidate, price } of choices.bought ?? []) {
+    budget -= price;
+    taken.add(candidate.projection.player.id);
+    kept[candidate.projection.role].push({ projection: candidate.projection, price: 0 });
+  }
+  return {
+    budget,
+    kept,
+    candidates: input.candidates.filter((c) => !taken.has(c.projection.player.id)),
+    filler: fillerValues(input.candidates),
+  };
 }
 
 /** A 1-credit player nobody wants: worse than every candidate, and never above replacement. */
@@ -297,22 +326,33 @@ export function fillerValues(candidates: readonly PlanCandidate[]): Record<Field
   return result;
 }
 
-/** Releases chosen greedily, then the best purchases. */
-export function planAuction(input: PlanInput, allowReleases = true): AuctionPlan | null {
-  const released = new Set<string>();
-  const releases: Release[] = [];
-  const base = bestBuys(stateFor(input, released));
-  if (!base) return null;
-  let current = base;
-  while (allowReleases && releases.length < PLAN.maxReleases) {
+/**
+ * Our releases (the ones we decided, then the ones the plan suggests, one at a time while
+ * each gains enough) and the best purchases.
+ */
+export function planAuction(
+  input: PlanInput,
+  choices: PlanChoices = {},
+  allowReleases = true,
+): AuctionPlan | null {
+  const decided = input.owned.filter((o) => choices.release?.has(o.projection.player.id));
+  const released = new Set(decided.map((o) => o.projection.player.id));
+  const releases: Release[] = decided.map((owned) => ({ owned, gain: 0, decided: true }));
+  const base = bestBuys(stateFor(input, new Set(), choices));
+  let current = bestBuys(stateFor(input, released, choices));
+  if (!current) return null;
+  const open = input.owned.filter(
+    (o) => !released.has(o.projection.player.id) && !choices.keep?.has(o.projection.player.id),
+  );
+  while (allowReleases && releases.length - decided.length < PLAN.maxReleases) {
     let bestGain = PLAN.minReleaseGain;
     let bestOwned: OwnedForPlan | null = null;
     let bestPlan: BuyPlan | null = null;
-    for (const owned of input.owned) {
+    for (const owned of open) {
       const id = owned.projection.player.id;
       if (released.has(id)) continue;
       released.add(id);
-      const plan = bestBuys(stateFor(input, released));
+      const plan = bestBuys(stateFor(input, released, choices));
       released.delete(id);
       if (plan && plan.value - current.value > bestGain) {
         bestGain = plan.value - current.value;
@@ -322,15 +362,37 @@ export function planAuction(input: PlanInput, allowReleases = true): AuctionPlan
     }
     if (!bestOwned || !bestPlan) break;
     released.add(bestOwned.projection.player.id);
-    releases.push({ owned: bestOwned, gain: bestGain });
+    releases.push({ owned: bestOwned, gain: bestGain, decided: false });
     current = bestPlan;
   }
-  return { baseValue: base.value, releases, buy: current };
+  return { baseValue: base?.value ?? current.value, releases, buy: current };
 }
 
-/** The buy-only state of a plan: releases done, everything else open. */
-export function buyStateOf(input: PlanInput, releasedIds: ReadonlySet<string>): BuyState {
-  return stateFor(input, releasedIds);
+/** The buy-only state of a plan: releases done, purchases so far counted. */
+export function buyStateOf(
+  input: PlanInput,
+  releasedIds: ReadonlySet<string>,
+  choices: PlanChoices = {},
+): BuyState {
+  return stateFor(input, releasedIds, choices);
+}
+
+/** The state with one more candidate (a player outside the usual list, just called). */
+export function withCandidate(state: BuyState, candidate: PlanCandidate): BuyState {
+  const id = candidate.projection.player.id;
+  if (state.candidates.some((c) => c.projection.player.id === id)) return state;
+  return { ...state, candidates: [...state.candidates, candidate] };
+}
+
+/**
+ * Points gained by buying him at this price instead of doing without him: worth calling
+ * him ourselves when it is clearly positive at the price we expect to pay.
+ */
+export function gainAt(state: BuyState, id: string, price: number): number {
+  const without = bestBuys(state, { exclude: new Set([id]) });
+  const withHim = bestBuys(state, { force: { id, price } });
+  if (!withHim) return -Infinity;
+  return withHim.value - (without?.value ?? NEG);
 }
 
 export interface BidAdvice {

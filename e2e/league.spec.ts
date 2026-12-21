@@ -10,7 +10,7 @@ test('la home mostra Beermingham, la prossima partita e la classifica', async ({
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'BEERMINGHAM', level: 2 })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Prossima partita' })).toBeVisible();
-  await expect(page.getByText('13ª giornata · 16ª Serie A')).toBeVisible();
+  await expect(page.getByText('14ª giornata · 17ª Serie A')).toBeVisible();
   await expect(page.getByRole('link', { name: /Home/ }).filter({ visible: true })).toHaveAttribute(
     'aria-current',
     'page',
@@ -24,7 +24,7 @@ test('la navigazione porta a tutte le sezioni', async ({ page }) => {
     ['Squadre', /\/squadre$/, 'Squadre e rose'],
     ['Calendario', /\/calendario$/, 'Calendario'],
     ['Classifica', /\/classifica$/, 'Classifica'],
-    ['Asta', /\/asta\/modello$/, 'Modello punti attesi'],
+    ['Asta', /\/asta\/modello$/, 'Giocatori e punti attesi'],
   ];
   for (const [label, url, heading] of sections) {
     const link = (await nav(page)).getByRole('link', { name: label });
@@ -70,16 +70,16 @@ test('calendario filtrabile per squadra e stato', async ({ page }) => {
   await page.getByText('Giocate', { exact: true }).click();
   await expect(page).toHaveURL(/squadra=beermingham/);
   await expect(page).toHaveURL(/stato=giocate/);
-  await expect(page.locator('section[id^="giornata-"]')).toHaveCount(12);
-  await expect(page.locator('app-match-row')).toHaveCount(12);
+  await expect(page.locator('section[id^="giornata-"]')).toHaveCount(13);
+  await expect(page.locator('app-match-row')).toHaveCount(13);
 });
 
-test('classifica con Beermingham nona e storico per giornata', async ({ page }) => {
+test('classifica con Beermingham ottava e storico per giornata', async ({ page }) => {
   await page.goto('/classifica');
   const rows = page.locator('tbody tr');
   await expect(rows).toHaveCount(10);
   await expect(rows.nth(0)).toContainText('I Ragazzi Occhi Cielo');
-  await expect(rows.nth(8)).toContainText('BEERMINGHAM');
+  await expect(rows.nth(7)).toContainText('BEERMINGHAM');
   await page.getByLabel('Classifica dopo la giornata').selectOption('1');
   await expect(page).toHaveURL(/giornata=1/);
   await expect(page.getByText('Dopo la 1ª giornata.', { exact: false })).toBeVisible();
@@ -98,7 +98,6 @@ for (const width of [390, 1280]) {
       '/asta/modello',
       '/asta/avversari',
       '/asta/piano',
-      '/asta/scheda',
     ];
     for (const path of paths) {
       await page.goto(path);
@@ -123,6 +122,19 @@ test('il modello dei punti attesi filtra, ordina e spiega ogni giocatore', async
     'Attaccanti',
   ]);
 
+  // Free players by default.
+  await expect(page.getByRole('combobox', { name: 'Proprietario' })).toHaveValue('liberi');
+  await expect(table.getByRole('rowheader', { name: /Zaccagni/ })).toHaveCount(0);
+  // Every column sorts, the same one again flips the order.
+  await table.getByRole('button', { name: 'FV' }).click();
+  await expect(page).toHaveURL(/ordine=fv/);
+  await expect(table.getByRole('columnheader', { name: /FV/ })).toHaveAttribute(
+    'aria-sort',
+    'descending',
+  );
+  await table.getByRole('button', { name: 'FV' }).click();
+  await expect(page).toHaveURL(/verso=asc/);
+
   await page.getByRole('combobox', { name: 'Proprietario' }).selectOption('noi');
   await expect(page).toHaveURL(/chi=noi/);
   await expect(table.getByRole('rowheader', { name: /Zaccagni/ })).toBeVisible();
@@ -146,6 +158,14 @@ test('il modello dei punti attesi filtra, ordina e spiega ogni giocatore', async
   ).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Fantavoto atteso quando gioca' })).toBeVisible();
 
+  // Compare him with one of ours.
+  await page.getByRole('button', { name: 'Confronta Noslin con un mio giocatore' }).click();
+  await expect(page).toHaveURL(/vs=A-noslin-lazio/);
+  await page.getByRole('combobox', { name: 'Mio giocatore' }).selectOption('A-kolo-muani-juventus');
+  const comparison = page.getByRole('table', { name: /Confronto tra Kolo Muani e Noslin/ });
+  await expect(comparison.getByRole('rowheader', { name: 'Valore' })).toBeVisible();
+  await expect(page.getByText(/Noslin rende circa .* punti in più di Kolo Muani/)).toBeVisible();
+
   // The settings change the projection and survive a reload.
   await page.getByRole('combobox', { name: "Data dell'asta" }).selectOption('2027-02-28');
   await expect(page.getByText(/giornate di lega dalla 23ª alla 35ª/)).toBeVisible();
@@ -167,10 +187,11 @@ test('la previsione degli avversari mostra svincoli, acquisti e prezzi', async (
   const cards = page.getByRole('article');
   await expect(cards).toHaveCount(10);
   await expect(cards.last().getByRole('heading', { name: 'BEERMINGHAM' })).toBeVisible();
-  // Colombo is out for the season: Beermingham almost surely releases him.
-  await expect(
-    page.getByRole('region', { name: 'Probabili svincoli di BEERMINGHAM' }).getByText('Colombo'),
-  ).toBeVisible();
+  // Releases and purchases match: as many players in as out.
+  const out = page.getByRole('region', { name: 'Probabili svincoli di BEERMINGHAM' });
+  const into = page.getByRole('region', { name: 'Probabili acquisti di BEERMINGHAM' });
+  await expect(out.getByRole('listitem').first()).toBeVisible();
+  expect(await into.getByRole('listitem').count()).toBe(await out.getByRole('listitem').count());
 
   const prices = page.getByRole('table', { name: /Prezzi previsti/ });
   await expect(prices.getByRole('rowheader', { name: /Noslin/ })).toBeVisible();
@@ -179,46 +200,42 @@ test('la previsione degli avversari mostra svincoli, acquisti e prezzi', async (
   await expect(page.getByText(/regola del rimborso non è ancora nota/)).toBeVisible();
   await page.getByRole('combobox', { name: 'Rimborso agli svincoli' }).selectOption('nessuno');
   await expect(page).toHaveURL(/rimborso=nessuno/);
-  await expect(
-    page
-      .getByRole('region', { name: 'Probabili svincoli di Fc Better Call Frank' })
-      .getByText('Nessuno probabile.'),
-  ).toBeVisible();
+  await expect(cards).toHaveCount(10);
 });
 
-test('il piano propone svincoli e obiettivi e dipende dal rimborso', async ({ page }) => {
-  await page.goto('/asta/piano');
-  await expect(page.getByRole('heading', { level: 1, name: 'Il nostro piano' })).toBeVisible();
-  const targets = page.getByRole('table', { name: /Giocatori da comprare/ });
-  await expect(targets.getByRole('row').nth(1)).toBeVisible();
-  await expect(page.getByText(/Il rimborso non è ancora noto/)).toBeVisible();
-
-  await page.getByRole('combobox', { name: 'Rimborso agli svincoli' }).selectOption('nessuno');
-  await expect(page).toHaveURL(/rimborso=nessuno/);
-  await expect(targets.getByRole('row').nth(1)).toBeVisible();
-});
-
-test('la scheda live ricalcola il piano a ogni acquisto e lo ricorda', async ({ page }) => {
+test('il piano parte dalle nostre scelte e si ricalcola a ogni acquisto', async ({ page }) => {
   await page.goto('/asta/scheda');
-  await page.evaluate(() => localStorage.removeItem('fantalist-asta-live-v1'));
+  await expect(page).toHaveURL(/\/asta\/piano/);
+  await page.evaluate(() => localStorage.removeItem('fantalist-asta-piano-v1'));
   await page.reload();
-  await expect(page.getByRole('heading', { level: 1, name: 'Scheda live' })).toBeVisible();
-  const left = page.getByText('Crediti rimasti').locator('xpath=..').locator('dd').first();
-  const before = Number(await left.textContent());
+  await expect(page.getByRole('heading', { level: 1, name: 'Il nostro piano' })).toBeVisible();
 
+  // Our decisions: sure releases and players we keep.
+  await expect(page.getByRole('combobox', { name: 'Scelta per Colombo' })).toHaveValue('release');
+  await expect(page.getByRole('combobox', { name: 'Scelta per Orsolini' })).toHaveValue('keep');
+  await expect(page.getByRole('combobox', { name: 'Scelta per Kolo Muani' })).toHaveValue('keep');
+  await expect(page.getByRole('list', { name: 'Obiettivi: Attaccanti' })).toBeVisible();
+
+  const credits = page.getByTestId('plan-credits');
+  const before = Number(await credits.textContent());
   await page.getByRole('searchbox', { name: 'Cerca un giocatore' }).fill('noslin');
   await page
     .getByRole('button', { name: /Noslin/ })
     .first()
     .click();
-  await expect(page.getByTestId('live-advice')).toBeVisible();
+  await expect(page.getByTestId('plan-advice')).toBeVisible();
   await page.getByRole('spinbutton', { name: 'Prezzo pagato' }).fill('10');
   await page.getByRole('button', { name: 'Preso da noi' }).click();
-  await expect(left).toHaveText(String(before - 10));
+  await expect(credits).toHaveText(String(before - 10));
   await expect(page.getByText(/Noslin a 10/)).toBeVisible();
 
   await page.reload();
   await expect(page.getByText(/Noslin a 10/)).toBeVisible();
   await page.getByRole('button', { name: 'Annulla acquisto di Noslin' }).click();
-  await expect(left).toHaveText(String(before));
+  await expect(credits).toHaveText(String(before));
+
+  // Keeping a player changes the plan, and the choice is remembered.
+  await page.getByRole('combobox', { name: 'Scelta per Scamacca' }).selectOption('keep');
+  await page.reload();
+  await expect(page.getByRole('combobox', { name: 'Scelta per Scamacca' })).toHaveValue('keep');
 });

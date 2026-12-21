@@ -96,6 +96,8 @@ export interface AuctionConfig {
   releaseRefundNote: string;
   injuries: Injury[];
   cups: Cup[];
+  /** Our decisions so far: players we release for sure and players we never release. */
+  ourChoices: { release: string[]; keep: string[] };
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -228,7 +230,15 @@ export function parseAuctionConfig(data: unknown): AuctionConfig {
     releaseRefundNote: String(data['releaseRefundNote'] ?? ''),
     injuries: data['injuries'] as Injury[],
     cups: data['cups'] as Cup[],
+    ourChoices: {
+      release: idList(isRecord(data['ourChoices']) ? data['ourChoices']['release'] : null),
+      keep: idList(isRecord(data['ourChoices']) ? data['ourChoices']['keep'] : null),
+    },
   };
+}
+
+function idList(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((id): id is string => typeof id === 'string') : [];
 }
 
 /** Same folding the data scripts use to match names: no accents, case, spaces or dots. */

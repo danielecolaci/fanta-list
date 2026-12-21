@@ -1,7 +1,7 @@
 <div class="mx-auto max-w-7xl px-3 pb-10 sm:px-6 lg:px-8">
   <app-page-header
     eyebrow="Asta di riparazione"
-    heading="Modello punti attesi"
+    heading="Giocatori e punti attesi"
     [description]="
       'Difensori, centrocampisti e attaccanti (portieri esclusi). Statistiche fantacalcio.it al ' +
       longDate(auction.context()?.input?.stats?.fetchedAt ?? '') +
@@ -68,7 +68,7 @@
         <select
           id="model-owner"
           #ownerSelect
-          (change)="setParam('chi', ownerSelect.value === 'tutti' ? null : ownerSelect.value)"
+          (change)="setParam('chi', ownerSelect.value === 'liberi' ? null : ownerSelect.value)"
           class="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950"
         >
           @for (f of ownerFilters; track f.value) {
@@ -102,7 +102,12 @@
         <select
           id="model-sort"
           #sortSelect
-          (change)="setParam('ordine', sortSelect.value === 'valore' ? null : sortSelect.value)"
+          (change)="
+            setParams({
+              ordine: sortSelect.value === 'valore' ? null : sortSelect.value,
+              verso: null,
+            })
+          "
           class="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950"
         >
           @for (s of sorts; track s.value) {
@@ -127,6 +132,184 @@
       </div>
     </section>
 
+    <section
+      aria-labelledby="compare-heading"
+      class="mb-4 rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900 print:hidden"
+    >
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h2 id="compare-heading" class="font-extrabold">Confronta con un mio giocatore</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Chi rende di più da qui a fine campionato: serve a decidere chi svincolare per chi.
+          </p>
+        </div>
+        @if (other()) {
+          <button
+            type="button"
+            (click)="closeCompare()"
+            class="min-h-10 shrink-0 rounded-lg px-3 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            Chiudi
+          </button>
+        }
+      </div>
+      <div class="mt-3 grid gap-3 sm:grid-cols-2">
+        <div>
+          <label
+            for="compare-mine"
+            class="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400"
+            >Mio giocatore</label
+          >
+          <select
+            id="compare-mine"
+            #mineSelect
+            (change)="setParam('mio', mineSelect.value)"
+            class="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950"
+          >
+            @for (r of roles; track r) {
+              <optgroup [label]="roleLabels[r]">
+                @for (m of myPlayers(); track m.player.id) {
+                  @if (m.role === r) {
+                    <option [value]="m.player.id" [selected]="mine()?.player?.id === m.player.id">
+                      {{ m.player.name }} ({{ num(m.value, 1) }})
+                    </option>
+                  }
+                }
+              </optgroup>
+            }
+          </select>
+        </div>
+        <div class="relative">
+          <label
+            for="compare-search"
+            class="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400"
+            >Altro giocatore</label
+          >
+          <input
+            id="compare-search"
+            type="search"
+            autocomplete="off"
+            [placeholder]="other()?.player?.name ?? 'Cerca chiunque'"
+            [value]="compareQuery()"
+            (input)="compareQuery.set($any($event.target).value)"
+            class="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950"
+          />
+          @if (compareResults().length) {
+            <ul
+              aria-label="Giocatori da confrontare"
+              class="absolute inset-x-0 top-full z-10 mt-1 divide-y divide-slate-100 rounded-lg border border-slate-200 bg-white shadow-lg dark:divide-slate-800 dark:border-slate-700 dark:bg-slate-900"
+            >
+              @for (c of compareResults(); track c.player.id) {
+                <li>
+                  <button
+                    type="button"
+                    (click)="compareWith(c.player.id)"
+                    class="flex min-h-10 w-full items-center gap-2 px-3 text-left text-sm hover:bg-slate-50 dark:hover:bg-slate-800"
+                  >
+                    <span
+                      class="inline-flex size-5 shrink-0 items-center justify-center rounded text-[10px] font-black"
+                      [class]="roleBadges[c.role]"
+                      >{{ c.role }}</span
+                    >
+                    <span class="flex-1 truncate font-semibold">{{ c.player.name }}</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">{{
+                      c.player.team
+                    }}</span>
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      </div>
+
+      @if (mine() && other(); as other) {
+        @let m = mine()!;
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full text-sm">
+            <caption class="sr-only">
+              Confronto tra
+              {{
+                m.player.name
+              }}
+              e
+              {{
+                other.player.name
+              }}
+            </caption>
+            <thead>
+              <tr class="text-left">
+                <th scope="col" class="py-1 pr-2"><span class="sr-only">Voce</span></th>
+                <th scope="col" class="px-2 py-1 text-right">
+                  {{ m.player.name }}
+                  <span class="block text-xs font-normal text-slate-500 dark:text-slate-400"
+                    >nostro</span
+                  >
+                </th>
+                <th scope="col" class="py-1 pl-2 text-right">
+                  {{ other.player.name }}
+                  <span class="block text-xs font-normal text-slate-500 dark:text-slate-400">{{
+                    ownerName(auction.owners().get(other.player.id))
+                  }}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 tabular-nums dark:divide-slate-800">
+              @for (row of compareRows; track row.label) {
+                @let a = row.get(m);
+                @let b = row.get(other);
+                <tr>
+                  <th scope="row" class="py-1.5 pr-2 text-left font-normal">{{ row.label }}</th>
+                  <td
+                    class="px-2 py-1.5 text-right"
+                    [class]="
+                      a > b + 0.005 ? 'font-black text-emerald-700 dark:text-emerald-400' : ''
+                    "
+                  >
+                    {{ formatCompare(a, row.format) }}
+                  </td>
+                  <td
+                    class="py-1.5 pl-2 text-right"
+                    [class]="
+                      b > a + 0.005 ? 'font-black text-emerald-700 dark:text-emerald-400' : ''
+                    "
+                  >
+                    {{ formatCompare(b, row.format) }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        @if (verdict(); as v) {
+          <p
+            class="mt-3 rounded-lg px-3 py-2 text-sm font-semibold"
+            [class]="
+              v.diff > 1
+                ? 'bg-emerald-50 text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200'
+                : 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-100'
+            "
+            aria-live="polite"
+          >
+            @if (v.ours) {
+              Sono entrambi nostri: {{ (v.diff >= 0 ? other : m).player.name }} rende
+              {{ num(abs(v.diff), 1) }} punti in più.
+            } @else if (v.diff > 1) {
+              {{ other.player.name }} rende circa {{ num(v.diff, 1) }} punti in più di
+              {{ m.player.name }} da qui a fine campionato: conviene il cambio, se il prezzo è
+              giusto.
+            } @else if (v.diff < -1) {
+              Meglio tenere {{ m.player.name }}: rende circa {{ num(-v.diff, 1) }} punti in più.
+            } @else {
+              Si equivalgono (differenza sotto 1 punto): non vale la pena cambiare.
+            }
+          </p>
+        }
+      } @else if (vs() && !other()) {
+        <p class="mt-3 text-sm text-slate-500 dark:text-slate-400">Giocatore non trovato.</p>
+      }
+    </section>
+
     <details
       class="mb-4 rounded-2xl border border-slate-200 bg-white p-4 text-sm dark:border-slate-800 dark:bg-slate-900 print:hidden"
     >
@@ -141,8 +324,9 @@
         </li>
         <li>
           <strong>Fantavoto atteso</strong> quando gioca: media voto + 3 × gol (rigori esclusi) +
-          assist − ½ ammonizioni − espulsioni, ogni tasso avvicinato a una media di ruolo se ha
-          giocato poco. Gol e assist crescono in casa e contro difese che subiscono molto; il voto
+          assist − ½ ammonizioni − espulsioni, ogni tasso avvicinato a quello tipico del suo
+          “pedigree” (ruolo e FVM): chi di solito porta bonus non viene giudicato solo su qualche
+          mese storto. Gol e assist crescono in casa e contro difese che subiscono molto; il voto
           dei difensori scende contro attacchi forti.
         </li>
         <li>
@@ -182,30 +366,113 @@
             <th scope="col" class="hidden w-10 py-3 pl-3 text-right sm:table-cell print:table-cell">
               <abbr title="Posizione nel ruolo per valore">#</abbr>
             </th>
-            <th scope="col" class="px-2 py-3 text-left sm:px-3">Giocatore</th>
+            <th scope="col" class="px-2 py-3 text-left sm:px-3" [attr.aria-sort]="ariaSort('nome')">
+              <button
+                type="button"
+                (click)="sortBy('nome')"
+                title="Ordina per nome"
+                class="inline-flex min-h-8 items-center gap-0.5 uppercase hover:text-slate-900 dark:hover:text-white"
+              >
+                Giocatore<span aria-hidden="true" class="w-2">{{
+                  sort() === 'nome' ? (ascending() ? '↑' : '↓') : ''
+                }}</span>
+              </button>
+            </th>
             <th scope="col" class="hidden px-2 py-3 text-left md:table-cell print:table-cell">
               Proprietario
             </th>
-            <th scope="col" class="hidden px-2 py-3 text-right sm:table-cell print:table-cell">
-              <abbr title="Partite a voto su partite della squadra">Pv</abbr>
-            </th>
-            <th scope="col" class="hidden px-2 py-3 text-right sm:table-cell print:table-cell">
-              <abbr title="Fantamedia della stagione">FM</abbr>
-            </th>
-            <th scope="col" class="px-1 py-3 text-right sm:px-2">
-              <abbr title="Probabilità media di voto nelle giornate restanti">Voto</abbr>
-            </th>
-            <th scope="col" class="px-1 py-3 text-right sm:px-2">
-              <abbr title="Fantavoto atteso quando gioca">FV</abbr>
-            </th>
-            <th scope="col" class="hidden px-2 py-3 text-right lg:table-cell print:table-cell">
-              <abbr title="Punti attesi fino a fine campionato">Punti</abbr>
-            </th>
-            <th scope="col" class="px-1 py-3 text-right sm:px-2">
-              <abbr title="Punti sopra il rimpiazzo fino a fine campionato"
-                ><span class="sm:hidden">Val.</span
-                ><span class="hidden sm:inline">Valore</span></abbr
+            <th
+              scope="col"
+              class="hidden px-2 py-3 text-right sm:table-cell print:table-cell"
+              [attr.aria-sort]="ariaSort('pv')"
+            >
+              <button
+                type="button"
+                (click)="sortBy('pv')"
+                title="Partite a voto su partite della squadra"
+                class="inline-flex min-h-8 items-center gap-0.5 uppercase hover:text-slate-900 dark:hover:text-white flex-row-reverse"
               >
+                Pv<span aria-hidden="true" class="w-2">{{
+                  sort() === 'pv' ? (ascending() ? '↑' : '↓') : ''
+                }}</span>
+              </button>
+            </th>
+            <th
+              scope="col"
+              class="hidden px-2 py-3 text-right sm:table-cell print:table-cell"
+              [attr.aria-sort]="ariaSort('fm')"
+            >
+              <button
+                type="button"
+                (click)="sortBy('fm')"
+                title="Fantamedia della stagione"
+                class="inline-flex min-h-8 items-center gap-0.5 uppercase hover:text-slate-900 dark:hover:text-white flex-row-reverse"
+              >
+                FM<span aria-hidden="true" class="w-2">{{
+                  sort() === 'fm' ? (ascending() ? '↑' : '↓') : ''
+                }}</span>
+              </button>
+            </th>
+            <th
+              scope="col"
+              class="px-1 py-3 text-right sm:px-2"
+              [attr.aria-sort]="ariaSort('voto')"
+            >
+              <button
+                type="button"
+                (click)="sortBy('voto')"
+                title="Probabilità media di voto nelle giornate restanti"
+                class="inline-flex min-h-8 items-center gap-0.5 uppercase hover:text-slate-900 dark:hover:text-white flex-row-reverse"
+              >
+                Voto<span aria-hidden="true" class="w-2">{{
+                  sort() === 'voto' ? (ascending() ? '↑' : '↓') : ''
+                }}</span>
+              </button>
+            </th>
+            <th scope="col" class="px-1 py-3 text-right sm:px-2" [attr.aria-sort]="ariaSort('fv')">
+              <button
+                type="button"
+                (click)="sortBy('fv')"
+                title="Fantavoto atteso quando gioca"
+                class="inline-flex min-h-8 items-center gap-0.5 uppercase hover:text-slate-900 dark:hover:text-white flex-row-reverse"
+              >
+                FV<span aria-hidden="true" class="w-2">{{
+                  sort() === 'fv' ? (ascending() ? '↑' : '↓') : ''
+                }}</span>
+              </button>
+            </th>
+            <th
+              scope="col"
+              class="hidden px-2 py-3 text-right lg:table-cell print:table-cell"
+              [attr.aria-sort]="ariaSort('punti')"
+            >
+              <button
+                type="button"
+                (click)="sortBy('punti')"
+                title="Punti attesi fino a fine campionato"
+                class="inline-flex min-h-8 items-center gap-0.5 uppercase hover:text-slate-900 dark:hover:text-white flex-row-reverse"
+              >
+                Punti<span aria-hidden="true" class="w-2">{{
+                  sort() === 'punti' ? (ascending() ? '↑' : '↓') : ''
+                }}</span>
+              </button>
+            </th>
+            <th
+              scope="col"
+              class="px-1 py-3 text-right sm:px-2"
+              [attr.aria-sort]="ariaSort('valore')"
+            >
+              <button
+                type="button"
+                (click)="sortBy('valore')"
+                title="Punti sopra il rimpiazzo fino a fine campionato"
+                class="inline-flex min-h-8 items-center gap-0.5 uppercase hover:text-slate-900 dark:hover:text-white flex-row-reverse"
+              >
+                <span class="sm:hidden">Val.</span><span class="hidden sm:inline">Valore</span
+                ><span aria-hidden="true" class="w-2">{{
+                  sort() === 'valore' ? (ascending() ? '↑' : '↓') : ''
+                }}</span>
+              </button>
             </th>
             <th scope="col" class="w-9 py-3 pr-1 sm:w-10 sm:pr-3">
               <span class="sr-only">Dettaglio</span>
@@ -370,6 +637,13 @@
                       </dl>
                     </div>
                     <div class="min-w-0 overflow-x-auto">
+                      <button
+                        type="button"
+                        (click)="compareWith(p.player.id)"
+                        class="mb-3 min-h-10 rounded-lg border border-slate-300 px-3 text-sm font-semibold hover:bg-white dark:border-slate-700 dark:hover:bg-slate-900"
+                      >
+                        Confronta {{ p.player.name }} con un mio giocatore
+                      </button>
                       <h2
                         class="mb-2 text-xs font-bold tracking-wide text-slate-500 uppercase dark:text-slate-400"
                       >

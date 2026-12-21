@@ -2,7 +2,7 @@
   <app-page-header
     eyebrow="Asta di riparazione"
     heading="Il nostro piano"
-    description="Chi svincolare, chi puntare e fino a quanto rilanciare, per avere la rosa che fa più punti da qui a fine campionato."
+    description="Scegli chi svincolare, poi durante l'asta segna chi viene preso e a quanto: obiettivi e rilanci si ricalcolano a ogni mossa."
   >
     @if (payload(); as p) {
       <app-export-menu [payload]="p" />
@@ -16,343 +16,559 @@
     [prudenza]="prudenza()"
   />
 
-  @if (plan(); as plan) {
-    <section
-      aria-label="Impostazioni del piano"
-      class="mb-4 grid gap-3 rounded-2xl border border-slate-200 bg-white p-3 sm:grid-cols-2 sm:p-4 lg:grid-cols-4 dark:border-slate-800 dark:bg-slate-900 print:hidden"
+  @if (storageError(); as message) {
+    <p
+      role="alert"
+      class="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950/60 dark:text-amber-200"
     >
-      <div>
-        <label
-          for="plan-refund"
-          class="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400"
-          >Rimborso agli svincoli</label
-        >
-        <select
-          id="plan-refund"
-          #refundSelect
-          (change)="setParam('rimborso', refundSelect.value === 'meta' ? null : refundSelect.value)"
-          class="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950"
-        >
-          @for (r of refundRules; track r.value) {
-            <option [value]="r.value" [selected]="refund() === r.value">{{ r.label }}</option>
-          }
-        </select>
+      {{ message }}
+    </p>
+  }
+
+  @if (plan() && money(); as money) {
+    <details
+      class="mb-4 rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900 print:hidden"
+      [open]="!refundKnown()"
+    >
+      <summary class="cursor-pointer text-sm font-bold">
+        Impostazioni: rimborso “{{ refundLabel() }}”, asta il {{ longDate(auctionDate()) }}
+      </summary>
+      <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <label
+            for="plan-refund"
+            class="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400"
+            >Rimborso agli svincoli</label
+          >
+          <select
+            id="plan-refund"
+            #refundSelect
+            (change)="
+              setParam('rimborso', refundSelect.value === 'meta' ? null : refundSelect.value)
+            "
+            class="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950"
+          >
+            @for (r of refundRules; track r.value) {
+              <option [value]="r.value" [selected]="refund() === r.value">{{ r.label }}</option>
+            }
+          </select>
+        </div>
+        <div>
+          <label
+            for="plan-caution"
+            class="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400"
+            >Prudenza sui prezzi</label
+          >
+          <select
+            id="plan-caution"
+            #cautionSelect
+            (change)="
+              setParam('prudenza', cautionSelect.value === 'media' ? null : cautionSelect.value)
+            "
+            class="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950"
+          >
+            @for (c of cautions; track c.value) {
+              <option [value]="c.value" [selected]="caution() === c.value">{{ c.label }}</option>
+            }
+          </select>
+        </div>
+        <div>
+          <label
+            for="plan-date"
+            class="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400"
+            >Data dell'asta</label
+          >
+          <select
+            id="plan-date"
+            #dateSelect
+            (change)="setParam('data', dateSelect.value)"
+            class="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950"
+          >
+            @for (d of dateOptions(); track d) {
+              <option [value]="d" [selected]="auctionDate() === d">{{ longDate(d) }}</option>
+            }
+          </select>
+        </div>
+        <label class="inline-flex min-h-10 items-center gap-2 self-end text-sm font-semibold">
+          <input
+            type="checkbox"
+            class="size-4 accent-emerald-700"
+            [checked]="cupsOn()"
+            (change)="setParam('coppe', cupsOn() ? '0' : null)"
+          />
+          Turnover per le coppe
+        </label>
       </div>
-      <div>
-        <label
-          for="plan-caution"
-          class="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400"
-          >Prudenza sui prezzi</label
-        >
-        <select
-          id="plan-caution"
-          #cautionSelect
-          (change)="
-            setParam('prudenza', cautionSelect.value === 'media' ? null : cautionSelect.value)
-          "
-          class="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950"
-        >
-          @for (c of cautions; track c.value) {
-            <option [value]="c.value" [selected]="caution() === c.value">{{ c.label }}</option>
-          }
-        </select>
-      </div>
-      <div>
-        <label
-          for="plan-date"
-          class="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400"
-          >Data dell'asta</label
-        >
-        <select
-          id="plan-date"
-          #dateSelect
-          (change)="setParam('data', dateSelect.value)"
-          class="min-h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold dark:border-slate-700 dark:bg-slate-950"
-        >
-          @for (d of dateOptions(); track d) {
-            <option [value]="d" [selected]="auctionDate() === d">{{ longDate(d) }}</option>
-          }
-        </select>
-      </div>
-      <label class="inline-flex min-h-10 items-center gap-2 self-end text-sm font-semibold">
-        <input
-          type="checkbox"
-          class="size-4 accent-emerald-700"
-          [checked]="cupsOn()"
-          (change)="setParam('coppe', cupsOn() ? '0' : null)"
-        />
-        Turnover per le coppe
-      </label>
       @if (!refundKnown()) {
         <p
-          class="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 sm:col-span-2 lg:col-span-4 dark:bg-amber-950/60 dark:text-amber-200"
+          class="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-950/60 dark:text-amber-200"
         >
-          Il rimborso non è ancora noto: il piano usa “{{ refundLabel() }}”. Cambia lo scenario per
-          vedere come cambia: con rimborsi alti conviene svincolare di più.
+          Il rimborso non è ancora noto: il piano usa “{{ refundLabel() }}”. Con rimborsi alti
+          conviene svincolare di più.
         </p>
       }
-    </section>
+    </details>
 
-    @if (totals(); as t) {
-      <dl class="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <dl class="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div
+        class="col-span-2 rounded-2xl border border-emerald-300 bg-emerald-50 p-4 lg:col-span-1 dark:border-emerald-800 dark:bg-emerald-950/40"
+      >
+        <dt class="text-xs font-semibold text-emerald-800 dark:text-emerald-300">
+          Crediti da spendere
+        </dt>
+        <dd
+          class="text-3xl font-black text-emerald-800 tabular-nums dark:text-emerald-300"
+          aria-live="polite"
+          data-testid="plan-credits"
+        >
+          {{ money.left }}
+        </dd>
+        <dd class="text-xs text-emerald-800 dark:text-emerald-300">
+          {{ money.credits }} + {{ money.refunds }} rimborsi
+          @if (money.spent) {
+            − {{ money.spent }} spesi
+          }
+        </dd>
+      </div>
+      @for (slot of slots(); track slot.role) {
         <div
           class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
         >
-          <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">Crediti all'asta</dt>
-          <dd class="text-2xl font-black tabular-nums">{{ t.budget }}</dd>
-          <dd class="text-xs text-slate-500 dark:text-slate-400">
-            {{ t.credits }} nostri + {{ t.refunds }} di rimborsi
-          </dd>
-        </div>
-        <div
-          class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
-        >
-          <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">Spesa prevista</dt>
-          <dd class="text-2xl font-black tabular-nums">{{ t.spent }}</dd>
-          <dd class="text-xs text-slate-500 dark:text-slate-400">
-            {{ plan.buy.buys.length }} acquisti
-          </dd>
-        </div>
-        <div
-          class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
-        >
-          <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">Svincoli</dt>
-          <dd class="text-2xl font-black tabular-nums">{{ plan.releases.length }}</dd>
-        </div>
-        <div
-          class="rounded-2xl border border-emerald-300 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-950/40"
-        >
-          <dt class="text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-            Punti guadagnati
+          <dt class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            {{ roleLabels[slot.role] }}
           </dt>
-          <dd class="text-2xl font-black text-emerald-800 tabular-nums dark:text-emerald-300">
-            +{{ num(t.gain) }}
+          <dd class="text-2xl font-black tabular-nums">
+            {{ slot.filled }}<span class="text-base text-slate-400">/{{ slot.size }}</span>
           </dd>
-          <dd class="text-xs text-emerald-800 dark:text-emerald-300">
-            stima sul resto della stagione
-          </dd>
-        </div>
-      </dl>
-    }
-
-    <p class="mb-6 text-sm print:hidden">
-      Il giorno dell'asta usa la
-      <a
-        routerLink="/asta/scheda"
-        [queryParams]="{
-          data: data() || null,
-          coppe: coppe() || null,
-          rimborso: rimborso() || null,
-          prudenza: prudenza() || null,
-        }"
-        class="font-semibold text-emerald-800 underline dark:text-emerald-300"
-        >scheda live</a
-      >: segni chi viene preso e a quanto, e il piano si ricalcola.
-    </p>
-
-    <div class="grid gap-6 lg:grid-cols-[22rem_1fr]">
-      <section aria-labelledby="releases-heading">
-        <h2 id="releases-heading" class="mb-3 text-lg font-extrabold">Svincoli consigliati</h2>
-        @if (plan.releases.length) {
-          <ol class="space-y-2">
-            @for (r of plan.releases; track r.owned.projection.player.id) {
-              <li
-                class="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900"
+          <dd class="text-xs text-slate-500 dark:text-slate-400">
+            @if (slot.filled > slot.size) {
+              <span class="font-semibold text-rose-700 dark:text-rose-300"
+                >{{ slot.filled - slot.size }} di troppo</span
               >
-                <div class="flex items-baseline justify-between gap-2">
-                  <span class="min-w-0">
-                    <span
-                      class="mr-1 inline-flex size-5 items-center justify-center rounded text-[10px] font-black"
-                      [class]="roleBadges[r.owned.projection.role]"
-                      >{{ r.owned.projection.role }}</span
-                    >
-                    <span class="font-semibold">{{ r.owned.projection.player.name }}</span>
-                  </span>
-                  <span class="shrink-0 text-sm font-bold tabular-nums"
-                    >+{{ r.owned.refund }} cr</span
-                  >
-                </div>
-                <p class="mt-1 pl-6 text-xs text-slate-500 dark:text-slate-400">
-                  Pagato {{ r.owned.cost }} · vale {{ num(r.owned.projection.value) }} punti ·
-                  svincolarlo ne fa guadagnare {{ num(r.gain) }}
-                </p>
-              </li>
+            } @else if (slot.filled === slot.size) {
+              completo
+            } @else {
+              {{ slot.size - slot.filled }} da prendere
             }
-          </ol>
-        } @else {
-          <p class="text-sm text-slate-500 dark:text-slate-400">
-            Nessuno: con questo scenario conviene tenere la rosa e usare solo i crediti.
-          </p>
-        }
-        <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
-          Uno svincolo è consigliato solo se fa guadagnare almeno {{ minGain }} punti: svincolare è
-          certo, comprare no.
-        </p>
-      </section>
-
-      <section aria-labelledby="targets-heading" class="min-w-0">
-        <h2 id="targets-heading" class="mb-3 text-lg font-extrabold">Obiettivi</h2>
-        <div
-          class="overflow-x-auto rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
-        >
-          <table class="w-full text-sm">
-            <caption class="sr-only">
-              Giocatori da comprare, prezzo previsto e rilancio massimo
-            </caption>
-            <thead
-              class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold tracking-wide text-slate-500 uppercase dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-400"
-            >
-              <tr>
-                <th scope="col" class="px-2 py-3 text-left sm:px-3">Giocatore</th>
-                <th scope="col" class="px-1 py-3 text-right sm:px-2">
-                  <abbr title="Prezzo mediano per vincerlo contro gli altri">Serve</abbr>
-                </th>
-                <th scope="col" class="px-1 py-3 text-right sm:px-2">
-                  <abbr title="Oltre questa cifra conviene lasciarlo e passare all'alternativa"
-                    >Fino a</abbr
-                  >
-                </th>
-                <th scope="col" class="hidden px-2 py-3 text-left sm:table-cell print:table-cell">
-                  Se lo perdi
-                </th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-              @for (t of targets(); track t.candidate.projection.player.id) {
-                <tr>
-                  <th scope="row" class="px-2 py-2.5 text-left font-normal sm:px-3">
-                    <span class="flex items-start gap-2">
-                      <span
-                        class="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-md text-[11px] font-black"
-                        [class]="roleBadges[t.candidate.projection.role]"
-                        >{{ t.candidate.projection.role }}</span
-                      >
-                      <span class="min-w-0">
-                        <span class="block leading-tight font-semibold">{{
-                          t.candidate.projection.player.name
-                        }}</span>
-                        <span class="block text-xs text-slate-500 dark:text-slate-400"
-                          >{{ t.candidate.projection.player.team }} ·
-                          {{ owner(t.candidate.owner) }} · valore
-                          {{ num(t.candidate.projection.value) }}</span
-                        >
-                        <span class="block text-xs text-slate-500 sm:hidden dark:text-slate-400">
-                          Se lo perdi: {{ t.backup?.projection?.player?.name ?? '—' }}
-                        </span>
-                      </span>
-                    </span>
-                  </th>
-                  <td class="px-1 py-2.5 text-right tabular-nums sm:px-2">{{ t.median }}</td>
-                  <td class="px-1 py-2.5 text-right text-base font-black tabular-nums sm:px-2">
-                    {{ t.maxBid }}
-                  </td>
-                  <td class="hidden px-2 py-2.5 sm:table-cell print:table-cell">
-                    {{ t.backup?.projection?.player?.name ?? '—' }}
-                  </td>
-                </tr>
-              } @empty {
-                <tr>
-                  <td colspan="4" class="px-4 py-6 text-center text-slate-500 dark:text-slate-400">
-                    Nessun acquisto previsto.
-                  </td>
-                </tr>
-              }
-            </tbody>
-          </table>
+          </dd>
         </div>
-        <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">
-          “Fino a” è il prezzo oltre il quale il piano senza quel giocatore diventa migliore. Nella
-          scheda si ricalcola a ogni acquisto.
-        </p>
-      </section>
-    </div>
+      }
+    </dl>
 
-    <section aria-labelledby="roster-heading" class="mt-8">
-      <h2 id="roster-heading" class="mb-3 text-lg font-extrabold">La rosa dopo l'asta</h2>
-      <div class="grid gap-4 md:grid-cols-3">
-        @for (role of roles; track role) {
-          <div
-            class="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900"
-          >
-            <h3 class="mb-2 text-sm font-bold">{{ roleLabels[role] }}</h3>
-            <ol class="space-y-1 text-sm">
-              @for (pick of plan.buy.picks[role]; track $index) {
-                <li class="flex items-baseline justify-between gap-2">
-                  <span class="min-w-0 truncate">
-                    @if (pick.kind === 'bought') {
-                      <span
-                        class="mr-1 rounded bg-emerald-700 px-1 text-[10px] font-bold text-white uppercase"
-                        >Nuovo</span
-                      >
-                    }
-                    {{ pick.projection?.player?.name ?? 'Svincolato a 1 credito' }}
-                  </span>
-                  <span class="shrink-0 text-xs text-slate-500 tabular-nums dark:text-slate-400">{{
-                    num(pick.projection?.value ?? pick.value)
-                  }}</span>
+    <div class="grid gap-6 lg:grid-cols-[1fr_22rem]">
+      <div class="min-w-0 space-y-6">
+        <section
+          id="plan-call"
+          aria-labelledby="call-heading"
+          class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900"
+        >
+          <h2 id="call-heading" class="mb-2 text-lg font-extrabold">Giocatore chiamato</h2>
+          <label for="plan-search" class="sr-only">Cerca un giocatore</label>
+          <input
+            id="plan-search"
+            type="search"
+            autocomplete="off"
+            placeholder="Cerca per nome chi è stato chiamato…"
+            [value]="query()"
+            (input)="query.set($any($event.target).value); selectedId.set(null)"
+            class="min-h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-base dark:border-slate-700 dark:bg-slate-950"
+          />
+          @if (!selected() && results().length) {
+            <ul class="mt-2 divide-y divide-slate-100 dark:divide-slate-800" aria-label="Risultati">
+              @for (c of results(); track c.projection.player.id) {
+                <li>
+                  <button
+                    type="button"
+                    (click)="select(c.projection.player.id)"
+                    class="flex min-h-11 w-full items-center gap-2 px-1 text-left hover:bg-slate-50 dark:hover:bg-slate-800"
+                  >
+                    <span
+                      class="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-[11px] font-black"
+                      [class]="roleBadges[c.projection.role]"
+                      >{{ c.projection.role }}</span
+                    >
+                    <span class="min-w-0 flex-1 truncate font-semibold">{{
+                      c.projection.player.name
+                    }}</span>
+                    <span class="shrink-0 text-xs text-slate-500 dark:text-slate-400"
+                      >{{ c.projection.player.team }} · {{ owner(c.owner) }}</span
+                    >
+                  </button>
                 </li>
               }
-            </ol>
-          </div>
-        }
-      </div>
-    </section>
+            </ul>
+          } @else if (!selected() && query().trim().length >= 2) {
+            <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+              Nessun giocatore libero o svincolabile con questo nome.
+            </p>
+          } @else if (!selected()) {
+            <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+              Oppure tocca un nome negli obiettivi qui sotto.
+            </p>
+          }
 
-    <section aria-labelledby="alternatives-heading" class="mt-8">
-      <h2 id="alternatives-heading" class="mb-1 text-lg font-extrabold">Occasioni</h2>
-      <p class="mb-3 text-sm text-slate-500 dark:text-slate-400">
-        Fuori dal piano, ma da prendere se restano sotto questa cifra.
-      </p>
-      <div class="grid gap-4 md:grid-cols-3">
-        @for (group of alternatives(); track group.role) {
-          <div
-            class="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900"
+          @if (selected(); as c) {
+            <div class="mt-3" aria-live="polite">
+              <div class="flex items-start gap-2">
+                <span
+                  class="mt-1 inline-flex size-7 shrink-0 items-center justify-center rounded-md text-xs font-black"
+                  [class]="roleBadges[c.projection.role]"
+                  >{{ c.projection.role }}</span
+                >
+                <div class="min-w-0">
+                  <p class="text-xl leading-tight font-black">{{ c.projection.player.name }}</p>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">
+                    {{ c.projection.player.team }} · ora {{ owner(c.owner) }} · valore
+                    {{ num(c.projection.value) }}
+                  </p>
+                </div>
+              </div>
+
+              @switch (selectedStatus()) {
+                @case ('bought') {
+                  <p class="mt-3 font-semibold text-emerald-800 dark:text-emerald-300">
+                    Già preso da noi.
+                  </p>
+                }
+                @case ('gone') {
+                  <p class="mt-3 font-semibold text-slate-600 dark:text-slate-300">
+                    Già preso da altri.
+                  </p>
+                }
+                @default {
+                  @if (selectedAdvice(); as a) {
+                    @if (a.maxBid > 0) {
+                      <p
+                        class="mt-3 rounded-xl bg-emerald-700 px-4 py-3 text-white"
+                        data-testid="plan-advice"
+                      >
+                        <span class="block text-sm">Rilancia fino a</span>
+                        <span class="block text-4xl font-black tabular-nums">{{ a.maxBid }}</span>
+                      </p>
+                    } @else {
+                      <p
+                        class="mt-3 rounded-xl bg-slate-200 px-4 py-3 text-slate-900 dark:bg-slate-800 dark:text-white"
+                        data-testid="plan-advice"
+                      >
+                        <span class="block text-2xl font-black">Lascia</span>
+                        <span class="block text-sm"
+                          >Non migliora la rosa, nemmeno a 1 credito.</span
+                        >
+                      </p>
+                    }
+                    <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                      Per batterci gli altri dovrebbero arrivare a circa {{ a.median }}.
+                      @if (a.inPlan) {
+                        È nel piano.
+                      }
+                      @if (a.backup) {
+                        Se lo perdi: {{ a.backup.projection.player.name }}.
+                      }
+                    </p>
+                  } @else {
+                    <p class="mt-3 text-sm text-rose-700 dark:text-rose-300">
+                      Con questi crediti la rosa non si completa più.
+                    </p>
+                  }
+
+                  <div class="mt-4 flex flex-wrap items-end gap-2">
+                    <div>
+                      <label
+                        for="plan-price"
+                        class="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400"
+                        >Prezzo pagato</label
+                      >
+                      <input
+                        id="plan-price"
+                        type="number"
+                        inputmode="numeric"
+                        min="1"
+                        [max]="money.left"
+                        [value]="price()"
+                        (input)="price.set($any($event.target).value)"
+                        (keydown.enter)="buy()"
+                        [attr.aria-invalid]="priceError() ? 'true' : null"
+                        [attr.aria-describedby]="priceError() ? 'plan-price-error' : null"
+                        class="min-h-11 w-24 rounded-lg border border-slate-200 bg-white px-3 text-base tabular-nums dark:border-slate-700 dark:bg-slate-950"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      (click)="buy()"
+                      [disabled]="!price().trim() || !!priceError()"
+                      class="min-h-11 rounded-lg bg-emerald-700 px-4 font-bold text-white disabled:opacity-50"
+                    >
+                      Preso da noi
+                    </button>
+                    <button
+                      type="button"
+                      (click)="lose()"
+                      class="min-h-11 rounded-lg border border-slate-300 px-4 font-bold dark:border-slate-700"
+                    >
+                      Preso da altri
+                    </button>
+                  </div>
+                  @if (priceError(); as error) {
+                    <p id="plan-price-error" class="mt-1 text-sm text-rose-700 dark:text-rose-300">
+                      {{ error }}
+                    </p>
+                  }
+                }
+              }
+            </div>
+          }
+        </section>
+
+        @if (toCall().length) {
+          <section
+            aria-labelledby="call-yourself-heading"
+            class="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900"
           >
-            <h3 class="mb-2 text-sm font-bold">{{ roleLabels[group.role] }}</h3>
-            @if (group.rows.length) {
-              <ul class="space-y-1 text-sm">
-                @for (row of group.rows; track row.candidate.projection.player.id) {
-                  <li class="flex items-baseline justify-between gap-2">
-                    <span class="min-w-0">
-                      <span class="font-semibold">{{ row.candidate.projection.player.name }}</span>
-                      <span class="text-xs text-slate-500 dark:text-slate-400">
-                        · serve ~{{ row.median }}</span
+            <h2 id="call-yourself-heading" class="text-lg font-extrabold">
+              Da chiamare quando tocca a noi
+            </h2>
+            <p class="mb-2 text-sm text-slate-500 dark:text-slate-400">
+              Agli altri interessano poco (si prendono con {{ cheapCall }} crediti o meno), ma a noi
+              servono: meglio di niente. I punti sono quanto migliorano la rosa a quel prezzo.
+            </p>
+            <ul class="divide-y divide-slate-100 dark:divide-slate-800">
+              @for (a of toCall(); track a.candidate.projection.player.id) {
+                <li>
+                  <button
+                    type="button"
+                    (click)="select(a.candidate.projection.player.id)"
+                    class="flex min-h-11 w-full items-center gap-2 py-1 text-left hover:bg-slate-50 dark:hover:bg-slate-800"
+                  >
+                    <span
+                      class="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-[11px] font-black"
+                      [class]="roleBadges[a.candidate.projection.role]"
+                      >{{ a.candidate.projection.role }}</span
+                    >
+                    <span class="min-w-0 flex-1">
+                      <span class="block truncate font-semibold">{{
+                        a.candidate.projection.player.name
+                      }}</span>
+                      <span class="block text-xs text-slate-500 dark:text-slate-400"
+                        >{{ a.candidate.projection.player.team }} · {{ owner(a.candidate.owner) }} ·
+                        serve ~{{ a.median }}, fino a {{ a.maxBid }}</span
                       >
                     </span>
-                    <span class="shrink-0 font-black tabular-nums">≤ {{ row.maxBid }}</span>
-                  </li>
+                    <span class="shrink-0 text-sm font-black text-emerald-700 dark:text-emerald-400"
+                      >+{{ num(a.gain) }}</span
+                    >
+                  </button>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+
+        <section aria-labelledby="targets-heading">
+          <h2 id="targets-heading" class="text-lg font-extrabold">Obiettivi</h2>
+          <p class="mb-3 text-sm text-slate-500 dark:text-slate-400">
+            Per ruolo, prima quelli del piano (★) e poi le alternative. “Fino a” è il rilancio
+            massimo: oltre, conviene lasciarlo. Si aggiorna a ogni acquisto segnato.
+          </p>
+          @if (plan(); as plan) {
+            @if (!plan.buy.buys.length && !money.spent) {
+              <p class="mb-3 text-sm text-slate-500 dark:text-slate-400">
+                Con queste scelte non serve comprare: la rosa è già piena.
+              </p>
+            }
+          }
+          <div class="grid gap-4 md:grid-cols-3">
+            @for (role of roles; track role) {
+              @let list = targets()[role];
+              <div
+                class="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900"
+              >
+                <h3 class="mb-1 text-sm font-bold">{{ roleLabels[role] }}</h3>
+                @if (list.length) {
+                  <ol
+                    class="divide-y divide-slate-100 dark:divide-slate-800"
+                    [attr.aria-label]="'Obiettivi: ' + roleLabels[role]"
+                  >
+                    @for (t of list; track t.candidate.projection.player.id) {
+                      <li>
+                        <button
+                          type="button"
+                          (click)="select(t.candidate.projection.player.id)"
+                          class="flex min-h-11 w-full items-center gap-2 py-1 text-left hover:bg-slate-50 dark:hover:bg-slate-800"
+                        >
+                          <span class="min-w-0 flex-1">
+                            <span class="block truncate font-semibold">
+                              @if (t.inPlan) {
+                                <span aria-label="Nel piano" class="text-amber-500">★ </span>
+                              }
+                              {{ t.candidate.projection.player.name }}</span
+                            >
+                            <span class="block text-xs text-slate-500 dark:text-slate-400"
+                              >{{ t.candidate.projection.player.team }} ·
+                              {{ owner(t.candidate.owner) }} · serve ~{{ t.median }}</span
+                            >
+                          </span>
+                          <span class="shrink-0 text-right">
+                            <span class="block text-[10px] text-slate-500 dark:text-slate-400"
+                              >fino a</span
+                            >
+                            <span class="block text-lg leading-none font-black tabular-nums">{{
+                              t.maxBid
+                            }}</span>
+                          </span>
+                        </button>
+                      </li>
+                    }
+                  </ol>
+                } @else if (slots()[$index].filled >= slots()[$index].size) {
+                  <p class="text-sm text-slate-500 dark:text-slate-400">Reparto completo.</p>
+                } @else {
+                  <p class="text-sm text-slate-500 dark:text-slate-400">
+                    Nessuno che migliori la rosa: vanno bene giocatori da 1 credito.
+                  </p>
                 }
-              </ul>
-            } @else {
-              <p class="text-sm text-slate-500 dark:text-slate-400">Nessuna.</p>
+              </div>
             }
           </div>
-        }
+        </section>
       </div>
-    </section>
+
+      <aside class="space-y-6">
+        <section aria-labelledby="mine-heading">
+          <h2 id="mine-heading" class="text-lg font-extrabold">I nostri giocatori</h2>
+          <p class="mb-2 text-xs text-slate-500 dark:text-slate-400">
+            Per ognuno: svincolo sicuro, tengo, o decide il piano (svincola solo se guadagna almeno
+            {{ minGain }} punti).
+          </p>
+          <ul
+            class="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900"
+          >
+            @for (row of ownedRows(); track row.owned.projection.player.id) {
+              @let o = row.owned;
+              <li
+                class="px-3 py-2 text-sm"
+                [class]="row.released ? 'bg-rose-50 dark:bg-rose-950/30' : ''"
+              >
+                <div class="flex items-center gap-2">
+                  <span
+                    class="inline-flex size-5 shrink-0 items-center justify-center rounded text-[10px] font-black"
+                    [class]="roleBadges[o.projection.role]"
+                    >{{ o.projection.role }}</span
+                  >
+                  <span class="min-w-0 flex-1">
+                    <span
+                      class="block truncate font-semibold"
+                      [class.line-through]="row.released"
+                      >{{ o.projection.player.name }}</span
+                    >
+                    <span class="block text-xs text-slate-500 dark:text-slate-400">
+                      valore {{ num(o.projection.value) }} · +{{ o.refund }} cr
+                      @if (row.gain !== null) {
+                        ·
+                        <span class="font-semibold text-amber-700 dark:text-amber-400"
+                          >svincolo consigliato (+{{ num(row.gain) }})</span
+                        >
+                      }
+                    </span>
+                  </span>
+                  <select
+                    [attr.aria-label]="'Scelta per ' + o.projection.player.name"
+                    #choiceSelect
+                    (change)="setChoice(o.projection.player.id, $any(choiceSelect.value))"
+                    class="min-h-10 w-32 shrink-0 rounded-lg border border-slate-200 bg-white px-1 text-xs font-semibold dark:border-slate-700 dark:bg-slate-950"
+                  >
+                    @for (option of choiceOptions; track option.value) {
+                      <option [value]="option.value" [selected]="row.choice === option.value">
+                        {{ option.label }}
+                      </option>
+                    }
+                  </select>
+                </div>
+              </li>
+            }
+          </ul>
+        </section>
+
+        <section aria-labelledby="log-heading">
+          <div class="mb-2 flex items-center justify-between gap-2">
+            <h2 id="log-heading" class="text-lg font-extrabold">Cronaca dell'asta</h2>
+            <button
+              type="button"
+              (click)="reset()"
+              class="min-h-10 rounded-lg px-3 text-sm font-semibold text-rose-700 hover:bg-rose-50 dark:text-rose-300 dark:hover:bg-rose-950"
+            >
+              Ricomincia
+            </button>
+          </div>
+          @if (bought().length || gone().length) {
+            <ul class="space-y-1 text-sm">
+              @for (b of bought(); track b.id) {
+                <li class="flex items-center justify-between gap-2">
+                  <span class="min-w-0 truncate">
+                    <span class="font-semibold text-emerald-800 dark:text-emerald-300">Nostro</span>
+                    {{ b.candidate.projection.player.name }} a {{ b.price }}
+                  </span>
+                  <button
+                    type="button"
+                    (click)="undoBuy(b.id)"
+                    class="min-h-10 shrink-0 rounded-lg px-2 text-xs font-semibold underline"
+                    [attr.aria-label]="'Annulla acquisto di ' + b.candidate.projection.player.name"
+                  >
+                    Annulla
+                  </button>
+                </li>
+              }
+              @for (g of gone(); track g.projection.player.id) {
+                <li class="flex items-center justify-between gap-2">
+                  <span class="min-w-0 truncate text-slate-600 dark:text-slate-300">
+                    Preso da altri: {{ g.projection.player.name }}
+                  </span>
+                  <button
+                    type="button"
+                    (click)="undoGone(g.projection.player.id)"
+                    class="min-h-10 shrink-0 rounded-lg px-2 text-xs font-semibold underline"
+                    [attr.aria-label]="'Annulla: ' + g.projection.player.name + ' preso da altri'"
+                  >
+                    Annulla
+                  </button>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="text-sm text-slate-500 dark:text-slate-400">
+              Ancora niente. Scelte e acquisti restano salvati in questo browser.
+            </p>
+          }
+        </section>
+      </aside>
+    </div>
 
     <details
       class="mt-8 rounded-2xl border border-slate-200 bg-white p-4 text-sm dark:border-slate-800 dark:bg-slate-900"
     >
-      <summary class="cursor-pointer font-bold">Come è fatto il piano</summary>
+      <summary class="cursor-pointer font-bold">Come ragiona il piano</summary>
       <ul class="mt-3 list-disc space-y-1.5 pl-5 text-slate-600 dark:text-slate-300">
         <li>
-          <strong>Valore della rosa</strong>: per ogni ruolo contano per intero i titolari (3–4
-          difensori e centrocampisti, 2–3 attaccanti), poco le riserve che coprono le assenze, quasi
-          niente gli ultimi della panchina. I portieri restano come sono.
+          <strong>Valore</strong>: punti sopra un rimpiazzo da qui a fine campionato. Per gol e
+          assist conta anche il “pedigree” (quotazione FVM): chi porta bonus di solito non viene
+          giudicato solo su qualche mese storto.
         </li>
         <li>
-          <strong>Prezzi</strong>: per ogni giocatore, quanto serve offrire per battere gli altri,
-          dalla simulazione degli avversari senza di noi. La prudenza sceglie quale prezzo usare.
+          <strong>Rosa</strong>: per ogni ruolo contano per intero i titolari, poco le riserve,
+          quasi niente gli ultimi della panchina. I portieri restano come sono.
+        </li>
+        <li>
+          <strong>Prezzi</strong>: quanto serve offrire per battere gli altri, dalla simulazione
+          dell'asta senza di noi. La prudenza sceglie quale prezzo usare per il piano.
         </li>
         <li>
           <strong>Acquisti</strong>: la combinazione migliore che sta nei crediti e riempie la rosa
           (8 difensori, 8 centrocampisti, 6 attaccanti). Chi compriamo vale il {{ discount * 100 }}%
-          di chi teniamo: potremmo non prenderlo e la stima è meno sicura.
+          di chi teniamo: potremmo non prenderlo.
         </li>
         <li>
-          <strong>Svincoli</strong>: uno alla volta, finché ognuno migliora la rosa di almeno
-          {{ minGain }} punti, tenendo conto del rimborso.
+          <strong>Ordine di chiamata</strong>: è casuale, quindi gli obiettivi non sono una
+          sequenza. Quando esce un nome si guarda il suo “fino a”; quando tocca a noi conviene
+          chiamare giocatori utili che agli altri interessano poco.
         </li>
       </ul>
     </details>

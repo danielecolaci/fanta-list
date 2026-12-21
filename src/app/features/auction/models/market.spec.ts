@@ -149,6 +149,21 @@ describe('market forecast', () => {
       expect(withRefund.teams.find((t) => t.team.id === 'poor')!.releases.length).toBe(1);
     });
 
+    it('shows a scenario where purchases match releases role by role', () => {
+      const forecast = forecastMarket(input, { refund: 'pieno', runs: 200 });
+      for (const t of forecast.teams) {
+        for (const role of ['D', 'C', 'A']) {
+          const out = t.scenario.releases.filter((r) => r.projection.role === role).length;
+          const into = t.scenario.buys.filter((b) => b.projection.role === role).length;
+          expect(into).toBeLessThanOrEqual(out);
+        }
+        expect(t.scenario.share).toBeGreaterThan(0);
+      }
+      const rich = forecast.teams.find((t) => t.team.id === 'rich')!;
+      expect(rich.scenario.releases.map((r) => r.projection.player.id)).toEqual(['injured']);
+      expect(rich.scenario.buys.map((b) => b.projection.player.id)).toEqual(['star']);
+    });
+
     it('never spends more than the budget', () => {
       const forecast = forecastMarket(input, { refund: 'meta', runs: 200 });
       for (const t of forecast.teams) expect(t.spend.p90).toBeLessThanOrEqual(t.budget.p90);

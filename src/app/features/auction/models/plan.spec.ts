@@ -4,6 +4,7 @@ import {
   bestBuys,
   bidAdvice,
   BuyState,
+  gainAt,
   OwnedForPlan,
   planAuction,
   PlanCandidate,
@@ -128,5 +129,50 @@ describe('auction plan', () => {
     expect(advice.backup?.projection.player.id).toBe('a2');
     // Nothing to gain from a player worse than the filler: let him go.
     expect(bidAdvice({ ...state, filler: { D: 0, C: 0, A: 6 } }, 'a3').maxBid).toBe(0);
+  });
+
+  it('applies our releases and never releases a player we keep', () => {
+    const owned = roster(10, 20);
+    const candidates = [candidate('star', 'A', 30, 25)];
+    const kept = planAuction(
+      { credits: 5, owned, candidates },
+      { keep: new Set(['A0', 'A1', 'A2', 'A3', 'A4', 'A5']) },
+    )!;
+    expect(kept.releases).toEqual([]);
+    const forced = planAuction(
+      { credits: 5, owned, candidates },
+      { release: new Set(['D0']), keep: new Set(owned.map((o) => o.projection.player.id)) },
+    )!;
+    expect(forced.releases.map((r) => [r.owned.projection.player.id, r.decided])).toEqual([
+      ['D0', true],
+    ]);
+    // The free defender slot is filled.
+    expect(forced.buy.picks.D.length).toBe(ROSTER_SIZE.D);
+  });
+
+  it('counts what we already bought and what others took', () => {
+    const owned = roster(10).filter((o) => o.projection.player.id !== 'A5');
+    const star = candidate('star', 'A', 30, 25);
+    const other = candidate('other', 'A', 20, 10);
+    const plan = planAuction(
+      { credits: 40, owned, candidates: [star, other] },
+      { bought: [{ candidate: star, price: 35 }], gone: new Set(['other']) },
+      false,
+    )!;
+    expect(plan.buy.budget).toBe(5);
+    expect(plan.buy.buys).toEqual([]);
+    expect(plan.buy.picks.A.some((p) => p.projection?.player.id === 'star')).toBeTrue();
+  });
+
+  it('measures what a player adds at a given price', () => {
+    const state: BuyState = {
+      budget: 30,
+      kept: { D: [], C: [], A: [] },
+      candidates: [candidate('a', 'A', 10, 2)],
+      filler: { D: -1, C: -1, A: -1 },
+    };
+    expect(gainAt(state, 'a', 2)).toBeGreaterThan(0);
+    // Too expensive to still complete the roster.
+    expect(gainAt(state, 'a', 25)).toBe(-Infinity);
   });
 });

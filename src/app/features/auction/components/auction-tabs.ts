@@ -10,7 +10,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   template: `
     <nav aria-label="Pagine dell'asta" class="mb-4">
       <ul
-        class="grid grid-cols-4 gap-1 sm:inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900"
+        class="grid grid-cols-3 gap-1 sm:inline-flex rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900"
       >
         @for (tab of tabs; track tab.path) {
           <li>
@@ -31,10 +31,9 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class AuctionTabs {
   readonly tabs = [
-    { path: '/asta/modello', label: 'Punti attesi', short: 'Punti' },
+    { path: '/asta/modello', label: 'Giocatori', short: 'Giocatori' },
     { path: '/asta/avversari', label: 'Avversari', short: 'Avversari' },
     { path: '/asta/piano', label: 'Piano', short: 'Piano' },
-    { path: '/asta/scheda', label: 'Scheda', short: 'Scheda' },
   ];
 
   /** Settings both pages read, passed on when switching page. */

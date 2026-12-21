@@ -1,9 +1,14 @@
 {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "auctionDate": "2027-01-31",
   "auctionDateOptions": ["2027-01-10", "2027-01-17", "2027-01-24", "2027-01-31", "2027-02-07", "2027-02-14", "2027-02-21", "2027-02-28"],
   "releaseRefund": null,
   "releaseRefundNote": "Regola del rimborso agli svincoli ancora da definire. Chi va all'estero è rimborsato d'ufficio.",
+  "ourChoices": {
+    "note": "Decisi da noi il 21/12/2026. Si cambiano anche dalla pagina Piano.",
+    "release": ["A-colombo-genoa", "D-akpoguma-frosinone", "C-kone-i-sassuolo", "A-stulic-lecce"],
+    "keep": ["C-orsolini-bologna", "A-kolo-muani-juventus"]
+  },
   "injuries": [
     { "id": "A-colombo-genoa", "until": null, "note": "Rottura del crociato, stagione finita" },
     { "id": "C-felici-cagliari", "until": null, "note": "Rottura del crociato" },

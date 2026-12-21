@@ -102,6 +102,17 @@ export interface TeamTarget {
   price: number;
 }
 
+/**
+ * The team's most frequent set of releases in the simulation, with what it buys in those
+ * same runs: as many players per role as it releases, so the two always match.
+ */
+export interface TeamScenario {
+  /** Share of the runs with exactly these releases. */
+  share: number;
+  releases: { projection: PlayerProjection; refund: number; reason: string }[];
+  buys: { projection: PlayerProjection; p: number; price: number }[];
+}
+
 export interface TeamForecast {
   team: LeagueTeam;
   position: number;
@@ -116,6 +127,7 @@ export interface TeamForecast {
   /** Credits it can put on a single player at the start (budget − 1 per other slot). */
   maxBid: Quantiles;
   targets: TeamTarget[];
+  scenario: TeamScenario;
   profile: string[];
 }
 
@@ -266,6 +278,8 @@ interface RunTeam {
   factor: number;
   rate: number;
   spent: number;
+  released: string[];
+  bought: [string, number][];
 }
 
 export function forecastMarket(input: MarketInput, options: MarketOptions): MarketForecast {
@@ -313,7 +327,9 @@ export function forecastMarket(input: MarketInput, options: MarketOptions): Mark
   const teamMaxBid = new Map<string, number[]>();
   const teamSlots = new Map<string, Record<FieldRole, number>>();
   const teamBuys = new Map<string, Map<string, { n: number; price: number }>>();
+  const teamRuns = new Map<string, { key: string; buys: [string, number][] }[]>();
   for (const t of input.teams) {
+    teamRuns.set(t.team.id, []);
     teamBudget.set(t.team.id, []);
     teamSpend.set(t.team.id, []);
     teamMaxBid.set(t.team.id, []);
@@ -333,6 +349,8 @@ export function forecastMarket(input: MarketInput, options: MarketOptions): Mark
         factor: tendencies.get(team.id)?.factor ?? 1,
         rate: 0,
         spent: 0,
+        released: [],
+        bought: [],
       };
       for (const candidate of candidatesByTeam.get(team.id) ?? []) {
         if (random() >= candidate.p) continue;
@@ -341,6 +359,7 @@ export function forecastMarket(input: MarketInput, options: MarketOptions): Mark
         runTeam.budget += candidate.refund;
         runTeam.slots[candidate.projection.role]++;
         runTeam.open++;
+        runTeam.released.push(candidate.projection.player.id);
         pool.push(candidate.projection);
         released.set(
           candidate.projection.player.id,
@@ -389,6 +408,7 @@ export function forecastMarket(input: MarketInput, options: MarketOptions): Mark
       team.spent += price;
       team.slots[player.role]--;
       team.open--;
+      team.bought.push([player.player.id, price]);
       taken.add(player.player.id);
       sold.set(player.player.id, (sold.get(player.player.id) ?? 0) + 1);
       const byTeam = buyers.get(player.player.id) ?? new Map<string, number>();
@@ -408,7 +428,7 @@ export function forecastMarket(input: MarketInput, options: MarketOptions): Mark
       if (runTeams.every((t) => t.open === 0)) break;
       const surplus = player.value - floor[player.role];
       if (surplus <= 0) continue;
-      const bids: { team: RunTeam; bid: number }[] = [];
+      const bids: { team: RunTeam; bid: number; tie: number }[] = [];
       for (const team of runTeams) {
         if (team.slots[player.role] === 0) continue;
         const maxBid = team.budget - (team.open - 1);
@@ -418,10 +438,12 @@ export function forecastMarket(input: MarketInput, options: MarketOptions): Mark
           maxBid,
           Math.max(1, Math.floor(1 + team.rate * team.factor * surplus * noise)),
         );
-        bids.push({ team, bid });
+        // Ties are broken by a draw made here: random() inside the sort comparator would
+        // depend on how the engine sorts, which changes once the code gets optimised.
+        bids.push({ team, bid, tie: random() });
       }
       if (!bids.length) continue;
-      bids.sort((a, b) => b.bid - a.bid || random() - 0.5);
+      bids.sort((a, b) => b.bid - a.bid || a.tie - b.tie);
       const [best, second] = bids;
       bestBid.set(player.player.id, best.bid);
       const price = second ? Math.min(best.bid, second.bid + 1) : 1;
@@ -438,7 +460,10 @@ export function forecastMarket(input: MarketInput, options: MarketOptions): Mark
         }
       }
     }
-    for (const team of runTeams) teamSpend.get(team.id)!.push(team.spent);
+    for (const team of runTeams) {
+      teamSpend.get(team.id)!.push(team.spent);
+      teamRuns.get(team.id)!.push({ key: [...team.released].sort().join(','), buys: team.bought });
+    }
     for (const player of pool) {
       const list = toWin.get(player.player.id) ?? [];
       list.push((bestBid.get(player.player.id) ?? 0) + 1);
@@ -446,6 +471,7 @@ export function forecastMarket(input: MarketInput, options: MarketOptions): Mark
     }
   }
 
+  const byId = new Map(input.projections.map((p) => [p.player.id, p]));
   const teams: TeamForecast[] = input.teams.map((marketTeam) => {
     const id = marketTeam.team.id;
     const slotsSum = teamSlots.get(id)!;
@@ -469,6 +495,7 @@ export function forecastMarket(input: MarketInput, options: MarketOptions): Mark
       .filter((t) => t.p >= 0.05)
       .sort((a, b) => b.p * (b.projection.value + 5) - a.p * (a.projection.value + 5))
       .slice(0, 8);
+    const scenario = scenarioOf(teamRuns.get(id)!, candidatesByTeam.get(id) ?? [], byId);
     const forecast: TeamForecast = {
       team: marketTeam.team,
       position: marketTeam.position,
@@ -481,6 +508,7 @@ export function forecastMarket(input: MarketInput, options: MarketOptions): Mark
       spend: quantiles(teamSpend.get(id)!),
       maxBid: quantiles(teamMaxBid.get(id)!),
       targets,
+      scenario,
       profile: [],
     };
     forecast.profile = profileOf(forecast);
@@ -511,6 +539,51 @@ export function forecastMarket(input: MarketInput, options: MarketOptions): Mark
       b.projection.value - a.projection.value,
   );
   return { teams, players, runs };
+}
+
+function scenarioOf(
+  runs: readonly { key: string; buys: readonly [string, number][] }[],
+  candidates: readonly { projection: PlayerProjection; refund: number; reason: string }[],
+  byId: ReadonlyMap<string, PlayerProjection>,
+): TeamScenario {
+  const counts = new Map<string, number>();
+  for (const run of runs) counts.set(run.key, (counts.get(run.key) ?? 0) + 1);
+  // Most frequent set; on a tie the smaller one (fewer changes is the safer guess).
+  const [key, n] = [...counts].sort(
+    (a, b) => b[1] - a[1] || a[0].split(',').length - b[0].split(',').length,
+  )[0] ?? ['', 0];
+  const ids = key ? key.split(',') : [];
+  const releases = ids
+    .map((id) => candidates.find((c) => c.projection.player.id === id))
+    .filter((c): c is (typeof candidates)[number] => !!c)
+    .map((c) => ({ projection: c.projection, refund: c.refund, reason: c.reason }));
+  const matching = runs.filter((run) => run.key === key);
+  const tally = new Map<string, { n: number; price: number }>();
+  for (const run of matching) {
+    for (const [id, price] of run.buys) {
+      const entry = tally.get(id) ?? { n: 0, price: 0 };
+      entry.n++;
+      entry.price += price;
+      tally.set(id, entry);
+    }
+  }
+  const buys: TeamScenario['buys'] = [];
+  for (const role of FIELD_ROLES) {
+    const slots = releases.filter((r) => r.projection.role === role).length;
+    buys.push(
+      ...[...tally]
+        .map(([id, entry]) => ({ projection: byId.get(id)!, entry }))
+        .filter((x) => x.projection?.role === role)
+        .sort((a, b) => b.entry.n - a.entry.n || b.projection.value - a.projection.value)
+        .slice(0, slots)
+        .map((x) => ({
+          projection: x.projection,
+          p: x.entry.n / matching.length,
+          price: x.entry.price / x.entry.n,
+        })),
+    );
+  }
+  return { share: runs.length ? n / runs.length : 0, releases, buys };
 }
 
 const ROLE_WORDS: Record<FieldRole, string> = {

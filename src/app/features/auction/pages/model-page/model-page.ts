@@ -17,11 +17,27 @@ import { AuctionDataService } from '../../services/auction-data.service';
 import { AuctionTabs } from '../../components/auction-tabs';
 
 type OwnerFilter = 'tutti' | 'liberi' | 'noi' | 'altri';
-type SortKey = 'valore' | 'punti' | 'fv' | 'voto';
+type SortKey =
+  | 'valore'
+  | 'punti'
+  | 'fv'
+  | 'voto'
+  | 'nome'
+  | 'pv'
+  | 'fm'
+  | 'mv'
+  | 'mvAttesa'
+  | 'gol'
+  | 'assist'
+  | 'rigori'
+  | 'cartellini'
+  | 'modificatore'
+  | 'votiAttesi'
+  | 'squalifiche';
 
 const OWNER_FILTERS: readonly { value: OwnerFilter; label: string }[] = [
-  { value: 'tutti', label: 'Tutti' },
   { value: 'liberi', label: 'Liberi' },
+  { value: 'tutti', label: 'Tutti' },
   { value: 'noi', label: 'Nostri' },
   { value: 'altri', label: 'Altre squadre' },
 ];
@@ -31,6 +47,57 @@ const SORTS: readonly { value: SortKey; label: string }[] = [
   { value: 'punti', label: 'Punti attesi' },
   { value: 'fv', label: 'Fantavoto atteso' },
   { value: 'voto', label: 'Probabilità di voto' },
+  { value: 'votiAttesi', label: 'Voti attesi' },
+  { value: 'gol', label: 'Gol attesi (bonus a partita)' },
+  { value: 'assist', label: 'Assist attesi (bonus a partita)' },
+  { value: 'rigori', label: 'Rigori (bonus a partita)' },
+  { value: 'mvAttesa', label: 'Voto atteso' },
+  { value: 'modificatore', label: 'Modificatore difesa' },
+  { value: 'cartellini', label: 'Cartellini (malus)' },
+  { value: 'squalifiche', label: 'Squalifiche attese' },
+  { value: 'pv', label: 'Partite a voto' },
+  { value: 'fm', label: 'Fantamedia stagione' },
+  { value: 'mv', label: 'Media voto stagione' },
+  { value: 'nome', label: 'Nome' },
+];
+
+/** How each sort reads a player; names sort A→Z, everything else from the highest. */
+const SORT_KEYS: Record<Exclude<SortKey, 'nome'>, (p: PlayerProjection) => number> = {
+  valore: (p) => p.value,
+  punti: (p) => p.points,
+  fv: (p) => p.xfv,
+  voto: (p) => p.pAvg,
+  pv: (p) => p.stat?.pv ?? 0,
+  fm: (p) => p.stat?.fm ?? 0,
+  mv: (p) => p.stat?.mv ?? 0,
+  mvAttesa: (p) => p.parts.vote,
+  gol: (p) => p.parts.goals,
+  assist: (p) => p.parts.assists,
+  rigori: (p) => p.parts.penalties,
+  cartellini: (p) => p.parts.cards,
+  modificatore: (p) => p.parts.modifier,
+  votiAttesi: (p) => p.expectedVotes,
+  squalifiche: (p) => p.expectedBans,
+};
+
+/** Rows of the comparison: label, value and whether higher is better. */
+const COMPARE_ROWS: readonly {
+  label: string;
+  get: (p: PlayerProjection) => number;
+  format: 'pct' | 'num' | 'one';
+  higher: boolean;
+}[] = [
+  { label: 'Probabilità di voto', get: (p) => p.pAvg, format: 'pct', higher: true },
+  { label: 'Voti attesi', get: (p) => p.expectedVotes, format: 'one', higher: true },
+  { label: 'Voto atteso', get: (p) => p.parts.vote, format: 'num', higher: true },
+  { label: 'Gol (a partita)', get: (p) => p.parts.goals, format: 'num', higher: true },
+  { label: 'Assist (a partita)', get: (p) => p.parts.assists, format: 'num', higher: true },
+  { label: 'Rigori (a partita)', get: (p) => p.parts.penalties, format: 'num', higher: true },
+  { label: 'Cartellini (a partita)', get: (p) => p.parts.cards, format: 'num', higher: true },
+  { label: 'Modificatore', get: (p) => p.parts.modifier, format: 'num', higher: true },
+  { label: 'Fantavoto atteso', get: (p) => p.xfv, format: 'num', higher: true },
+  { label: 'Punti attesi', get: (p) => p.points, format: 'one', higher: true },
+  { label: 'Valore', get: (p) => p.value, format: 'one', higher: true },
 ];
 
 const ROLE_LABELS: Record<FieldRole, string> = {
@@ -67,6 +134,10 @@ export class ModelPage {
   readonly data = input<string>();
   readonly coppe = input<string>();
   readonly ordine = input<string>();
+  readonly verso = input<string>();
+  /** Comparison: one of our players and any other. */
+  readonly mio = input<string>();
+  readonly vs = input<string>();
   /** Settings of the other auction pages, passed on by the tabs. */
   readonly rimborso = input<string>();
   readonly prudenza = input<string>();
@@ -80,6 +151,8 @@ export class ModelPage {
   readonly roleBadges = ROLE_BADGES;
   readonly ownerFilters = OWNER_FILTERS;
   readonly sorts = SORTS;
+  readonly compareRows = COMPARE_ROWS;
+  readonly compareQuery = signal('');
   readonly model = MODEL;
   readonly replacement = DEFAULT_OPTIONS.replacement;
 
@@ -91,12 +164,14 @@ export class ModelPage {
   });
   readonly owner = computed<OwnerFilter>(() => {
     const value = this.chi();
-    return OWNER_FILTERS.some((f) => f.value === value) ? (value as OwnerFilter) : 'tutti';
+    return OWNER_FILTERS.some((f) => f.value === value) ? (value as OwnerFilter) : 'liberi';
   });
   readonly sort = computed<SortKey>(() => {
     const value = this.ordine();
     return SORTS.some((s) => s.value === value) ? (value as SortKey) : 'valore';
   });
+  /** Names A→Z and numbers from the highest by default; the other way when asked. */
+  readonly ascending = computed(() => (this.verso() === 'asc') !== (this.sort() === 'nome'));
   readonly cupsOn = computed(() => this.coppe() !== '0');
   readonly auctionDate = computed(() => this.auction.auctionDate(this.data()));
   readonly dateOptions = computed(() => this.auction.config()?.auctionDateOptions ?? []);
@@ -130,7 +205,6 @@ export class ModelPage {
     const owners = this.auction.owners();
     const myId = this.league.info()?.myTeamId;
     const query = normalizeSearch(this.q() ?? '');
-    const sort = this.sort();
     const rows = this.projections().filter((p) => {
       if (role && p.role !== role) return false;
       const ownerId = owners.get(p.player.id);
@@ -142,13 +216,57 @@ export class ModelPage {
       }
       return true;
     });
-    const key: Record<SortKey, (p: PlayerProjection) => number> = {
-      valore: (p) => p.value,
-      punti: (p) => p.points,
-      fv: (p) => p.xfv,
-      voto: (p) => p.pAvg,
-    };
-    return [...rows].sort((a, b) => key[sort](b) - key[sort](a));
+    const sort = this.sort();
+    const ascending = this.ascending();
+    const compare =
+      sort === 'nome'
+        ? (a: PlayerProjection, b: PlayerProjection) => a.player.name.localeCompare(b.player.name)
+        : (a: PlayerProjection, b: PlayerProjection) => SORT_KEYS[sort](a) - SORT_KEYS[sort](b);
+    return [...rows].sort((a, b) => (ascending ? compare(a, b) : compare(b, a)));
+  });
+
+  /** Our field players, by role and value. */
+  readonly myPlayers = computed(() => {
+    const myId = this.league.info()?.myTeamId;
+    const owners = this.auction.owners();
+    return this.projections()
+      .filter((p) => owners.get(p.player.id) === myId)
+      .sort(
+        (a, b) => FIELD_ROLES.indexOf(a.role) - FIELD_ROLES.indexOf(b.role) || b.value - a.value,
+      );
+  });
+
+  readonly other = computed(() => {
+    const id = this.vs();
+    return id ? (this.projections().find((p) => p.player.id === id) ?? null) : null;
+  });
+
+  /** Ours to compare: the one chosen, or our weakest in the other player's role. */
+  readonly mine = computed(() => {
+    const mine = this.myPlayers();
+    const chosen = mine.find((p) => p.player.id === this.mio());
+    if (chosen) return chosen;
+    const role = this.other()?.role;
+    const sameRole = mine.filter((p) => p.role === role && p.injury === null);
+    return sameRole.at(-1) ?? mine.filter((p) => p.role === role).at(-1) ?? null;
+  });
+
+  readonly compareResults = computed(() => {
+    const query = normalizeSearch(this.compareQuery());
+    if (query.length < 2) return [];
+    return this.projections()
+      .filter((p) => normalizeSearch(`${p.player.name} ${p.player.team}`).includes(query))
+      .slice(0, 8);
+  });
+
+  readonly verdict = computed(() => {
+    const mine = this.mine();
+    const other = this.other();
+    if (!mine || !other || mine.player.id === other.player.id) return null;
+    const diff = other.value - mine.value;
+    const ownerId = this.auction.owners().get(other.player.id);
+    const myId = this.league.info()?.myTeamId;
+    return { diff, ours: ownerId === myId, ownerId };
   });
 
   readonly visibleRows = computed(() => this.rows().slice(0, this.limit()));
@@ -251,6 +369,10 @@ export class ModelPage {
     return ITALIAN.format(round(value, digits));
   }
 
+  abs(value: number): number {
+    return Math.abs(value);
+  }
+
   pct(value: number): string {
     return `${Math.round(value * 100)}%`;
   }
@@ -268,6 +390,35 @@ export class ModelPage {
     return iso ? LONG_DATE.format(new Date(`${iso}T12:00:00`)) : '';
   }
 
+  /** Sorts by a column; the same column again flips the direction. */
+  sortBy(key: SortKey): void {
+    if (this.sort() === key) {
+      this.setParams({ verso: this.verso() === 'asc' ? null : 'asc' });
+    } else {
+      this.setParams({ ordine: key === 'valore' ? null : key, verso: null });
+    }
+  }
+
+  ariaSort(key: SortKey): 'ascending' | 'descending' | null {
+    if (this.sort() !== key) return null;
+    return this.ascending() ? 'ascending' : 'descending';
+  }
+
+  compareWith(id: string): void {
+    this.compareQuery.set('');
+    this.setParams({ vs: id });
+    globalThis.scrollTo?.({ top: 0, behavior: 'smooth' });
+  }
+
+  closeCompare(): void {
+    this.setParams({ vs: null, mio: null });
+  }
+
+  formatCompare(value: number, format: 'pct' | 'num' | 'one'): string {
+    if (format === 'pct') return this.pct(value);
+    return this.num(value, format === 'one' ? 1 : 2);
+  }
+
   toggle(id: string): void {
     this.expanded.update((current) => (current === id ? null : id));
   }
@@ -277,9 +428,16 @@ export class ModelPage {
   }
 
   setParam(name: string, value: string | null): void {
+    this.setParams({ [name]: value });
+  }
+
+  setParams(params: Record<string, string | null>): void {
     this.limit.set(80);
+    const queryParams = Object.fromEntries(
+      Object.entries(params).map(([key, value]) => [key, value || null]),
+    );
     void this.router.navigate([], {
-      queryParams: { [name]: value || null },
+      queryParams,
       queryParamsHandling: 'merge',
       replaceUrl: true,
     });
