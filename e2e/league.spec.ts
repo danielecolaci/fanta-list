@@ -98,6 +98,8 @@ for (const width of [390, 1280]) {
       '/asta/modello',
       '/asta/avversari',
       '/asta/piano',
+      '/asta/scambi',
+      '/asta/scambi?squadra=gooolbrillantino&diamo=C-zaccagni-lazio&riceviamo=C-barella-inter',
     ];
     for (const path of paths) {
       await page.goto(path);
@@ -238,4 +240,40 @@ test('il piano parte dalle nostre scelte e si ricalcola a ogni acquisto', async 
   await page.getByRole('combobox', { name: 'Scelta per Scamacca' }).selectOption('keep');
   await page.reload();
   await expect(page.getByRole('combobox', { name: 'Scelta per Scamacca' })).toHaveValue('keep');
+});
+
+test('gli scambi danno un verdetto sul totale e propongono scambi realistici', async ({ page }) => {
+  await page.goto('/asta/piano');
+  await page.getByRole('link', { name: 'Scambi' }).click();
+  await expect(page).toHaveURL(/\/asta\/scambi/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Confronto e scambi' })).toBeVisible();
+
+  // Suggestions at the bottom, never with the players we keep.
+  const suggestions = page.getByTestId('trade-suggestion');
+  await expect(suggestions.first()).toBeVisible();
+  await expect(suggestions.filter({ hasText: /Orsolini|Kolo Muani/ })).toHaveCount(0);
+
+  // Two for one: one verdict for the whole trade.
+  await page
+    .getByRole('combobox', { name: 'Squadra con cui scambiare' })
+    .selectOption('gooolbrillantino');
+  await page
+    .getByRole('group', { name: 'Diamo: Centrocampisti' })
+    .getByRole('checkbox', { name: /Zaccagni/ })
+    .check();
+  await expect(page.getByTestId('trade-verdict')).toHaveCount(0);
+  await page
+    .getByRole('group', { name: 'Riceviamo: Centrocampisti' })
+    .getByRole('checkbox', { name: /Barella/ })
+    .check();
+  const verdict = page.getByTestId('trade-verdict');
+  await expect(verdict).toBeVisible();
+  await expect(verdict).toContainText(/Accetta|Rifiuta|pari/);
+  await expect(page).toHaveURL(/diamo=C-zaccagni-lazio/);
+  await page.getByRole('button', { name: 'Svuota lo scambio' }).click();
+  await expect(verdict).toHaveCount(0);
+
+  // A suggestion loads into the builder and is worth it for us.
+  await suggestions.first().getByRole('button', { name: 'Valuta questo scambio' }).click();
+  await expect(verdict).toContainText('Accetta');
 });

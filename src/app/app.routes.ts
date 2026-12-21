@@ -57,6 +57,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/auction/pages/plan-page/plan-page').then((m) => m.PlanPage),
   },
+  {
+    path: 'asta/scambi',
+    title: 'Confronto e scambi · Asta di riparazione · FantaList',
+    loadComponent: () =>
+      import('./features/auction/pages/trade-page/trade-page').then((m) => m.TradePage),
+  },
   { path: 'asta/scheda', redirectTo: 'asta/piano' },
   { path: '**', redirectTo: '' },
 ];

@@ -17,6 +17,7 @@ calendario, risultati e classifica. Tutto è esportabile.
 | `/asta/modello`   | Giocatori e punti attesi per l’asta di riparazione: di default i liberi, ordinabili per ogni colonna, con dettaglio giornata per giornata e confronto con un nostro giocatore (`?chi=tutti&ordine=fv&verso=asc&mio=…&vs=…`).                                               |
 | `/asta/avversari` | Previsione delle altre squadre: scenario più probabile con svincoli e acquisti coerenti per ruolo, crediti all’asta e prezzi previsti (`?rimborso=meta\|quotazione\|pieno\|nessuno`).                                                                                      |
 | `/asta/piano`     | Il nostro piano e la scheda per il giorno dell’asta: svincoli decisi/tenuti/lasciati al piano, obiettivi per ruolo con rilancio massimo, chi chiamare quando tocca a noi, acquisti segnati salvati nel browser (`?prudenza=bassa\|media\|alta`). `/asta/scheda` porta qui. |
+| `/asta/scambi`    | Confronto per gli scambi N contro M con un verdetto unico sul totale della rosa (titolari pesano tutto, panchina poco) e, in fondo, scambi da proporre che a loro sembrano buoni per FVM ma che il modello dà a nostro favore (`?squadra=…&diamo=…&riceviamo=…`).          |
 
 La navigazione è nella barra in alto da desktop e nella tab bar in basso da smartphone; ogni vista
 ha un URL condivisibile e Indietro/Avanti ripristinano la posizione.
